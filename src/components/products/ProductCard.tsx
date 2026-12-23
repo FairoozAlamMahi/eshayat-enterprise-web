@@ -99,9 +99,14 @@ export function ProductCard({
       {/* Body */}
       <div className="p-5 flex-1 flex flex-col justify-between gap-4">
         <div>
-          <div className="flex items-center justify-between gap-2 text-[11px] text-[#59616a] font-medium mb-1.5">
-            <span className="truncate">{product.brand}</span>
-            <span className="text-[#2462a9] font-semibold shrink-0 bg-[#e7eef7] px-2 py-0.5 rounded-[6px]">
+          <div className="flex items-center justify-between gap-2 text-[11px] text-[#59616a] font-medium mb-1.5 min-w-0">
+            <span className="truncate min-w-0 flex-1" title={product.brand}>
+              {product.brand}
+            </span>
+            <span
+              className="text-[#2462a9] font-semibold max-w-[52%] truncate bg-[#e7eef7] px-2 py-0.5 rounded-[6px]"
+              title={product.model}
+            >
               {product.model}
             </span>
           </div>

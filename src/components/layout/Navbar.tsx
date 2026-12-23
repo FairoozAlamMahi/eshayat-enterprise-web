@@ -75,17 +75,17 @@ export function Navbar() {
   return (
     <header className="fixed top-4 left-0 right-0 z-40 px-3 sm:px-4 pointer-events-none print:hidden">
       <div
-        className={`ib-nav-pill pointer-events-auto mx-auto w-[min(1040px,100%)] min-h-[62px] px-3 sm:px-4 py-2 flex items-center justify-between gap-2 ${
+        className={`ib-nav-pill pointer-events-auto mx-auto w-[min(1160px,100%)] min-h-[60px] px-3 sm:px-4 py-2 flex items-center justify-between gap-2 ${
           onDarkSurface ? "on-hero" : "on-light"
         }`}
       >
         {/* Brand Mark & Wordmark */}
         <Link
           href="/"
-          className="flex items-center gap-2.5 group min-w-0 shrink-0"
+          className="flex items-center gap-2 sm:gap-2.5 group min-w-0 shrink-0"
         >
           <div
-            className={`w-10 h-10 rounded-[11px] flex items-center justify-center overflow-hidden shrink-0 transition-all ${
+            className={`w-9 h-9 sm:w-10 sm:h-10 rounded-[11px] flex items-center justify-center overflow-hidden shrink-0 transition-all ${
               onDarkSurface
                 ? "bg-white/95 p-1 shadow-xs"
                 : "bg-white border border-[#deded8] p-1 shadow-2xs"
@@ -99,14 +99,14 @@ export function Navbar() {
           </div>
           <div className="min-w-0 leading-tight">
             <div
-              className={`font-[family-name:var(--font-bricolage)] font-bold text-[15px] sm:text-base tracking-[-0.035em] whitespace-nowrap ${
+              className={`font-[family-name:var(--font-bricolage)] font-bold text-[14px] sm:text-[15px] tracking-[-0.035em] whitespace-nowrap ${
                 onDarkSurface ? "text-white" : "text-[#101d30]"
               }`}
             >
               {lang === "bn" ? "এশায়াত এন্টারপ্রাইজ" : "Eshayat Enterprise"}
             </div>
             <div
-              className={`text-[10px] font-medium truncate max-w-[140px] sm:max-w-none ${
+              className={`hidden sm:block text-[10px] font-medium truncate max-w-[155px] xl:max-w-none ${
                 onDarkSurface ? "text-[#d2dcec]" : "text-[#59616a]"
               }`}
             >
@@ -118,7 +118,7 @@ export function Navbar() {
         </Link>
 
         {/* Desktop Nav Links */}
-        <nav className="hidden lg:flex items-center gap-1 shrink-0">
+        <nav className="hidden lg:flex items-center gap-0.5 shrink-0">
           {/* 6 Divisions Dropdown */}
           <div
             className="relative"
@@ -127,7 +127,7 @@ export function Navbar() {
           >
             <Link
               href="/products"
-              className={`px-3 py-2 rounded-[10px] text-[14px] font-medium whitespace-nowrap inline-flex items-center gap-1 transition-colors ${
+              className={`px-2.5 py-2 rounded-[10px] text-[13px] font-medium whitespace-nowrap inline-flex items-center gap-1 transition-colors ${
                 isActive("/products")
                   ? onDarkSurface
                     ? "bg-white/18 text-white"
@@ -174,7 +174,7 @@ export function Navbar() {
 
           <Link
             href="/institutional-supply"
-            className={`px-3 py-2 rounded-[10px] text-[14px] font-medium whitespace-nowrap transition-colors ${
+            className={`px-2.5 py-2 rounded-[10px] text-[13px] font-medium whitespace-nowrap transition-colors ${
               isActive("/institutional-supply")
                 ? onDarkSurface
                   ? "bg-white/18 text-white"
@@ -189,7 +189,7 @@ export function Navbar() {
 
           <Link
             href="/catalog-print"
-            className={`px-3 py-2 rounded-[10px] text-[14px] font-medium whitespace-nowrap inline-flex items-center gap-1.5 transition-colors ${
+            className={`px-2.5 py-2 rounded-[10px] text-[13px] font-medium whitespace-nowrap inline-flex items-center gap-1.5 transition-colors ${
               onDarkSurface
                 ? "text-white/90 hover:text-[#b9d8ff] hover:bg-white/10"
                 : "text-[#14212e] hover:text-[#2462a9] hover:bg-[#2462a9]/8"
@@ -201,7 +201,7 @@ export function Navbar() {
 
           <Link
             href="/contact"
-            className={`px-3 py-2 rounded-[10px] text-[14px] font-medium whitespace-nowrap transition-colors ${
+            className={`px-2.5 py-2 rounded-[10px] text-[13px] font-medium whitespace-nowrap transition-colors ${
               isActive("/contact")
                 ? onDarkSurface
                   ? "bg-white/18 text-white"
@@ -216,7 +216,7 @@ export function Navbar() {
         </nav>
 
         {/* Right Actions: Language Pill + Quote List + Call CTA */}
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 shrink-0">
           {/* Compact EN / বাংলা Toggle */}
           <div
             className={`inline-flex items-center rounded-[10px] p-0.5 border text-[11px] font-semibold ${
@@ -263,7 +263,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setIsOpen(true)}
-            className={`relative inline-flex items-center gap-1.5 px-2.5 sm:px-3 h-[38px] rounded-[11px] text-[13px] font-semibold transition-all cursor-pointer border ${
+            className={`relative inline-flex items-center gap-1.5 px-2.5 h-[36px] rounded-[11px] text-[13px] font-semibold transition-all cursor-pointer border ${
               onDarkSurface
                 ? "bg-white/14 hover:bg-white/22 text-white border-white/22"
                 : "bg-white/80 hover:bg-white text-[#14212e] border-[#deded8]"
@@ -271,7 +271,7 @@ export function Navbar() {
             title="Multi-Item Quotation Basket"
           >
             <ClipboardList className="w-4 h-4 shrink-0" />
-            <span className="hidden md:inline">{t(UI_TEXT.nav.quoteList)}</span>
+            <span className="hidden xl:inline">{t(UI_TEXT.nav.quoteList)}</span>
             {items.length > 0 && (
               <span className="bg-[#2462a9] text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full leading-none">
                 {items.length}
@@ -283,7 +283,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setIsCallModalOpen(true)}
-            className={`hidden sm:inline-flex items-center gap-1.5 px-3.5 h-[38px] rounded-[11px] text-[13px] font-semibold whitespace-nowrap transition-all cursor-pointer ${
+            className={`hidden sm:inline-flex items-center gap-1.5 px-3 h-[36px] rounded-[11px] text-[13px] font-semibold whitespace-nowrap transition-all cursor-pointer ${
               onDarkSurface
                 ? "bg-white/85 hover:bg-white text-[#101d30] shadow-xs"
                 : "bg-[#2462a9]/20 hover:bg-[#2462a9]/30 text-[#101d30] border border-[#2462a9]/25"

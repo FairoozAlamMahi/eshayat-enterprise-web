@@ -1405,6 +1405,38 @@
       "type": "pageview",
       "path": "/",
       "lang": "en",
+      "device": "mobile",
+      "id": "evt-1798052774525-6d5k",
+      "timestamp": "2026-12-23T19:06:14.525Z"
+    },
+    {
+      "type": "pageview",
+      "path": "/products/schott-duran-borosilicate-reagent-bottles",
+      "lang": "en",
+      "device": "desktop",
+      "id": "evt-1798052774278-7e6c",
+      "timestamp": "2026-12-23T19:06:14.278Z"
+    },
+    {
+      "type": "pageview",
+      "path": "/products",
+      "lang": "en",
+      "device": "desktop",
+      "id": "evt-1798052751371-jtbq",
+      "timestamp": "2026-12-23T19:05:51.371Z"
+    },
+    {
+      "type": "pageview",
+      "path": "/",
+      "lang": "en",
+      "device": "desktop",
+      "id": "evt-1798052691661-debx",
+      "timestamp": "2026-12-23T19:04:51.661Z"
+    },
+    {
+      "type": "pageview",
+      "path": "/",
+      "lang": "en",
       "device": "desktop",
       "id": "evt-1792003469147-f4fw",
       "timestamp": "2026-10-14T18:44:29.147Z"
@@ -2168,10 +2200,10 @@
     }
   ],
   "counters": {
-    "totalPageviews": 196,
-    "mobileVisits": 132,
-    "desktopVisits": 64,
-    "enViews": 141,
+    "totalPageviews": 200,
+    "mobileVisits": 133,
+    "desktopVisits": 67,
+    "enViews": 145,
     "bnViews": 57,
     "whatsappClicks": 38,
     "callClicksLine1": 19,

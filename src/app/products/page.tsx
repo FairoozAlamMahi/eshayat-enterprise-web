@@ -171,7 +171,7 @@ function ProductsCatalogContent() {
       {/* Optical Glass 2-Level Filter Bar */}
       <div className="sticky top-[86px] z-30 px-3 sm:px-4 -mt-3">
         <div className="ib-nav-pill on-light w-[min(1120px,100%)] mx-auto px-4 py-3 space-y-2.5 overflow-hidden">
-          <div className="flex items-center gap-2 overflow-x-auto pb-0.5 no-scrollbar">
+          <div className="flex items-center gap-2 overflow-x-auto md:flex-wrap md:overflow-visible pb-0.5 no-scrollbar">
             <span className="text-xs font-semibold text-[#59616a] inline-flex items-center gap-1 shrink-0 mr-1">
               <Layers className="w-3.5 h-3.5 text-[#2462a9]" />
               {lang === "bn" ? "বিভাগ:" : "Division:"}
@@ -179,7 +179,7 @@ function ProductsCatalogContent() {
             <button
               type="button"
               onClick={() => handleDivisionChange("all")}
-              className={`px-3.5 py-1.5 rounded-[10px] text-xs font-semibold whitespace-nowrap shrink-0 transition-all cursor-pointer ${
+              className={`px-3 py-1.5 rounded-[10px] text-xs font-semibold whitespace-nowrap shrink-0 transition-all cursor-pointer ${
                 selectedDivision === "all"
                   ? "bg-[#101d30] text-white shadow-xs"
                   : "bg-white/70 text-[#14212e] hover:bg-[#e7eef7] border border-[#deded8]/80"
@@ -199,7 +199,7 @@ function ProductsCatalogContent() {
                   key={div.id}
                   type="button"
                   onClick={() => handleDivisionChange(div.id)}
-                  className={`px-3.5 py-1.5 rounded-[10px] text-xs font-semibold whitespace-nowrap shrink-0 transition-all cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-[10px] text-xs font-semibold whitespace-nowrap shrink-0 transition-all cursor-pointer ${
                     selectedDivision === div.id
                       ? "bg-[#2462a9] text-white shadow-xs"
                       : "bg-white/70 text-[#14212e] hover:bg-[#e7eef7] border border-[#deded8]/80"
@@ -212,7 +212,7 @@ function ProductsCatalogContent() {
           </div>
 
           {activeDivisionObj && (
-            <div className="flex items-center gap-2 overflow-x-auto pt-2 border-t border-[#deded8]/70 no-scrollbar">
+            <div className="flex items-center gap-2 overflow-x-auto md:flex-wrap md:overflow-visible pt-2 border-t border-[#deded8]/70 no-scrollbar">
               <span className="text-xs font-semibold text-[#59616a] inline-flex items-center gap-1 shrink-0 mr-1">
                 <Filter className="w-3.5 h-3.5 text-[#2462a9]" />
                 {lang === "bn" ? "সাব-ক্যাটাগরি:" : "Subcategory:"}
