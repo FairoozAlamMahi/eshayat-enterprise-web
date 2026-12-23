@@ -95,11 +95,11 @@ export default function ProductDetailPage() {
       : ["10 Pcs / Pairs", "50 Pcs / Pairs", "5 Cartons", "As per Tender BOQ"];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-8 sm:py-12">
+    <div className="w-[min(1120px,calc(100%-32px))] sm:w-[min(1120px,calc(100%-64px))] mx-auto pt-28 sm:pt-32 pb-16">
       {/* Breadcrumb (Responsive wrapping on 390px mobile) */}
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-200 print:hidden">
-        <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500 font-medium min-w-0">
-          <Link href="/" className="hover:text-[#0d2461] shrink-0">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-[#deded8] print:hidden">
+        <div className="flex flex-wrap items-center gap-1.5 text-xs text-[#59616a] font-medium min-w-0">
+          <Link href="/" className="hover:text-[#2462a9] shrink-0">
             {lang === "bn" ? "হোম" : "Home"}
           </Link>
           <span>›</span>

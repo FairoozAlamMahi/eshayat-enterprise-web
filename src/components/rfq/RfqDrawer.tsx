@@ -92,19 +92,19 @@ export function RfqDrawer() {
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex justify-end">
-      <div className="bg-white w-full max-w-lg h-full flex flex-col shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 bg-[#0b182b]/65 backdrop-blur-sm flex justify-end">
+      <div className="bg-[#f5f3ed] w-full max-w-lg h-full flex flex-col shadow-2xl overflow-hidden border-l border-white/40">
         {/* Drawer Header */}
-        <div className="bg-[#0d2461] text-white px-5 py-4 flex items-center justify-between shrink-0">
-          <div className="flex items-center gap-2.5">
-            <ClipboardList className="w-5 h-5 text-amber-400" />
+        <div className="bg-[#101d30] text-white px-6 py-5 flex items-center justify-between shrink-0">
+          <div className="flex items-center gap-3">
+            <ClipboardList className="w-5 h-5 text-[#77b6f0]" />
             <div>
-              <h3 className="font-bold text-base">
+              <h3 className="font-semibold text-base tracking-[-0.02em]">
                 {lang === "bn"
                   ? "পাইকারি কোটেশন লিস্ট (RFQ)"
-                  : "Wholesale Quotation List (RFQ)"}
+                  : "Wholesale quotation list (RFQ)"}
               </h3>
-              <p className="text-xs text-blue-200">
+              <p className="text-xs text-[#b8c8dc]">
                 {lang === "bn"
                   ? "একাধিক পণ্যের দরদাম একসাথে জানুন"
                   : "Request wholesale pricing for multiple items at once"}
@@ -117,23 +117,23 @@ export function RfqDrawer() {
               setIsOpen(false);
               setSubmitted(false);
             }}
-            className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white cursor-pointer"
+            className="p-2 rounded-[10px] bg-white/10 hover:bg-white/20 text-white cursor-pointer"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Drawer Body */}
-        <div className="flex-1 overflow-y-auto p-5 space-y-5">
+        <div className="flex-1 overflow-y-auto p-6 space-y-5">
           {submitted ? (
-            <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-6 text-center space-y-4">
-              <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
-              <h4 className="font-extrabold text-lg text-[#0d2461]">
+            <div className="ib-glass-card rounded-[20px] p-6 text-center space-y-4">
+              <CheckCircle2 className="w-12 h-12 text-[#2462a9] mx-auto" />
+              <h4 className="font-semibold text-lg text-[#101d30]">
                 {lang === "bn"
                   ? "আপনার কোটেশন রিকোয়েস্ট গৃহীত হয়েছে!"
-                  : "Quotation Request Logged Successfully!"}
+                  : "Quotation request logged"}
               </h4>
-              <p className="text-xs text-slate-600 leading-relaxed">
+              <p className="text-xs text-[#59616a] leading-relaxed">
                 {lang === "bn"
                   ? `আপনার চাহিদাপত্রটি আমাদের অফিশিয়াল ইনবক্সে (${COMPANY_INFO.email}) পাঠানো হয়েছে। আরও দ্রুত উত্তরের জন্য নিচে ক্লিক করে হোয়াটসঅ্যাপেও পাঠাতে পারেন:`
                   : `Your RFQ has been saved and routed to ${COMPANY_INFO.email}. For immediate priority response on WhatsApp (${COMPANY_INFO.phonePrimary}), tap below:`}
@@ -143,16 +143,14 @@ export function RfqDrawer() {
                 href={whatsappBasketUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => {
-                  trackEvent({ type: "whatsapp_click" });
-                }}
-                className="w-full py-3 px-4 rounded-xl bg-[#16a34a] hover:bg-[#15803d] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md"
+                onClick={() => trackEvent({ type: "whatsapp_click" })}
+                className="ib-btn ib-btn-navy w-full text-sm"
               >
-                <MessageCircle className="w-4 h-4" />
+                <MessageCircle className="w-4 h-4 text-[#77b6f0]" />
                 <span>
                   {lang === "bn"
-                    ? "হোয়াটসঅ্যাপেও পাঠিয়ে দিন (১-ক্লিক)"
-                    : "Also Send via WhatsApp Now (1-Click)"}
+                    ? "হোয়াটসঅ্যাপেও পাঠিয়ে দিন"
+                    : "Also send via WhatsApp"}
                 </span>
               </a>
 
@@ -163,49 +161,49 @@ export function RfqDrawer() {
                   setSubmitted(false);
                   setIsOpen(false);
                 }}
-                className="text-xs font-semibold text-slate-500 hover:text-slate-800 underline cursor-pointer"
+                className="text-xs font-semibold text-[#59616a] hover:text-[#14212e] underline cursor-pointer"
               >
-                {lang === "bn" ? "বন্ধ করুন" : "Close Window"}
+                {lang === "bn" ? "বন্ধ করুন" : "Close window"}
               </button>
             </div>
           ) : (
             <>
               {/* Selected Items List */}
               <div>
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                <div className="flex items-center justify-between mb-2.5">
+                  <span className="text-xs font-semibold text-[#2462a9]">
                     {lang === "bn"
                       ? `নির্বাচিত পণ্য (${items.length})`
-                      : `Selected Items (${items.length})`}
+                      : `Selected items (${items.length})`}
                   </span>
                   {items.length > 0 && (
                     <button
                       type="button"
                       onClick={clearBasket}
-                      className="text-xs text-red-600 hover:underline font-medium cursor-pointer"
+                      className="text-xs text-[#59616a] hover:text-[#101d30] underline cursor-pointer"
                     >
-                      {lang === "bn" ? "সব মুছে ফেলুন" : "Clear All"}
+                      {lang === "bn" ? "সব মুছে ফেলুন" : "Clear all"}
                     </button>
                   )}
                 </div>
 
                 {items.length === 0 ? (
-                  <div className="bg-slate-50 border border-dashed border-slate-300 rounded-xl p-6 text-center space-y-2">
-                    <p className="text-xs text-slate-500">
+                  <div className="ib-glass-card rounded-[16px] p-5 text-center space-y-2">
+                    <p className="text-xs text-[#59616a]">
                       {lang === "bn"
-                        ? "আপনার কোটেশন লিস্টে এখনো কোনো পণ্য যোগ করা হয়নি। যেকোনো পণ্যের '+ কোটেশন লিস্ট' বাটনে ট্যাপ করুন অথবা নিচে সরাসরি আপনার চাহিদা লিখুন।"
-                        : "No specific products added yet. Tap '+ Quote List' on any product card, or simply write your requirement below."}
+                        ? "আপনার কোটেশন লিস্টে এখনো কোনো পণ্য যোগ করা হয়নি। যেকোনো পণ্যের '+ কোটেশন' বাটনে ট্যাপ করুন অথবা নিচে আপনার চাহিদা লিখুন।"
+                        : "No specific products added yet. Tap '+ Quote' on any product card, or write your requirement below."}
                     </p>
                     <Link
                       href="/products"
                       onClick={() => setIsOpen(false)}
-                      className="inline-flex items-center gap-1 text-xs font-bold text-[#c0272d] hover:underline"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#2462a9] hover:underline"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>
                         {lang === "bn"
                           ? "ক্যাটালগ থেকে পণ্য যোগ করুন"
-                          : "Browse Catalogue to Add Items"}
+                          : "Browse catalogue to add items"}
                       </span>
                     </Link>
                   </div>
@@ -214,18 +212,18 @@ export function RfqDrawer() {
                     {items.map((item) => (
                       <div
                         key={item.product.id}
-                        className="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200"
+                        className="ib-glass-card flex items-center gap-3 p-3 rounded-[14px]"
                       >
                         <img
                           src={item.product.image}
                           alt={t(item.product.title)}
-                          className="w-12 h-12 rounded-lg object-contain p-1 bg-white border border-slate-200 shrink-0"
+                          className="w-12 h-12 rounded-[10px] object-contain p-1 bg-white border border-[#deded8] shrink-0"
                         />
                         <div className="flex-1 min-w-0">
-                          <div className="text-xs font-bold text-[#0d2461] truncate">
+                          <div className="text-xs font-semibold text-[#14212e] truncate">
                             {t(item.product.title)}
                           </div>
-                          <div className="text-[11px] text-slate-500 mb-1">
+                          <div className="text-[11px] text-[#59616a] mb-1">
                             {item.product.model}
                           </div>
                           <input
@@ -239,13 +237,13 @@ export function RfqDrawer() {
                                 ? "পরিমাণ (যেমন: ৫০ জোড়া / ৫ কার্টন)"
                                 : "Quantity (e.g. 50 pcs / 5 cartons)"
                             }
-                            className="w-full text-xs px-2.5 py-1 rounded border border-slate-300 bg-white text-slate-800"
+                            className="w-full text-xs px-2.5 py-1.5 rounded-[8px] border border-[#deded8] bg-white/90 text-[#14212e] outline-none focus:border-[#2462a9]"
                           />
                         </div>
                         <button
                           type="button"
                           onClick={() => removeItem(item.product.id)}
-                          className="p-1.5 text-slate-400 hover:text-red-600 cursor-pointer"
+                          className="p-1.5 text-[#59616a] hover:text-[#101d30] cursor-pointer"
                           title="Remove"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -256,40 +254,41 @@ export function RfqDrawer() {
                 )}
               </div>
 
-              {/* Instant WhatsApp Option */}
               {items.length > 0 && (
-                <div className="bg-emerald-50/80 border border-emerald-200 rounded-xl p-3.5">
-                  <div className="text-xs font-bold text-emerald-950 mb-2">
+                <div className="ib-glass-panel-blue rounded-[16px] p-4 space-y-2.5">
+                  <div className="text-xs font-semibold text-[#101d30]">
                     {lang === "bn"
                       ? "ফরম পূরণ ছাড়াই সরাসরি হোয়াটসঅ্যাপে পাঠান:"
-                      : "Want an instant reply? Send this list straight to WhatsApp:"}
+                      : "Want an instant reply? Send this list directly on WhatsApp:"}
                   </div>
                   <a
                     href={whatsappBasketUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => trackEvent({ type: "whatsapp_click" })}
-                    className="w-full py-2.5 px-4 rounded-xl bg-[#16a34a] hover:bg-[#15803d] text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm transition-colors"
+                    className="ib-btn ib-btn-navy w-full text-xs"
                   >
-                    <MessageCircle className="w-4 h-4" />
+                    <MessageCircle className="w-4 h-4 text-[#77b6f0]" />
                     <span>
                       {lang === "bn"
                         ? `হোয়াটসঅ্যাপে লিস্ট পাঠান (${COMPANY_INFO.phonePrimary})`
-                        : `Send Quote List on WhatsApp (${COMPANY_INFO.phonePrimary})`}
+                        : `Send quote list on WhatsApp (${COMPANY_INFO.phonePrimary})`}
                     </span>
                   </a>
                 </div>
               )}
 
               {/* Formal Corporate RFQ Form */}
-              <form onSubmit={handleSubmit} className="space-y-3 pt-2 border-t border-slate-200">
-                <div className="text-xs font-bold uppercase tracking-wider text-[#0d2461]">
+              <form
+                onSubmit={handleSubmit}
+                className="space-y-3 pt-4 border-t border-[#deded8]"
+              >
+                <div className="text-xs font-semibold text-[#2462a9]">
                   {lang === "bn"
                     ? "অথবা অফিশিয়াল কোটেশন / টেন্ডার রিকোয়েস্ট পাঠান"
-                    : "Or Submit Official Corporate RFQ (Email & Portal)"}
+                    : "Or submit official corporate RFQ"}
                 </div>
 
-                {/* Silent Honeypot */}
                 <input
                   type="text"
                   name="website_url_hp"
@@ -302,21 +301,21 @@ export function RfqDrawer() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
-                      {lang === "bn" ? "আপনার নাম *" : "Contact Person Name *"}
+                    <label className="block text-xs font-medium text-[#14212e] mb-1">
+                      {lang === "bn" ? "আপনার নাম *" : "Contact name *"}
                     </label>
                     <input
                       type="text"
                       required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder={lang === "bn" ? "আপনার নাম" : "Your Name"}
-                      className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:border-[#0d2461] outline-none"
+                      placeholder={lang === "bn" ? "আপনার নাম" : "Your name"}
+                      className="w-full px-3 py-2 rounded-[10px] border border-[#deded8] bg-white/85 text-xs focus:border-[#2462a9] outline-none"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
-                      {lang === "bn" ? "মোবাইল / হোয়াটসঅ্যাপ নম্বর *" : "Phone / WhatsApp *"}
+                    <label className="block text-xs font-medium text-[#14212e] mb-1">
+                      {lang === "bn" ? "মোবাইল / হোয়াটসঅ্যাপ *" : "Phone / WhatsApp *"}
                     </label>
                     <input
                       type="tel"
@@ -324,33 +323,31 @@ export function RfqDrawer() {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="01XXXXXXXXX"
-                      className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:border-[#0d2461] outline-none"
+                      className="w-full px-3 py-2 rounded-[10px] border border-[#deded8] bg-white/85 text-xs focus:border-[#2462a9] outline-none"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className="block text-xs font-medium text-[#14212e] mb-1">
                       {lang === "bn"
                         ? "প্রতিষ্ঠান / হাসপাতাল / ফ্যাক্টরি"
-                        : "Company / Hospital / Factory"}
+                        : "Organization"}
                     </label>
                     <input
                       type="text"
                       value={company}
                       onChange={(e) => setCompany(e.target.value)}
                       placeholder={
-                        lang === "bn"
-                          ? "প্রতিষ্ঠানের নাম"
-                          : "Organization Name"
+                        lang === "bn" ? "প্রতিষ্ঠানের নাম" : "Hospital / Lab / Factory"
                       }
-                      className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:border-[#0d2461] outline-none"
+                      className="w-full px-3 py-2 rounded-[10px] border border-[#deded8] bg-white/85 text-xs focus:border-[#2462a9] outline-none"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
-                      {lang === "bn" ? "ডেলিভারি জেলা / এলাকা" : "Delivery Location"}
+                    <label className="block text-xs font-medium text-[#14212e] mb-1">
+                      {lang === "bn" ? "ডেলিভারি এলাকা" : "Delivery location"}
                     </label>
                     <input
                       type="text"
@@ -358,32 +355,32 @@ export function RfqDrawer() {
                       onChange={(e) => setLocation(e.target.value)}
                       placeholder={
                         lang === "bn"
-                          ? "যেমন: মিরপুর, গাজীপুর, চট্টগ্রাম"
-                          : "e.g. Dhaka, Gazipur, Chattogram"
+                          ? "মিরপুর, গাজীপুর, চট্টগ্রাম"
+                          : "Dhaka, Gazipur, Chattogram"
                       }
-                      className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:border-[#0d2461] outline-none"
+                      className="w-full px-3 py-2 rounded-[10px] border border-[#deded8] bg-white/85 text-xs focus:border-[#2462a9] outline-none"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
-                    {lang === "bn" ? "অফিশিয়াল ইমেইল (ঐচ্ছিক)" : "Official Email (Optional)"}
+                  <label className="block text-xs font-medium text-[#14212e] mb-1">
+                    {lang === "bn" ? "অফিশিয়াল ইমেইল (ঐচ্ছিক)" : "Official email (optional)"}
                   </label>
                   <input
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="procurement@company.com"
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:border-[#0d2461] outline-none"
+                    className="w-full px-3 py-2 rounded-[10px] border border-[#deded8] bg-white/85 text-xs focus:border-[#2462a9] outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-medium text-[#14212e] mb-1">
                     {lang === "bn"
                       ? "পণ্যের বিবরণ, পরিমাণ বা টেন্ডার নোট"
-                      : "Additional Specs, Unlisted Brands or Tender Details"}
+                      : "Additional specs, unlisted brands or tender notes"}
                   </label>
                   <textarea
                     rows={3}
@@ -392,14 +389,14 @@ export function RfqDrawer() {
                     placeholder={
                       lang === "bn"
                         ? "আপনার প্রয়োজনীয় পণ্যের নাম, ব্র্যান্ড বা পরিমাণ লিখুন..."
-                        : "Specify quantities, sizes, or any unlisted brand/hospital item you need..."
+                        : "Specify quantities, sizes, or any unlisted brand/hospital item..."
                     }
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:border-[#0d2461] outline-none"
+                    className="w-full px-3 py-2 rounded-[10px] border border-[#deded8] bg-white/85 text-xs focus:border-[#2462a9] outline-none"
                   />
                 </div>
 
                 {errorMsg && (
-                  <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-xs font-semibold text-red-700">
+                  <div className="p-3 rounded-[12px] bg-red-50 border border-red-200 text-xs font-semibold text-red-700">
                     {errorMsg}
                   </div>
                 )}
@@ -407,9 +404,9 @@ export function RfqDrawer() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full py-3 px-4 rounded-xl bg-[#c0272d] hover:bg-[#a31f24] disabled:opacity-50 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition-colors cursor-pointer"
+                  className="ib-btn ib-btn-navy w-full disabled:opacity-50 text-xs sm:text-sm"
                 >
-                  <Send className="w-4 h-4" />
+                  <Send className="w-4 h-4 text-[#77b6f0]" />
                   <span>
                     {submitting
                       ? lang === "bn"
@@ -417,7 +414,7 @@ export function RfqDrawer() {
                         : "Submitting..."
                       : lang === "bn"
                       ? "অফিশিয়াল কোটেশন রিকোয়েস্ট পাঠান"
-                      : "Submit Official Quotation Request"}
+                      : "Submit official quotation request"}
                   </span>
                 </button>
               </form>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Inter, Noto_Sans_Bengali } from "next/font/google";
+import { Bricolage_Grotesque, Figtree, Noto_Sans_Bengali } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { RfqBasketProvider } from "@/context/RfqBasketContext";
@@ -12,15 +12,15 @@ import { RfqDrawer } from "@/components/rfq/RfqDrawer";
 import { AnalyticsTracker } from "@/components/common/AnalyticsTracker";
 import { COMPANY_INFO } from "@/data/translations";
 
-const jakarta = Plus_Jakarta_Sans({
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-jakarta",
-  weight: ["600", "700", "800"],
+  variable: "--font-bricolage",
+  weight: ["400", "500", "600", "700", "800"],
 });
 
-const inter = Inter({
+const figtree = Figtree({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-figtree",
   weight: ["400", "500", "600", "700"],
 });
 
@@ -124,15 +124,16 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${jakarta.variable} ${inter.variable} ${bengali.variable}`}
+      className={`${bricolage.variable} ${figtree.variable} ${bengali.variable}`}
     >
       <head>
+        <meta name="theme-color" content="#101d30" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased overflow-x-clip">
+      <body className="min-h-screen flex flex-col bg-[#f5f3ed] text-[#14212e] antialiased overflow-x-clip">
         <LanguageProvider>
           <RfqBasketProvider>
             <AnalyticsTracker />

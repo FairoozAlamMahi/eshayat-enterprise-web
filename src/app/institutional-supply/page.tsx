@@ -187,35 +187,32 @@ export default function InstitutionalSupplyPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50 pb-16">
-      {/* Hero Header */}
-      <section className="bg-slate-950 text-white py-14 sm:py-20 border-b border-slate-800 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 text-xs font-semibold mb-4">
-            <Building2 className="w-3.5 h-3.5 text-amber-400" />
+    <div className="min-h-screen bg-[#f5f3ed] pb-20">
+      {/* Atmospheric Subpage Hero */}
+      <section className="ib-subhero text-white pt-28 sm:pt-36 pb-16 sm:pb-20 relative overflow-hidden">
+        <div className="w-[min(1120px,calc(100%-32px))] sm:w-[min(1120px,calc(100%-64px))] mx-auto relative z-10">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/12 border border-white/25 text-[#d2e7fd] text-xs font-semibold mb-4 backdrop-blur-md">
+            <Building2 className="w-3.5 h-3.5 text-[#b9d8ff]" />
             <span>
               {lang === "en"
                 ? "Hospital, Lab & Corporate Vendor Enlistment"
                 : "হাসপাতাল, ল্যাব ও কর্পোরেট ভেন্ডর তালিকাভুক্তি"}
             </span>
           </div>
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight max-w-3xl leading-tight mb-4">
+          <h1 className="font-[family-name:var(--font-bricolage)] text-[clamp(32px,4.5vw,56px)] font-semibold tracking-[-0.045em] max-w-3xl leading-[1.06] mb-4">
             {lang === "en"
-              ? "Competitive Institutional Tenders & Custom Brand Sourcing"
+              ? "Competitive institutional tenders & custom brand sourcing"
               : "প্রতিযোগিতামূলক প্রাতিষ্ঠানিক টেন্ডার ও কাস্টম ব্র্যান্ড সোর্সিং"}
           </h1>
-          <p className="text-slate-300 text-base sm:text-lg max-w-3xl leading-relaxed mb-8">
+          <p className="text-[#e0eaf8] text-base sm:text-lg max-w-3xl leading-relaxed mb-8">
             {lang === "en"
               ? "What you see on our website is only a showcase of our core divisions. Through our direct importer and supply network in Dhaka, we source 20+ additional brands of safety footwear, hospital beds, laboratory instruments, and MRO supplies to help your institution secure the best specification at the lowest tender rate."
               : "আমাদের ওয়েবসাইটে প্রদর্শিত পণ্যগুলো আমাদের মূল বিভাগগুলোর একটি নমুনা মাত্র। ঢাকার প্রত্যক্ষ আমদানিকারক ও সাপ্লাই নেটওয়ার্কের মাধ্যমে আমরা ২০+ অতিরিক্ত ব্র্যান্ডের সেফটি শু, হাসপাতালের বেড, ল্যাবরেটরি যন্ত্রপাতি এবং MRO সামগ্রী সবচেয়ে সাশ্রয়ী টেন্ডার দরে সরবরাহ করে থাকি।"}
           </p>
 
           <div className="flex flex-wrap items-center gap-3">
-            <a
-              href="#tender-form"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition-colors shadow-lg shadow-amber-500/20"
-            >
-              <FileSpreadsheet className="w-4 h-4" />
+            <a href="#tender-form" className="ib-btn ib-btn-light text-sm">
+              <FileSpreadsheet className="w-4 h-4 text-[#2462a9]" />
               <span>
                 {lang === "en"
                   ? "Send Tender / BOQ Inquiry"
@@ -229,15 +226,10 @@ export default function InstitutionalSupplyPage() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() =>
-                trackEvent({
-                  type: "whatsapp_click",
-                  lang,
-                })
-              }
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition-colors"
+              onClick={() => trackEvent({ type: "whatsapp_click", lang })}
+              className="ib-btn ib-btn-dark text-sm"
             >
-              <MessageCircle className="w-4 h-4" />
+              <MessageCircle className="w-4 h-4 text-[#77b6f0]" />
               <span>
                 {lang === "en"
                   ? "WhatsApp Direct: 01862-679456"
@@ -246,27 +238,22 @@ export default function InstitutionalSupplyPage() {
             </a>
             <button
               onClick={() => setIsCallModalOpen(true)}
-              className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 font-semibold text-sm border border-slate-700 transition-colors cursor-pointer"
+              className="ib-btn ib-btn-dark text-sm"
             >
-              <PhoneCall className="w-4 h-4 text-amber-400" />
+              <PhoneCall className="w-4 h-4 text-[#b9d8ff]" />
               <span>
                 {lang === "en" ? "Call Efaz Alam / Office" : "সরাসরি কল করুন"}
               </span>
             </button>
             <Link
               href="/catalog-print"
-              onClick={() =>
-                trackEvent({
-                  type: "catalog_pdf_print",
-                  lang,
-                })
-              }
-              className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 font-semibold text-sm border border-amber-500/30 transition-colors"
+              onClick={() => trackEvent({ type: "pdf_download", lang })}
+              className="ib-btn ib-btn-dark text-sm"
             >
-              <Printer className="w-4 h-4 text-amber-400" />
+              <Printer className="w-4 h-4 text-[#b9d8ff]" />
               <span>
                 {lang === "en"
-                  ? "Print Vendor Profile & Catalog (PDF)"
+                  ? "Vendor Profile & Catalog (PDF)"
                   : "ভেন্ডর প্রোফাইল ও ক্যাটালগ (PDF)"}
               </span>
             </Link>
@@ -275,43 +262,43 @@ export default function InstitutionalSupplyPage() {
       </section>
 
       {/* Why Unlisted Brands Matter Callout */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 -mt-8 relative z-20 mb-14">
-        <div className="bg-white rounded-2xl border-2 border-amber-300 shadow-xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+      <section className="w-[min(1120px,calc(100%-32px))] sm:w-[min(1120px,calc(100%-64px))] mx-auto -mt-6 relative z-20 mb-16">
+        <div className="ib-glass-panel-blue rounded-[24px] p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div className="lg:col-span-8">
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-100 px-3 py-1 rounded-full mb-3">
-              <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+            <div className="ib-eyebrow mb-2 inline-flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5" />
               <span>
                 {lang === "en"
-                  ? "Beyond The Online Catalogue"
+                  ? "Beyond the online catalogue"
                   : "অনলাইন ক্যাটালগের বাইরেও"}
               </span>
             </div>
-            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mb-2">
+            <h2 className="font-[family-name:var(--font-bricolage)] text-2xl sm:text-3xl font-semibold text-[#101d30] mb-2">
               {lang === "en"
-                ? "Need a Specific Brand or Budget Model Not Shown on Our Website?"
+                ? "Need a specific brand or budget model not shown on our website?"
                 : "ওয়েবসাইটে নেই এমন কোনো নির্দিষ্ট ব্র্যান্ড বা বাজেট মডেল প্রয়োজন?"}
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+            <p className="text-sm sm:text-base text-[#263d56] leading-relaxed">
               {lang === "en"
                 ? "For example, while our website showcases 3 core models of industrial safety shoes, we actively supply dozens of additional certified brands and price tiers upon request. Similarly, when enlisted with hospitals, we quote across clinical beds, trolleys, and specialized lab consumables tailored to your exact tender budget."
                 : "উদাহরণস্বরূপ, আমাদের ওয়েবসাইটে সেফটি শু-এর ৩টি মূল মডেল প্রদর্শিত হলেও আমরা চাহিদা অনুযায়ী আরও ডজনখানেক ব্র্যান্ড ও বাজেট রেঞ্জের জুতা সরবরাহ করি। একইভাবে, হাসপাতালে তালিকাভুক্ত ভেন্ডর হিসেবে আমরা আপনার নির্দিষ্ট বাজেট অনুযায়ী রোগীর বেড, ট্রলি ও বিশেষায়িত ল্যাব সামগ্রীর দরপত্র প্রদান করি।"}
             </p>
           </div>
-          <div className="lg:col-span-4 bg-slate-900 text-white rounded-xl p-5 border border-slate-800">
-            <p className="text-xs font-semibold uppercase tracking-wider text-amber-400 mb-2">
-              {lang === "en" ? "Official Tender Email" : "অফিসিয়াল টেন্ডার ইমেইল"}
+          <div className="lg:col-span-4 bg-[#101d30] text-white rounded-[18px] p-6 border border-white/15">
+            <p className="text-xs font-semibold text-[#77b6f0] mb-1.5">
+              {lang === "en" ? "Official tender email" : "অফিসিয়াল টেন্ডার ইমেইল"}
             </p>
-            <p className="font-mono text-sm sm:text-base font-bold text-white break-all mb-3">
+            <p className="font-mono text-sm font-semibold text-white break-all mb-3">
               {COMPANY_INFO.email}
             </p>
-            <p className="text-xs text-slate-300 leading-relaxed mb-4">
+            <p className="text-xs text-[#b8c8dc] leading-relaxed mb-4">
               {lang === "en"
                 ? "Include our email in your hospital or corporate procurement circular to receive prompt competitive quotations."
                 : "দ্রুত ও সাশ্রয়ী দরপত্র পেতে আপনার প্রতিষ্ঠানের প্রকিউরমেন্ট তালিকায় আমাদের ইমেইলটি যুক্ত রাখুন।"}
             </p>
             <Link
               href="/catalog-print"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-400 hover:text-amber-300"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#b9d8ff] hover:text-white"
             >
               <span>
                 {lang === "en"
@@ -325,47 +312,50 @@ export default function InstitutionalSupplyPage() {
       </section>
 
       {/* 3 Institutional Sectors */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 mb-16">
+      <section className="w-[min(1120px,calc(100%-32px))] sm:w-[min(1120px,calc(100%-64px))] mx-auto mb-16">
         <div className="text-center max-w-2xl mx-auto mb-10">
-          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-2">
+          <div className="ib-eyebrow mb-1.5">
+            {lang === "en" ? "Sectors served" : "সেবা খাতসমূহ"}
+          </div>
+          <h2 className="font-[family-name:var(--font-bricolage)] text-3xl sm:text-4xl font-semibold text-[#14212e] mb-2">
             {lang === "en"
-              ? "Institutions We Serve & Enlist With"
+              ? "Institutions we serve & enlist with"
               : "যেসব প্রতিষ্ঠানে আমরা সরবরাহ ও তালিকাভুক্ত হই"}
           </h2>
-          <p className="text-sm sm:text-base text-slate-600">
+          <p className="text-sm sm:text-base text-[#59616a]">
             {lang === "en"
               ? "Dedicated B2B fulfillment across healthcare, scientific research, and industrial manufacturing."
               : "স্বাস্থ্যসেবা, বৈজ্ঞানিক গবেষণা এবং শিল্প কারখানায় নিবেদিত B2B সরবরাহ।"}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {sectors.map((sec, idx) => {
             const Icon = sec.icon;
             return (
               <div
                 key={idx}
-                className="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-xs flex flex-col justify-between"
+                className="ib-glass-card rounded-[18px] p-7 flex flex-col justify-between"
               >
                 <div>
-                  <div className="w-12 h-12 rounded-xl bg-slate-900 text-amber-400 flex items-center justify-center mb-4">
-                    <Icon className="w-6 h-6" />
+                  <div className="w-11 h-11 rounded-[12px] bg-[#101d30] text-[#b9d8ff] flex items-center justify-center mb-4">
+                    <Icon className="w-5 h-5" />
                   </div>
-                  <h3 className="text-lg font-bold text-slate-900 mb-2">
+                  <h3 className="font-[family-name:var(--font-bricolage)] text-xl font-semibold text-[#14212e] mb-2">
                     {lang === "en" ? sec.titleEn : sec.titleBn}
                   </h3>
-                  <p className="text-sm text-slate-600 leading-relaxed mb-5">
+                  <p className="text-sm text-[#59616a] leading-relaxed mb-5">
                     {lang === "en" ? sec.descEn : sec.descBn}
                   </p>
                 </div>
-                <div className="pt-4 border-t border-slate-100 space-y-2">
+                <div className="pt-4 border-t border-[#deded8] space-y-2">
                   {(lang === "en" ? sec.examplesEn : sec.examplesBn).map(
                     (ex, i) => (
                       <div
                         key={i}
-                        className="flex items-center gap-2 text-xs font-medium text-slate-700"
+                        className="flex items-center gap-2 text-xs font-medium text-[#14212e]"
                       >
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                        <CheckCircle2 className="w-4 h-4 text-[#2462a9] shrink-0" />
                         <span>{ex}</span>
                       </div>
                     )
@@ -378,31 +368,31 @@ export default function InstitutionalSupplyPage() {
       </section>
 
       {/* How Our Tender Process Works */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 mb-16">
-        <div className="bg-slate-900 text-white rounded-2xl p-6 sm:p-10">
+      <section className="w-[min(1120px,calc(100%-32px))] sm:w-[min(1120px,calc(100%-64px))] mx-auto mb-16">
+        <div className="bg-[#101d30] text-white rounded-[24px] p-7 sm:p-11">
           <div className="max-w-2xl mb-8">
-            <span className="text-xs font-bold uppercase tracking-widest text-amber-400">
-              {lang === "en" ? "Procurement Workflow" : "প্রকিউরমেন্ট প্রক্রিয়া"}
+            <span className="text-xs font-semibold text-[#77b6f0]">
+              {lang === "en" ? "Procurement workflow" : "প্রকিউরমেন্ট প্রক্রিয়া"}
             </span>
-            <h2 className="text-2xl sm:text-3xl font-bold mt-1">
+            <h2 className="font-[family-name:var(--font-bricolage)] text-2xl sm:text-4xl font-semibold mt-1">
               {lang === "en"
-                ? "How Hospital & Corporate Enlistment Works"
+                ? "How hospital & corporate enlistment works"
                 : "হাসপাতাল ও কর্পোরেট টেন্ডার প্রক্রিয়া যেভাবে কাজ করে"}
             </h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {steps.map((st) => (
               <div
                 key={st.num}
-                className="bg-slate-950/60 border border-slate-800 rounded-xl p-5"
+                className="ib-glass-panel-dark rounded-[16px] p-6"
               >
-                <span className="text-2xl font-black text-amber-400 font-mono">
+                <span className="text-lg font-semibold text-[#77b6f0]">
                   {st.num}
                 </span>
-                <h3 className="text-base font-bold text-white mt-2 mb-2">
+                <h3 className="font-[family-name:var(--font-bricolage)] text-lg font-semibold text-white mt-2 mb-2">
                   {lang === "en" ? st.titleEn : st.titleBn}
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#b8c8dc] leading-relaxed">
                   {lang === "en" ? st.descEn : st.descBn}
                 </p>
               </div>
@@ -413,10 +403,10 @@ export default function InstitutionalSupplyPage() {
 
       {/* Direct Tender & Vendor Enlistment Form */}
       <section id="tender-form" className="max-w-4xl mx-auto px-4 sm:px-6">
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-10">
+        <div className="ib-glass-card rounded-[24px] p-6 sm:p-10">
           <div className="flex items-center gap-3 mb-2">
-            <Layers className="w-6 h-6 text-amber-600" />
-            <h2 className="text-2xl font-bold text-slate-900">
+            <Layers className="w-5 h-5 text-[#2462a9]" />
+            <h2 className="font-[family-name:var(--font-bricolage)] text-2xl font-semibold text-[#14212e]">
               {lang === "en"
                 ? "Submit Institutional RFQ or Vendor Enlistment Request"
                 : "প্রাতিষ্ঠানিক দরপত্র (RFQ) বা ভেন্ডর তালিকাভুক্তির অনুরোধ পাঠান"}

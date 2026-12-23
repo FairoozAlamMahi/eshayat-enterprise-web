@@ -20,27 +20,25 @@ export function MobileThumbBar() {
   )}`;
 
   return (
-    <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-8px_24px_rgba(15,23,42,0.08)] px-3 py-2 print:hidden">
-      <div className="grid grid-cols-3 gap-2 max-w-md mx-auto">
-        {/* 1. Dual-Line Call Button */}
+    <div className="md:hidden fixed bottom-3 left-3 right-3 z-40 print:hidden">
+      <div className="ib-nav-pill on-light mx-auto max-w-md p-1.5 grid grid-cols-3 gap-1.5">
         <button
           type="button"
           onClick={() => setIsCallModalOpen(true)}
-          className="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-slate-900 active:scale-95 text-white font-bold text-xs shadow-2xs transition-transform cursor-pointer"
+          className="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-[12px] bg-[#101d30] text-white font-semibold text-xs transition-transform active:scale-95 cursor-pointer"
         >
-          <PhoneCall className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+          <PhoneCall className="w-3.5 h-3.5 text-[#77b6f0] shrink-0" />
           <span className="truncate">
-            {lang === "bn" ? "কল করুন" : "Call Now"}
+            {lang === "bn" ? "কল করুন" : "Call"}
           </span>
         </button>
 
-        {/* 2. Direct WhatsApp Button (01862-679456) */}
         <a
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => trackEvent({ type: "whatsapp_click" })}
-          className="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-emerald-600 active:scale-95 text-white font-bold text-xs shadow-2xs transition-transform"
+          className="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-[12px] bg-[#2462a9] text-white font-semibold text-xs transition-transform active:scale-95"
         >
           <MessageCircle className="w-3.5 h-3.5 shrink-0" />
           <span className="truncate">
@@ -48,18 +46,17 @@ export function MobileThumbBar() {
           </span>
         </a>
 
-        {/* 3. Multi-Item Quote Basket */}
         <button
           type="button"
           onClick={() => setIsOpen(true)}
-          className="relative flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-[#c0272d] active:scale-95 text-white font-bold text-xs shadow-2xs transition-transform cursor-pointer"
+          className="relative flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-[12px] bg-[#e7eef7] text-[#101d30] border border-[#deded8] font-semibold text-xs transition-transform active:scale-95 cursor-pointer"
         >
-          <ClipboardList className="w-3.5 h-3.5 shrink-0" />
+          <ClipboardList className="w-3.5 h-3.5 text-[#2462a9] shrink-0" />
           <span className="truncate">
-            {lang === "bn" ? "কোটেশন" : "Quote List"}
+            {lang === "bn" ? "কোটেশন" : "Quote"}
           </span>
           {items.length > 0 && (
-            <span className="bg-amber-400 text-slate-950 font-extrabold text-[10px] px-1.5 py-0.5 rounded-full leading-none">
+            <span className="bg-[#2462a9] text-white font-bold text-[10px] px-1.5 py-0.5 rounded-full leading-none">
               {items.length}
             </span>
           )}

@@ -22,94 +22,85 @@ export function CallPickerModal() {
   )}`;
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl max-w-md w-full border border-slate-200 shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+    <div className="fixed inset-0 z-50 bg-[#0b182b]/65 backdrop-blur-sm flex items-center justify-center p-4">
+      <div className="bg-[#fffefd] rounded-[24px] max-w-md w-full border border-white/80 shadow-[0_24px_64px_rgba(11,24,43,0.35)] overflow-hidden">
         {/* Modal Header */}
-        <div className="bg-[#0d2461] text-white px-5 py-4 flex items-center justify-between">
+        <div className="bg-[#101d30] text-white px-6 py-5 flex items-center justify-between">
           <div>
-            <h3 className="font-bold text-base sm:text-lg">
+            <h3 className="font-semibold text-lg tracking-[-0.03em]">
               {t(UI_TEXT.callModal.title)}
             </h3>
-            <p className="text-xs text-blue-200">
+            <p className="text-xs text-[#b8c8dc] mt-0.5">
               {t(UI_TEXT.callModal.subtitle)}
             </p>
           </div>
           <button
             type="button"
             onClick={() => setIsCallModalOpen(false)}
-            className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
+            className="p-2 rounded-[10px] bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
             aria-label="Close"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Phone Options */}
-        <div className="p-5 space-y-3">
-          {/* Line 1: 01862-679456 */}
+        <div className="p-6 space-y-3 bg-[#f5f3ed]">
           <a
             href={`tel:${COMPANY_INFO.phonePrimaryRaw}`}
             onClick={() => {
-              trackEvent({
-                type: "call_click",
-                phoneLine: "01862-679456",
-              });
+              trackEvent({ type: "call_click", phoneLine: "01862-679456" });
               setIsCallModalOpen(false);
             }}
-            className="flex items-center justify-between p-4 rounded-xl border-2 border-slate-200 hover:border-[#0d2461] bg-slate-50 hover:bg-blue-50/40 transition-all group"
+            className="ib-glass-card flex items-center justify-between p-4 rounded-[16px] group"
           >
             <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-xl bg-[#0d2461] text-white flex items-center justify-center shrink-0">
-                <Building2 className="w-5 h-5" />
+              <div className="w-10 h-10 rounded-[12px] bg-[#101d30] text-white flex items-center justify-center shrink-0">
+                <Building2 className="w-4 h-4" />
               </div>
               <div>
-                <div className="text-xs font-semibold text-slate-500">
+                <div className="text-xs font-medium text-[#59616a]">
                   {t(UI_TEXT.callModal.line1Label)}
                 </div>
-                <div className="text-lg font-extrabold text-[#0d2461] group-hover:text-[#c0272d]">
+                <div className="text-base font-bold text-[#14212e] group-hover:text-[#2462a9]">
                   {COMPANY_INFO.phonePrimary}
                 </div>
               </div>
             </div>
-            <span className="px-3 py-1.5 rounded-lg bg-[#0d2461] text-white text-xs font-bold inline-flex items-center gap-1">
+            <span className="px-3 py-1.5 rounded-[10px] bg-[#101d30] text-white text-xs font-semibold inline-flex items-center gap-1">
               <PhoneCall className="w-3.5 h-3.5" />
               {lang === "bn" ? "কল" : "Call"}
             </span>
           </a>
 
-          {/* Line 2: Efaz Alam (01309-816266) */}
           <a
             href={`tel:${COMPANY_INFO.phoneSalesRaw}`}
             onClick={() => {
-              trackEvent({
-                type: "call_click",
-                phoneLine: "01309-816266",
-              });
+              trackEvent({ type: "call_click", phoneLine: "01309-816266" });
               setIsCallModalOpen(false);
             }}
-            className="flex items-center justify-between p-4 rounded-xl border-2 border-slate-200 hover:border-[#c0272d] bg-slate-50 hover:bg-red-50/40 transition-all group"
+            className="ib-glass-card flex items-center justify-between p-4 rounded-[16px] group"
           >
             <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-xl bg-[#c0272d] text-white flex items-center justify-center shrink-0">
-                <UserCheck className="w-5 h-5" />
+              <div className="w-10 h-10 rounded-[12px] bg-[#2462a9] text-white flex items-center justify-center shrink-0">
+                <UserCheck className="w-4 h-4" />
               </div>
               <div>
-                <div className="text-xs font-semibold text-slate-500">
+                <div className="text-xs font-medium text-[#59616a]">
                   {t(UI_TEXT.callModal.line2Label)}
                 </div>
-                <div className="text-lg font-extrabold text-[#0d2461] group-hover:text-[#c0272d]">
+                <div className="text-base font-bold text-[#14212e] group-hover:text-[#2462a9]">
                   {COMPANY_INFO.phoneSales}
                 </div>
               </div>
             </div>
-            <span className="px-3 py-1.5 rounded-lg bg-[#c0272d] text-white text-xs font-bold inline-flex items-center gap-1">
+            <span className="px-3 py-1.5 rounded-[10px] bg-[#2462a9] text-white text-xs font-semibold inline-flex items-center gap-1">
               <PhoneCall className="w-3.5 h-3.5" />
               {lang === "bn" ? "কল" : "Call"}
             </span>
           </a>
 
-          {/* Direct WhatsApp Button (Always 01862-679456) */}
-          <div className="pt-2 border-t border-slate-100">
+          <div className="pt-2 border-t border-[#deded8]">
             <a
               href={whatsappUrl}
               target="_blank"
@@ -118,9 +109,9 @@ export function CallPickerModal() {
                 trackEvent({ type: "whatsapp_click" });
                 setIsCallModalOpen(false);
               }}
-              className="w-full py-3 px-4 rounded-xl bg-[#16a34a] hover:bg-[#15803d] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition-colors"
+              className="ib-btn ib-btn-blue w-full text-sm"
             >
-              <MessageCircle className="w-4 h-4" />
+              <MessageCircle className="w-4 h-4 text-[#2462a9]" />
               <span>{t(UI_TEXT.callModal.whatsappInstead)}</span>
             </a>
           </div>

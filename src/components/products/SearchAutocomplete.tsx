@@ -349,18 +349,18 @@ export default function SearchAutocomplete({
     <div
       ref={containerRef}
       className={`relative w-full ${
-        variant === "hero" ? "max-w-xl" : "lg:w-96"
+        variant === "hero" ? "max-w-xl mx-auto" : "lg:w-96"
       }`}
     >
       <form
         onSubmit={handleFormSubmit}
-        className={`bg-white flex items-center transition-all ${
+        className={`flex items-center transition-all ${
           variant === "hero"
-            ? "p-1.5 rounded-2xl shadow-xl gap-1.5 border border-slate-200 focus-within:ring-2 focus-within:ring-amber-400"
-            : "p-1 rounded-xl shadow-lg gap-1 border border-slate-200 focus-within:ring-2 focus-within:ring-amber-400"
+            ? "p-1.5 rounded-[14px] gap-1.5 bg-white/88 backdrop-blur-xl border border-white/80 shadow-[0_12px_36px_-10px_rgba(11,24,43,0.32)] focus-within:ring-2 focus-within:ring-[#77b6f0]"
+            : "p-1 rounded-[12px] gap-1 bg-white/90 backdrop-blur-md border border-white/80 shadow-sm focus-within:ring-2 focus-within:ring-[#4793df]"
         }`}
       >
-        <Search className="w-4 h-4 sm:w-5 sm:h-5 text-slate-400 ml-2.5 sm:ml-3 shrink-0" />
+        <Search className="w-4 h-4 sm:w-5 sm:h-5 text-[#59616a] ml-2.5 sm:ml-3 shrink-0" />
         <input
           ref={inputRef}
           type="text"
@@ -376,13 +376,13 @@ export default function SearchAutocomplete({
             placeholder ||
             (lang === "bn"
               ? "পণ্য খুঁজুন (Safety Shoes, Pipette, Gloves)..."
-              : "Search shoes, reagent bottles, pipettes, gloves...")
+              : "Search safety shoes, reagent bottles, pipettes, gloves...")
           }
           aria-label="Search products"
           aria-expanded={isOpen}
           aria-autocomplete="list"
           autoComplete="off"
-          className="w-full min-w-0 py-2 px-1.5 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 outline-none"
+          className="w-full min-w-0 py-2 px-1.5 text-xs sm:text-sm text-[#14212e] placeholder:text-[#59616a]/80 bg-transparent outline-none"
         />
 
         {value && (
@@ -393,7 +393,7 @@ export default function SearchAutocomplete({
               setActiveIndex(-1);
               inputRef.current?.focus();
             }}
-            className="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg transition-colors cursor-pointer shrink-0"
+            className="p-1.5 text-[#59616a] hover:text-[#14212e] rounded-lg transition-colors cursor-pointer shrink-0"
             aria-label="Clear search"
           >
             <X className="w-4 h-4" />
@@ -403,7 +403,7 @@ export default function SearchAutocomplete({
         {variant === "hero" && (
           <button
             type="submit"
-            className="px-4 sm:px-5 py-2.5 rounded-xl bg-[#c0272d] hover:bg-[#a31f24] text-white font-bold text-xs sm:text-sm shrink-0 transition-colors cursor-pointer"
+            className="px-4 sm:px-5 py-2.5 rounded-[10px] bg-[#101d30] hover:bg-[#1a2f4d] text-white font-semibold text-xs sm:text-sm shrink-0 transition-colors cursor-pointer"
           >
             {lang === "bn" ? "খুঁজুন" : "Search"}
           </button>

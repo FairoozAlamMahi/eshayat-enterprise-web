@@ -89,24 +89,24 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 pb-16">
-      {/* Header */}
-      <section className="bg-slate-950 text-white py-12 sm:py-16 border-b border-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 text-xs font-semibold mb-3">
-            <MapPin className="w-3.5 h-3.5 text-amber-400" />
+    <div className="min-h-screen bg-[#f5f3ed] pb-20">
+      {/* Atmospheric Subpage Header */}
+      <section className="ib-subhero text-white pt-28 sm:pt-36 pb-14 sm:pb-18">
+        <div className="w-[min(1120px,calc(100%-32px))] sm:w-[min(1120px,calc(100%-64px))] mx-auto">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/12 border border-white/25 text-[#d2e7fd] text-xs font-semibold mb-4 backdrop-blur-md">
+            <MapPin className="w-3.5 h-3.5 text-[#b9d8ff]" />
             <span>
               {lang === "en"
-                ? "Mirpur, Dhaka-1216 • Wholesale & Tender Desk"
-                : "মিরপুর, ঢাকা-১২১৬ • পাইকারি ও টেন্ডার ডেস্ক"}
+                ? "Mirpur, Dhaka-1216 · Wholesale & tender desk"
+                : "মিরপুর, ঢাকা-১২১৬ · পাইকারি ও টেন্ডার ডেস্ক"}
             </span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-3">
+          <h1 className="font-[family-name:var(--font-bricolage)] text-[clamp(32px,4.2vw,52px)] font-semibold tracking-[-0.045em] mb-3">
             {lang === "en"
               ? "Contact M/S Eshayat Enterprise"
               : "মেসার্স এশায়েত এন্টারপ্রাইজের সাথে যোগাযোগ"}
           </h1>
-          <p className="text-slate-300 text-sm sm:text-base max-w-2xl">
+          <p className="text-[#e0eaf8] text-sm sm:text-base max-w-2xl leading-relaxed">
             {lang === "en"
               ? "Connect directly with Efaz Alam (Business Manager) or our primary wholesale desk for instant WhatsApp quotes, institutional tenders, and product samples."
               : "তাৎক্ষণিক হোয়াটসঅ্যাপ কোটেশন, প্রাতিষ্ঠানিক টেন্ডার এবং পণ্যের স্যাম্পলের জন্য সরাসরি ইফাজ আলম (বিজনেস ম্যানেজার) বা আমাদের প্রধান পাইকারি ডেস্কে যোগাযোগ করুন।"}
@@ -114,20 +114,20 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div className="w-[min(1120px,calc(100%-32px))] sm:w-[min(1120px,calc(100%-64px))] mx-auto pt-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Left Column: Direct Contact Cards & Business Card */}
         <div className="lg:col-span-5 space-y-5">
           {/* Primary Hotline & WhatsApp Card */}
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
-            <span className="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 mb-3">
+          <div className="ib-glass-card rounded-[20px] p-6">
+            <span className="ib-eyebrow block mb-1.5">
               {lang === "en"
-                ? "Line 1 • Primary Sales & WhatsApp"
-                : "লাইন ১ • প্রধান সেলস ও হোয়াটসঅ্যাপ"}
+                ? "Line 1 · Primary sales & WhatsApp"
+                : "লাইন ১ · প্রধান সেলস ও হোয়াটসঅ্যাপ"}
             </span>
-            <h2 className="text-xl font-extrabold text-slate-900 mb-1">
+            <h2 className="font-[family-name:var(--font-bricolage)] text-2xl font-semibold text-[#14212e] mb-1">
               {COMPANY_INFO.phonePrimary}
             </h2>
-            <p className="text-xs text-slate-500 mb-4">
+            <p className="text-xs text-[#59616a] mb-4">
               {lang === "en"
                 ? "All WhatsApp product inquiries & direct office calls route to this number."
                 : "সকল হোয়াটসঅ্যাপ মেসেজ এবং অফিস কল এই নম্বরে গ্রহণ করা হয়।"}
@@ -142,46 +142,41 @@ export default function ContactPage() {
                     lang,
                   })
                 }
-                className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-colors"
+                className="ib-btn ib-btn-navy min-h-[42px] px-3 text-xs"
               >
-                <PhoneCall className="w-3.5 h-3.5 text-amber-400" />
-                <span>{lang === "en" ? "Call Line 1" : "কল করুন (লাইন ১)"}</span>
+                <PhoneCall className="w-3.5 h-3.5 text-[#77b6f0]" />
+                <span>{lang === "en" ? "Call Line 1" : "কল করুন"}</span>
               </a>
               <a
                 href={getCustomSourcingWhatsAppUrl("Wholesale Inquiry", lang)}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() =>
-                  trackEvent({
-                    type: "whatsapp_click",
-                    lang,
-                  })
-                }
-                className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors"
+                onClick={() => trackEvent({ type: "whatsapp_click", lang })}
+                className="ib-btn ib-btn-blue min-h-[42px] px-3 text-xs"
               >
-                <MessageCircle className="w-3.5 h-3.5" />
-                <span>{lang === "en" ? "WhatsApp Chat" : "হোয়াটসঅ্যাপ চ্যাট"}</span>
+                <MessageCircle className="w-3.5 h-3.5 text-[#2462a9]" />
+                <span>{lang === "en" ? "WhatsApp" : "হোয়াটসঅ্যাপ"}</span>
               </a>
             </div>
           </div>
 
           {/* Efaz Alam Direct Line Card */}
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
-            <div className="flex items-center gap-2 mb-2">
-              <UserCheck className="w-4 h-4 text-amber-600" />
-              <span className="text-xs font-bold uppercase tracking-wider text-amber-700">
+          <div className="ib-glass-panel-blue rounded-[20px] p-6">
+            <div className="flex items-center gap-2 mb-1.5">
+              <UserCheck className="w-4 h-4 text-[#2462a9]" />
+              <span className="text-xs font-semibold text-[#2462a9]">
                 {lang === "en"
-                  ? "Line 2 • Direct Management Line"
-                  : "লাইন ২ • সরাসরি ব্যবস্থাপনা লাইন"}
+                  ? "Line 2 · Direct management line"
+                  : "লাইন ২ · সরাসরি ব্যবস্থাপনা লাইন"}
               </span>
             </div>
-            <h2 className="text-lg font-bold text-slate-900">
+            <h2 className="font-[family-name:var(--font-bricolage)] text-lg font-semibold text-[#101d30]">
               {t(COMPANY_INFO.managerName)}{" "}
-              <span className="text-xs font-normal text-slate-500">
+              <span className="text-xs font-normal text-[#263d56]">
                 ({t(COMPANY_INFO.managerRole)})
               </span>
             </h2>
-            <p className="text-xl font-extrabold text-slate-900 mt-1 mb-4">
+            <p className="font-[family-name:var(--font-bricolage)] text-2xl font-semibold text-[#101d30] mt-1 mb-4">
               {COMPANY_INFO.phoneSales}
             </p>
             <a
@@ -193,9 +188,9 @@ export default function ContactPage() {
                   lang,
                 })
               }
-              className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition-colors"
+              className="ib-btn ib-btn-light w-full min-h-[42px] text-xs"
             >
-              <PhoneCall className="w-3.5 h-3.5" />
+              <PhoneCall className="w-3.5 h-3.5 text-[#2462a9]" />
               <span>
                 {lang === "en"
                   ? "Call Efaz Alam (01309-816266)"
@@ -205,7 +200,7 @@ export default function ContactPage() {
           </div>
 
           {/* Office Address, Email & Hours */}
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
+          <div className="ib-glass-card rounded-[20px] p-6 space-y-4">
             <div className="flex items-start gap-3">
               <MapPin className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
               <div>
@@ -297,10 +292,10 @@ export default function ContactPage() {
 
         {/* Right Column: Corporate RFQ Form & Map */}
         <div className="lg:col-span-7 space-y-6">
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs">
+          <div className="ib-glass-card rounded-[24px] p-6 sm:p-8">
             <div className="flex items-center gap-2.5 mb-2">
-              <Building2 className="w-5 h-5 text-amber-600" />
-              <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
+              <Building2 className="w-5 h-5 text-[#2462a9]" />
+              <h2 className="font-[family-name:var(--font-bricolage)] text-xl sm:text-2xl font-semibold text-[#14212e]">
                 {lang === "en"
                   ? "Send a Wholesale Quotation or Sourcing Inquiry"
                   : "পাইকারি কোটেশন বা সোর্সিং বার্তা পাঠান"}

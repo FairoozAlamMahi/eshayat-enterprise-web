@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { MessageCircle, ClipboardList, Sparkles, PhoneCall } from "lucide-react";
+import { MessageCircle, ClipboardList, PhoneCall } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useRfqBasket } from "@/context/RfqBasketContext";
 import { UI_TEXT } from "@/data/translations";
@@ -21,31 +21,30 @@ export function CustomSourcingCard({
   const whatsappUrl = getCustomSourcingWhatsAppUrl(divisionName, lang);
 
   return (
-    <div className="bg-gradient-to-br from-[#0d2461] via-[#132f7c] to-[#091945] text-white rounded-2xl p-6 border-2 border-amber-400/40 shadow-lg flex flex-col justify-between">
+    <div className="ib-glass-panel-blue rounded-[18px] p-6 flex flex-col justify-between text-[#14212e]">
       <div>
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-xs font-bold mb-3">
-          <Sparkles className="w-3.5 h-3.5" />
-          <span>{t(UI_TEXT.sourcingCard.badge)}</span>
-        </div>
+        <span className="ib-eyebrow block mb-2">
+          {t(UI_TEXT.sourcingCard.badge)}
+        </span>
 
-        <h3 className="font-extrabold text-lg text-white leading-snug mb-2">
+        <h3 className="font-[family-name:var(--font-bricolage)] font-semibold text-[22px] text-[#101d30] leading-[1.15] tracking-[-0.035em] mb-3">
           {t(UI_TEXT.sourcingCard.title)}
         </h3>
 
-        <p className="text-xs text-blue-100 leading-relaxed mb-4">
+        <p className="text-[13px] text-[#263d56] leading-relaxed mb-5">
           {sourcingNote || t(UI_TEXT.sourcingCard.desc)}
         </p>
 
-        <div className="bg-white/10 rounded-xl p-3 mb-5 border border-white/15 text-xs text-blue-100 space-y-1">
-          <div className="font-bold text-amber-300">
+        <div className="border-t border-[#365d85]/18 divide-y divide-[#365d85]/18 text-xs text-[#14212e] mb-6">
+          <div className="py-2.5 font-medium">
             {lang === "bn"
-              ? "✓ হাসপাতাল ও ফ্যাক্টরি এনলিস্টমেন্ট সাপ্লাই"
-              : "✓ Enlisted Hospital & Factory Sourcing"}
+              ? "হাসপাতাল ও ফ্যাক্টরি এনলিস্টমেন্ট সাপ্লাই"
+              : "Enlisted hospital & factory sourcing"}
           </div>
-          <div>
+          <div className="py-2.5 text-[#263d56]">
             {lang === "bn"
-              ? "✓ ২০+ অতিরিক্ত ব্র্যান্ডের সেফটি সুজ, ল্যাব গ্লাসওয়্যার ও মেডিকেল ফার্নিচার"
-              : "✓ 20+ Additional Shoe Brands, Lab Models & Hospital Beds"}
+              ? "২০+ অতিরিক্ত ব্র্যান্ডের সেফটি সুজ, ল্যাব গ্লাসওয়্যার ও মেডিকেল ফার্নিচার"
+              : "20+ additional shoe brands, lab models & hospital beds"}
           </div>
         </div>
       </div>
@@ -56,9 +55,9 @@ export function CustomSourcingCard({
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => trackEvent({ type: "whatsapp_click" })}
-          className="w-full py-2.5 px-4 rounded-xl bg-[#16a34a] hover:bg-[#15803d] text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm transition-colors"
+          className="ib-btn ib-btn-navy w-full text-xs"
         >
-          <MessageCircle className="w-4 h-4" />
+          <MessageCircle className="w-4 h-4 text-[#77b6f0]" />
           <span>{t(UI_TEXT.sourcingCard.ctaWhatsapp)}</span>
         </a>
 
@@ -66,18 +65,18 @@ export function CustomSourcingCard({
           <button
             type="button"
             onClick={() => setIsOpen(true)}
-            className="py-2 px-3 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+            className="ib-btn ib-btn-light text-xs px-3 min-h-[40px]"
           >
-            <ClipboardList className="w-3.5 h-3.5 text-amber-300" />
+            <ClipboardList className="w-3.5 h-3.5 text-[#2462a9]" />
             <span>{t(UI_TEXT.sourcingCard.ctaRfq)}</span>
           </button>
           <button
             type="button"
             onClick={() => setIsCallModalOpen(true)}
-            className="py-2 px-3 rounded-xl bg-[#c0272d] hover:bg-[#a31f24] text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+            className="ib-btn ib-btn-light text-xs px-3 min-h-[40px]"
           >
-            <PhoneCall className="w-3.5 h-3.5" />
-            <span>{lang === "bn" ? "সরাসরি কল" : "Call Manager"}</span>
+            <PhoneCall className="w-3.5 h-3.5 text-[#2462a9]" />
+            <span>{lang === "bn" ? "সরাসরি কল" : "Call desk"}</span>
           </button>
         </div>
       </div>
