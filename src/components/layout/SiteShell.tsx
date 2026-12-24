@@ -1,8 +1,9 @@
 "use client";
 
-import { Suspense, useEffect } from "react";
+import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { useLanguage } from "@/context/LanguageContext";
+import { CatalogueParams } from "@/components/layout/CatalogueParams";
 import { CategoryRail } from "@/components/layout/CategoryRail";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -31,9 +32,9 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         {t({ en: "Skip to content", bn: "মূল অংশে যান" })}
       </a>
       <CategoryRail />
-      <Suspense>
+      <CatalogueParams>
         <Header />
-      </Suspense>
+      </CatalogueParams>
       <main id="content" className="min-h-[60vh]">
         {children}
       </main>

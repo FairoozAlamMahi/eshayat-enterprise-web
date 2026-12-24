@@ -6,21 +6,31 @@ import { useRfqBasket } from "@/context/RfqBasketContext";
 import { ProductImage } from "@/components/ui/ProductImage";
 import type { Product } from "@/data/initialProducts";
 
+/** Ids already saved in this browser, so restoring them is not announced. */
+function savedIds(): string[] {
+  try {
+    const list = JSON.parse(localStorage.getItem("eshayat_rfq_basket") || "[]");
+    return Array.isArray(list) ? list.map((i) => i?.product?.id).filter(Boolean) : [];
+  } catch {
+    return [];
+  }
+}
+
 /** Confirms an item went into the quote list, with a way to open the list. */
 export function QuoteToast() {
   const { t } = useLanguage();
   const { items, isOpen, setIsOpen } = useRfqBasket();
   const known = useRef<Set<string> | null>(null);
-  const mounted = useRef(0);
+  const seen = useRef<typeof items | null>(null);
   const [added, setAdded] = useState<Product | null>(null);
 
   useEffect(() => {
-    if (!mounted.current) mounted.current = Date.now();
-    const ids = new Set(items.map((i) => i.product.id));
+    if (seen.current === items) return;
+    seen.current = items;
+    const ids = items.map((i) => i.product.id);
     const before = known.current;
-    known.current = ids;
-    // The first change after load is the saved list being restored.
-    if (!before || Date.now() - mounted.current < 400) return;
+    known.current = new Set(before ? ids : [...ids, ...savedIds()]);
+    if (!before) return;
     const fresh = items.find((i) => !before.has(i.product.id));
     if (fresh) setAdded(fresh.product);
   }, [items]);

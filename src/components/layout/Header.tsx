@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname } from "next/navigation";
+import { useCatalogueParams } from "@/components/layout/CatalogueParams";
 import { ChevronDown, ClipboardList, Menu, Phone } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useRfqBasket } from "@/context/RfqBasketContext";
@@ -50,8 +51,7 @@ export function Header() {
   const { items, setIsOpen, setIsCallModalOpen } = useRfqBasket();
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
-  const params = useSearchParams();
-  const current = pathname === "/products" ? params.get("division") : null;
+  const { division: current } = useCatalogueParams();
 
   const count = items.length;
   const listLabel = t({ en: "Quote list", bn: "কোটেশন লিস্ট" });

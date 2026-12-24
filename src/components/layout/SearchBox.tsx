@@ -1,7 +1,8 @@
 "use client";
 
 import { FormEvent, KeyboardEvent, useEffect, useId, useMemo, useRef, useState } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { useCatalogueParams } from "@/components/layout/CatalogueParams";
 import { Search, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useProducts } from "@/hooks/useProducts";
@@ -20,7 +21,7 @@ export function SearchBox({ className = "" }: { className?: string }) {
   const { t } = useLanguage();
   const router = useRouter();
   const pathname = usePathname();
-  const params = useSearchParams();
+  const { query: urlQuery } = useCatalogueParams();
   const products = useProducts();
   const listId = useId();
   const boxRef = useRef<HTMLFormElement>(null);
@@ -30,7 +31,6 @@ export function SearchBox({ className = "" }: { className?: string }) {
   const [cursor, setCursor] = useState(-1);
 
   // Keep the box in step with the catalogue's ?q= and clear it elsewhere.
-  const urlQuery = pathname === "/products" ? params.get("q") ?? "" : "";
   useEffect(() => {
     setQuery(urlQuery);
     setOpen(false);
