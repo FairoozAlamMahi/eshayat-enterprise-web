@@ -1,369 +1,366 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { useParams } from "next/navigation";
+import { useEffect, useMemo, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
+import { useParams } from "next/navigation";
 import {
-  ArrowLeft,
-  MessageCircle,
+  ChevronLeft,
+  ChevronRight,
+  LayoutGrid,
+  Maximize2,
+  Minus,
+  Phone,
   Plus,
-  Check,
-  ShieldCheck,
-  PhoneCall,
   Printer,
-  CheckCircle2,
-  ZoomIn,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useRfqBasket } from "@/context/RfqBasketContext";
-import { INITIAL_PRODUCTS, Product } from "@/data/initialProducts";
+import { useProducts } from "@/hooks/useProducts";
+import { rememberProduct } from "@/hooks/useRecentlyViewed";
+import { INITIAL_PRODUCTS } from "@/data/initialProducts";
 import { getDivisionById } from "@/data/divisions";
-import { COMPANY_INFO, UI_TEXT } from "@/data/translations";
-import { getProductWhatsAppUrl } from "@/lib/whatsapp";
-import { ImageLightbox } from "@/components/products/ImageLightbox";
+import { catalogueHref, categoryLabel } from "@/data/categories";
+import { COMPANY_INFO } from "@/data/translations";
+import { productGallery } from "@/data/productPhotos";
 import { trackEvent } from "@/lib/trackClient";
+import { Breadcrumb } from "@/components/ui/Breadcrumb";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Sheet } from "@/components/ui/Sheet";
+import { AddToQuoteButton, WhatsAppButton } from "@/components/products/ProductActions";
+import { ProductCard, ProductPills } from "@/components/products/ProductCard";
+import { Logo } from "@/components/layout/Header";
+
+const UNITS = [
+  { id: "pcs", label: { en: "pieces", bn: "পিস" } },
+  { id: "pairs", label: { en: "pairs", bn: "জোড়া" } },
+  { id: "box", label: { en: "boxes", bn: "বক্স" } },
+  { id: "carton", label: { en: "cartons", bn: "কার্টন" } },
+];
+
+/** "Lead words: rest" and "Lead words (rest)" get a bold lead. */
+function Feature({ text }: { text: string }) {
+  const match = text.match(/^(.{3,42}?)((?::| \(| [–—]) ?\D.*)$/);
+  if (!match) return <>{text}</>;
+  return (
+    <>
+      <strong className="font-semibold text-ink">{match[1]}</strong>
+      {match[2]}
+    </>
+  );
+}
 
 export default function ProductDetailPage() {
-  const params = useParams();
-  const slug = params?.slug as string;
-  const { lang, t } = useLanguage();
-  const { addItem, isInBasket, setIsCallModalOpen } = useRfqBasket();
+  const slug = String(useParams()?.slug ?? "");
+  const { t, lang } = useLanguage();
+  const { setIsCallModalOpen } = useRfqBasket();
+  const products = useProducts();
 
-  const [product, setProduct] = useState<Product | undefined>(() =>
-    INITIAL_PRODUCTS.find((p) => p.slug === slug || p.id === slug)
-  );
-  const [activeImage, setActiveImage] = useState<string>("");
-  const [quantityNote, setQuantityNote] = useState<string>("");
-  const [lightboxOpen, setLightboxOpen] = useState<boolean>(false);
+  const product =
+    products.find((p) => p.slug === slug || p.id === slug) ??
+    INITIAL_PRODUCTS.find((p) => p.slug === slug || p.id === slug);
 
+  const [shown, setShown] = useState(0);
+  const [zoomed, setZoomed] = useState(false);
+  const [amount, setAmount] = useState(10);
+  const [unit, setUnit] = useState(UNITS[0].id);
+
+  const productId = product?.id;
   useEffect(() => {
-    fetch("/api/products")
-      .then((r) => r.json())
-      .then((d) => {
-        if (d.products) {
-          const found = d.products.find(
-            (p: Product) => p.slug === slug || p.id === slug
-          );
-          if (found) {
-            setProduct(found);
-            setActiveImage(found.image);
-            trackEvent({
-              type: "product_view",
-              productId: found.id,
-              productTitle: found.title.en,
-              divisionId: found.divisionId,
-            });
-          }
-        }
-      })
-      .catch(() => {});
-  }, [slug]);
+    setShown(0);
+    if (!product) return;
+    if (product.subcategoryId === "safety-footwear" || product.subcategoryId === "hand-protection") {
+      setUnit("pairs");
+    }
+    rememberProduct(product.slug);
+    trackEvent({
+      type: "product_view",
+      productId: product.id,
+      productTitle: product.title.en,
+      divisionId: product.divisionId,
+    });
+    // Only when a different product is opened, not when live data refreshes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [productId]);
+
+  const related = useMemo(() => {
+    if (!product) return [];
+    const others = products.filter((p) => p.id !== product.id);
+    return [
+      ...others.filter((p) => p.subcategoryId === product.subcategoryId),
+      ...others.filter((p) => p.divisionId === product.divisionId && p.subcategoryId !== product.subcategoryId),
+      ...others.filter((p) => p.divisionId !== product.divisionId && p.featured),
+    ].slice(0, 4);
+  }, [products, product]);
 
   if (!product) {
     return (
-      <div className="max-w-4xl mx-auto px-4 py-16 text-center space-y-4">
-        <h1 className="font-extrabold text-2xl text-[#0d2461]">
-          {lang === "bn" ? "পণ্যটি খুঁজে পাওয়া যায়নি" : "Product Not Found"}
-        </h1>
-        <Link
-          href="/products"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0d2461] text-white font-bold text-xs"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>{lang === "bn" ? "ক্যাটালগে ফিরে যান" : "Back to Catalogue"}</span>
-        </Link>
+      <div className="wrap pt-[10px]">
+        <div className="card px-6 py-20 text-center">
+          <h1 className="text-[26px] font-medium text-ink">
+            {t({ en: "We could not find that product", bn: "পণ্যটি পাওয়া যায়নি" })}
+          </h1>
+          <Link href="/products" className="btn btn-brand mt-6">
+            {t({ en: "See all products", bn: "সকল পণ্য দেখুন" })}
+          </Link>
+        </div>
       </div>
     );
   }
 
   const division = getDivisionById(product.divisionId);
-  const inBasket = isInBasket(product.id);
-  const whatsappUrl = getProductWhatsAppUrl(product, lang, quantityNote);
-  const gallery =
-    product.gallery && product.gallery.length > 0
-      ? product.gallery
-      : [product.image];
-  const displayImg = activeImage || product.image;
-  const featuresList =
-    lang === "bn" && product.features.bn.length > 0
-      ? product.features.bn
-      : product.features.en;
+  const sub = division?.subcategories.find((s) => s.id === product.subcategoryId);
+  const gallery = productGallery(product);
+  const current = gallery[Math.min(shown, gallery.length - 1)];
+  const unitLabel = UNITS.find((u) => u.id === unit)!.label;
+  const quantity = `${amount} ${t(unitLabel)}`;
+  const features =
+    lang === "bn" && product.features.bn.length > 0 ? product.features.bn : product.features.en;
 
-  const quickQuantities =
-    lang === "bn"
-      ? ["১০ পিস / জোড়া", "৫০ পিস / জোড়া", "৫ কার্টন", "টেন্ডার BOQ অনুযায়ী"]
-      : ["10 Pcs / Pairs", "50 Pcs / Pairs", "5 Cartons", "As per Tender BOQ"];
+  const siblings = products.filter((p) => p.divisionId === product.divisionId);
+  const at = siblings.findIndex((p) => p.id === product.id);
+  const previous = siblings[(at - 1 + siblings.length) % siblings.length];
+  const next = siblings[(at + 1) % siblings.length];
+
+  const stock = {
+    in_stock: { en: "In stock", bn: "স্টকে আছে" },
+    available_bulk: { en: "Available for bulk order", bn: "বাল্ক অর্ডারে পাওয়া যায়" },
+    custom_sourcing: { en: "Supplied to order", bn: "অর্ডারে সরবরাহ করা হয়" },
+  }[product.status];
+
+  const pager = "grid size-9 place-items-center rounded-full text-ink hover:bg-brand-tint hover:text-brand";
+  const stepper = "grid w-10 place-items-center text-ink hover:bg-brand-tint hover:text-brand disabled:text-[#b6c0d0]";
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-8 sm:py-12">
-      {/* Breadcrumb (Responsive wrapping on 390px mobile) */}
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-200 print:hidden">
-        <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500 font-medium min-w-0">
-          <Link href="/" className="hover:text-[#0d2461] shrink-0">
-            {lang === "bn" ? "হোম" : "Home"}
-          </Link>
-          <span>›</span>
-          <Link href="/products" className="hover:text-[#0d2461] shrink-0">
-            {lang === "bn" ? "ক্যাটালগ" : "Catalogue"}
-          </Link>
-          {division && (
-            <>
-              <span>›</span>
-              <Link
-                href={`/products?division=${division.id}`}
-                className="hover:text-[#0d2461]"
-              >
-                {t(division.shortName)}
-              </Link>
-            </>
-          )}
-          <span>›</span>
-          <span className="text-[#0d2461] font-bold break-words">
-            {t(product.title)}
-          </span>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => window.print()}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer shrink-0"
-        >
-          <Printer className="w-3.5 h-3.5 text-[#c0272d]" />
-          <span>
-            {lang === "bn"
-              ? "স্পেক শিট প্রিন্ট / PDF"
-              : "Print Product Spec Sheet"}
-          </span>
-        </button>
+    <div className="bg-white pb-2 print:pb-0">
+      <div className="mb-6 hidden items-center justify-between border-b border-line pb-4 print:flex">
+        <Logo className="h-12 w-auto" />
+        <p className="text-right text-[12px] leading-snug">
+          {COMPANY_INFO.phonePrimary}, {COMPANY_INFO.phoneSales}
+          <br />
+          {COMPANY_INFO.email}
+          <br />
+          {t(COMPANY_INFO.address)}
+        </p>
       </div>
 
-      {/* Main Product Sheet */}
-      <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-        {/* Left 5 Cols: Image & Gallery */}
-        <div className="lg:col-span-5 space-y-3">
-          <div
-            onClick={() => setLightboxOpen(true)}
-            className="relative group rounded-2xl border border-slate-200 bg-white p-3 overflow-hidden aspect-square flex items-center justify-center cursor-zoom-in"
-          >
-            <img
-              src={displayImg}
-              alt={t(product.title)}
-              className="w-full h-full object-contain group-hover:scale-[1.02] transition-transform"
-            />
-            <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-slate-900/75 text-white text-[11px] font-semibold inline-flex items-center gap-1 opacity-85 group-hover:opacity-100 transition-opacity print:hidden">
-              <ZoomIn className="w-3.5 h-3.5 text-amber-400" />
-              <span>{lang === "bn" ? "বড় করে দেখুন" : "Tap to Zoom"}</span>
-            </span>
+      <div className="wrap">
+        <div className="no-print flex items-start justify-between gap-4 py-4 sm:py-5">
+          <Breadcrumb
+            items={[
+              { label: t({ en: "Home", bn: "হোম" }), href: "/" },
+              ...(division ? [{ label: t(categoryLabel(division.id)), href: catalogueHref(division.id) }] : []),
+              ...(division && sub ? [{ label: t(sub.name), href: catalogueHref(division.id, sub.id) }] : []),
+              { label: t(product.title) },
+            ]}
+            className="min-w-0 pt-[5px]"
+          />
+          <div className="hidden shrink-0 items-center md:flex">
+            <Link href={`/products/${previous.slug}`} aria-label={`${t({ en: "Previous", bn: "আগের" })}: ${t(previous.title)}`} className={pager}>
+              <ChevronLeft className="size-[18px]" />
+            </Link>
+            <Link href={catalogueHref(product.divisionId)} aria-label={t({ en: "Back to category", bn: "বিভাগে ফিরে যান" })} className={pager}>
+              <LayoutGrid className="size-4" />
+            </Link>
+            <Link href={`/products/${next.slug}`} aria-label={`${t({ en: "Next", bn: "পরের" })}: ${t(next.title)}`} className={pager}>
+              <ChevronRight className="size-[18px]" />
+            </Link>
           </div>
-
-          {gallery.length > 1 && (
-            <div className="flex gap-2.5 overflow-x-auto pb-1">
-              {gallery.map((imgUrl, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => setActiveImage(imgUrl)}
-                  className={`w-16 h-16 rounded-xl border-2 bg-white p-1 overflow-hidden shrink-0 cursor-pointer transition-all ${
-                    displayImg === imgUrl
-                      ? "border-[#c0272d] shadow-xs"
-                      : "border-slate-200 opacity-70 hover:opacity-100"
-                  }`}
-                >
-                  <img
-                    src={imgUrl}
-                    alt={`${t(product.title)} view ${idx + 1}`}
-                    className="w-full h-full object-contain"
-                  />
-                </button>
-              ))}
-            </div>
-          )}
         </div>
 
-        {/* Right 7 Cols: Specs & B2B Inquiry Actions */}
-        <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
-          <div className="space-y-4">
-            <div className="flex flex-wrap items-center gap-2">
-              {division && (
-                <span className="px-3 py-1 rounded-full bg-[#0d2461] text-white text-xs font-bold">
-                  {t(division.name)}
-                </span>
-              )}
-              {product.certifications.map((c) => (
-                <span
-                  key={c}
-                  className="px-2.5 py-1 rounded-full bg-red-50 text-[#c0272d] border border-red-200 text-xs font-bold inline-flex items-center gap-1"
-                >
-                  <ShieldCheck className="w-3.5 h-3.5" />
-                  {c}
-                </span>
-              ))}
-            </div>
-
-            <div>
-              <div className="text-xs font-bold text-slate-500 uppercase tracking-wider">
-                {product.brand} •{" "}
-                <span className="text-[#c0272d]">{product.model}</span>
-              </div>
-              <h1 className="font-extrabold text-2xl sm:text-3xl text-[#0d2461] mt-1 leading-tight">
-                {t(product.title)}
-              </h1>
-            </div>
-
-            <p className="text-sm text-slate-700 leading-relaxed">
-              {t(product.shortDescription)}
-            </p>
-
-            {/* Key Specifications & Features */}
-            <div className="bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-3">
-              <h3 className="font-bold text-sm text-[#0d2461] uppercase tracking-wider">
-                {lang === "bn"
-                  ? "প্রধান বৈশিষ্ট্য ও স্পেসিফিকেশন"
-                  : "Key Features & Technical Highlights"}
-              </h3>
-              <ul className="space-y-2">
-                {featuresList.map((f, i) => (
-                  <li
-                    key={i}
-                    className="text-xs sm:text-sm text-slate-700 flex items-start gap-2"
-                  >
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <span>{f}</span>
+        <div className="grid gap-x-8 gap-y-7 md:grid-cols-2 xl:gap-x-10">
+          {/* Photos */}
+          <div className="flex min-w-0 flex-col-reverse gap-[10px] xl:flex-row">
+            {gallery.length > 1 && (
+              <ul className="no-scrollbar no-print flex shrink-0 gap-[10px] overflow-x-auto xl:w-[108px] xl:flex-col">
+                {gallery.map((g, i) => (
+                  <li key={g.src} className="shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => setShown(i)}
+                      aria-label={`${t({ en: "Photo", bn: "ছবি" })} ${i + 1}`}
+                      aria-current={g === current}
+                      className="relative block size-[74px] overflow-hidden rounded-card border border-line bg-white opacity-75 hover:opacity-100 aria-[current=true]:border-2 aria-[current=true]:border-brand aria-[current=true]:opacity-100 xl:size-[108px]"
+                    >
+                      <Image src={g.src} alt="" fill sizes="110px" className={g.cover ? "object-cover" : "object-contain p-1"} />
+                    </button>
                   </li>
                 ))}
               </ul>
-
-              {product.specs && Object.keys(product.specs).length > 0 && (
-                <div className="pt-3 mt-3 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  {Object.entries(product.specs).map(([k, v]) => (
-                    <div
-                      key={k}
-                      className="bg-white px-3 py-2 rounded-lg border border-slate-200 text-xs"
-                    >
-                      <span className="text-slate-500 font-medium">{k}: </span>
-                      <strong className="text-slate-900">{v}</strong>
-                    </div>
-                  ))}
-                </div>
-              )}
+            )}
+            <div className="relative aspect-square grow overflow-hidden rounded-card border border-line bg-white print:max-w-[320px]">
+              <Image
+                key={current.src}
+                src={current.src}
+                alt={t(product.title)}
+                fill
+                priority
+                sizes="(min-width: 768px) 48vw, 100vw"
+                className={current.cover ? "object-cover" : "object-contain p-4 sm:p-7"}
+              />
+              <ProductPills product={product} className="no-print absolute left-4 top-4" />
+              <button
+                type="button"
+                onClick={() => setZoomed(true)}
+                aria-label={t({ en: "Enlarge photo", bn: "ছবি বড় করুন" })}
+                className="no-print absolute bottom-4 left-4 grid size-11 place-items-center rounded-full bg-white text-ink shadow-[0_1px_8px_rgb(15_30_70/0.2)] hover:text-brand"
+              >
+                <Maximize2 className="size-[18px]" strokeWidth={1.8} />
+              </button>
             </div>
           </div>
 
-          {/* Wholesale Conversion Box + Quantity / Variant Selector */}
-          <div className="bg-blue-50/60 border-2 border-[#0d2461]/20 rounded-2xl p-5 space-y-4 print:hidden">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div>
-                <span className="text-xs font-extrabold uppercase text-[#c0272d]">
-                  {lang === "bn"
-                    ? "পাইকারি ও প্রাতিষ্ঠানিক সরবরাহ"
-                    : "B2B WHOLESALE & INSTITUTIONAL SUPPLY"}
-                </span>
-                <div className="font-extrabold text-base text-[#0d2461]">
-                  {t(UI_TEXT.productCard.noPublicPrice)}
-                </div>
-              </div>
-              <span className="text-xs font-bold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full self-start sm:self-auto">
-                {t(UI_TEXT.status[product.status])}
-              </span>
-            </div>
+          {/* Details */}
+          <div>
+            <h1 className="text-[24px] font-medium leading-[1.25] text-ink sm:text-[29px]">
+              {t(product.title)}
+            </h1>
+            <ul className="mt-5 list-disc space-y-[11px] pl-[17px] marker:text-ink">
+              {features.map((f) => (
+                <li key={f}>
+                  <Feature text={f} />
+                </li>
+              ))}
+            </ul>
 
-            {/* Optional Quantity / Size / Brand Note Selector */}
-            <div className="bg-white/90 rounded-xl p-3 border border-slate-200/90 space-y-2">
-              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600">
-                {lang === "bn"
-                  ? "আনুমানিক পরিমাণ বা সাইজ/ব্র্যান্ড নোট (ঐচ্ছিক):"
-                  : "Estimated Quantity / Size / Brand Note (Optional):"}
-              </label>
-              <div className="flex flex-wrap gap-1.5">
-                {quickQuantities.map((preset) => (
+            <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
+              <dt className="font-semibold text-ink">{t({ en: "Model:", bn: "মডেল:" })}</dt>
+              <dd>{product.model}</dd>
+              <dt className="font-semibold text-ink">{t({ en: "Brand:", bn: "ব্র্যান্ড:" })}</dt>
+              <dd>{product.brand}</dd>
+              <dt className="font-semibold text-ink">{t({ en: "Supply:", bn: "সরবরাহ:" })}</dt>
+              <dd>{t(stock)}</dd>
+            </dl>
+
+            <p className="mt-5 text-[26px] font-semibold leading-tight text-brand sm:text-[30px]">
+              {t({ en: "Price on request", bn: "দর জেনে নিন" })}
+            </p>
+            <p className="mt-1 text-[14px]">
+              {t({ en: "Tell us how many you need and we will quote a wholesale rate.", bn: "কত পরিমাণ লাগবে জানান, আমরা পাইকারি দর জানাব।" })}
+            </p>
+
+            <div className="no-print">
+              <div className="mt-5 flex items-center gap-3">
+                <div className="flex h-[44px] overflow-hidden rounded-btn border border-[#cfd6e1]">
                   <button
-                    key={preset}
                     type="button"
-                    onClick={() => setQuantityNote(preset)}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-colors cursor-pointer ${
-                      quantityNote === preset
-                        ? "bg-slate-900 text-white border-slate-900"
-                        : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
-                    }`}
+                    onClick={() => setAmount((n) => Math.max(1, n - 1))}
+                    disabled={amount <= 1}
+                    aria-label={t({ en: "Fewer", bn: "কমান" })}
+                    className={stepper}
                   >
-                    {preset}
+                    <Minus className="size-4" />
                   </button>
-                ))}
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    value={amount}
+                    onChange={(e) => setAmount(Math.min(99999, Number(e.target.value.replace(/\D/g, "")) || 1))}
+                    onFocus={(e) => e.target.select()}
+                    aria-label={t({ en: "Quantity", bn: "পরিমাণ" })}
+                    className="w-16 border-x border-[#cfd6e1] text-center font-semibold text-ink outline-none focus:bg-brand-wash"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setAmount((n) => n + 1)}
+                    aria-label={t({ en: "More", bn: "বাড়ান" })}
+                    className={stepper}
+                  >
+                    <Plus className="size-4" />
+                  </button>
+                </div>
+                <select
+                  value={unit}
+                  onChange={(e) => setUnit(e.target.value)}
+                  aria-label={t({ en: "Unit", bn: "একক" })}
+                  className="field w-auto min-w-[120px]"
+                >
+                  {UNITS.map((u) => (
+                    <option key={u.id} value={u.id}>
+                      {t(u.label)}
+                    </option>
+                  ))}
+                </select>
               </div>
-              <input
-                type="text"
-                value={quantityNote}
-                onChange={(e) => setQuantityNote(e.target.value)}
-                placeholder={
-                  lang === "bn"
-                    ? "যেমন: ৫০ জোড়া (সাইজ ৪১-৪৩) / ১০০ পিস..."
-                    : "e.g., 50 Pairs (Size 41-43) / 100 Pcs / Specific Brand..."
-                }
-                className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-800 outline-none focus:border-[#0d2461]"
-              />
-            </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() =>
-                  trackEvent({
-                    type: "whatsapp_click",
-                    productId: product.id,
-                    productTitle: product.title.en,
-                    divisionId: product.divisionId,
-                  })
-                }
-                className="py-3 px-4 rounded-xl bg-[#16a34a] hover:bg-[#15803d] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition-colors"
-              >
-                <MessageCircle className="w-4 h-4" />
-                <span>{t(UI_TEXT.productCard.whatsappBtn)}</span>
-              </a>
-
-              <button
-                type="button"
-                onClick={() =>
-                  addItem(product, quantityNote.trim() || "Wholesale Inquiry")
-                }
-                className={`py-3 px-4 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 border transition-colors cursor-pointer ${
-                  inBasket
-                    ? "bg-[#0d2461] text-white border-[#0d2461]"
-                    : "bg-white hover:bg-slate-50 text-[#0d2461] border-slate-300"
-                }`}
-              >
-                {inBasket ? (
-                  <>
-                    <Check className="w-4 h-4 text-amber-400" />
-                    <span>{t(UI_TEXT.productCard.inQuoteList)}</span>
-                  </>
-                ) : (
-                  <>
-                    <Plus className="w-4 h-4 text-[#c0272d]" />
-                    <span>{t(UI_TEXT.productCard.addToQuote)}</span>
-                  </>
-                )}
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setIsCallModalOpen(true)}
-                className="py-3 px-4 rounded-xl bg-[#c0272d] hover:bg-[#a31f24] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition-colors cursor-pointer"
-              >
-                <PhoneCall className="w-4 h-4" />
-                <span>{COMPANY_INFO.phonePrimary}</span>
-              </button>
+              <div className="mt-[14px] grid gap-[10px] sm:grid-cols-2">
+                <AddToQuoteButton product={product} quantity={quantity} className="min-h-[46px] text-[14px]" />
+                <WhatsAppButton
+                  product={product}
+                  quantity={quantity}
+                  label={t({ en: "Ask on WhatsApp", bn: "হোয়াটসঅ্যাপে জানুন" })}
+                  className="min-h-[46px] text-[14px]"
+                />
+                <button type="button" onClick={() => setIsCallModalOpen(true)} className="btn btn-tint min-h-[46px] text-[14px]">
+                  <Phone className="size-4" />
+                  {t({ en: "Call to order", bn: "কল করে অর্ডার" })}
+                </button>
+                <button type="button" onClick={() => window.print()} className="btn btn-line min-h-[46px] text-[14px]">
+                  <Printer className="size-4" />
+                  {t({ en: "Print spec sheet", bn: "স্পেক শিট প্রিন্ট" })}
+                </button>
+              </div>
             </div>
           </div>
         </div>
+
+        <div className="mt-12 grid gap-x-12 gap-y-9 border-t border-line pt-9 lg:grid-cols-[1fr_1.15fr] print:mt-6 print:pt-5">
+          <section className="min-w-0">
+            <h2 className="text-[20px] font-semibold text-ink">{t({ en: "Description", bn: "বিবরণ" })}</h2>
+            <p className="mt-3">{t(product.shortDescription)}</p>
+            {product.certifications.length > 0 && (
+              <>
+                <h3 className="mt-6 text-[16px] font-semibold text-ink">
+                  {t({ en: "Standards and ratings", bn: "মানদণ্ড ও রেটিং" })}
+                </h3>
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {product.certifications.map((c) => (
+                    <li key={c} className="rounded-full bg-brand-tint px-4 py-[6px] text-[14px] text-brand-dark">
+                      {c}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </section>
+          {product.specs && Object.keys(product.specs).length > 0 && (
+            <section className="min-w-0">
+              <h2 className="text-[20px] font-semibold text-ink">{t({ en: "Specifications", bn: "স্পেসিফিকেশন" })}</h2>
+              <table className="mt-3 w-full text-left text-[15px] [overflow-wrap:anywhere]">
+                <tbody>
+                  {Object.entries(product.specs).map(([key, value]) => (
+                    <tr key={key} className="align-top odd:bg-brand-wash">
+                      <th scope="row" className="w-[38%] px-4 py-[10px] font-semibold text-ink">
+                        {key.replace(/([a-z])([A-Z])/g, "$1 $2")}
+                      </th>
+                      <td className="px-4 py-[10px]">{value}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </section>
+          )}
+        </div>
       </div>
 
-      <ImageLightbox
-        src={lightboxOpen ? displayImg : null}
-        title={t(product.title)}
-        onClose={() => setLightboxOpen(false)}
-      />
+      <section className="no-print mt-12 bg-page pt-9">
+        <div className="wrap">
+          <SectionHeading title={t({ en: "Related products", bn: "সম্পর্কিত পণ্য" })} />
+          <ul className="grid grid-cols-2 gap-[10px] sm:gap-5 lg:grid-cols-4">
+            {related.map((p) => (
+              <li key={p.id}>
+                <ProductCard product={p} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <Sheet open={zoomed} onClose={() => setZoomed(false)} side="full" title={t(product.title)}>
+        <div className="relative min-h-0 grow bg-white">
+          <Image src={current.src} alt={t(product.title)} fill sizes="100vw" className="object-contain p-3" />
+        </div>
+      </Sheet>
     </div>
   );
 }
