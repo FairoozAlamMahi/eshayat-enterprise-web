@@ -1,131 +1,79 @@
 "use client";
 
-import React from "react";
-import { PhoneCall, MessageCircle, X, UserCheck, Building2 } from "lucide-react";
+import { Phone } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useRfqBasket } from "@/context/RfqBasketContext";
-import { COMPANY_INFO, UI_TEXT } from "@/data/translations";
+import { COMPANY_INFO } from "@/data/translations";
 import { trackEvent } from "@/lib/trackClient";
+import { Sheet } from "@/components/ui/Sheet";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
 export function CallPickerModal() {
-  const { lang, t } = useLanguage();
+  const { t } = useLanguage();
   const { isCallModalOpen, setIsCallModalOpen } = useRfqBasket();
+  const close = () => setIsCallModalOpen(false);
 
-  if (!isCallModalOpen) return null;
+  const lines = [
+    {
+      number: "01862-679456" as const,
+      raw: COMPANY_INFO.phonePrimaryRaw,
+      who: t({ en: "Sales office", bn: "সেলস অফিস" }),
+      about: t({ en: "Prices, stock and orders", bn: "দর, স্টক ও অর্ডার" }),
+    },
+    {
+      number: "01309-816266" as const,
+      raw: COMPANY_INFO.phoneSalesRaw,
+      who: `${t(COMPANY_INFO.managerName)}, ${t(COMPANY_INFO.managerRole)}`,
+      about: t({ en: "Tenders and bulk supply", bn: "টেন্ডার ও বাল্ক সরবরাহ" }),
+    },
+  ];
 
-  const whatsappUrl = `https://wa.me/${
-    COMPANY_INFO.whatsappNumber
-  }?text=${encodeURIComponent(
-    lang === "bn"
-      ? "আসসালামু আলাইকুম এম/এস এশায়াত এন্টারপ্রাইজ, আমি পাইকারি পণ্য ও কোটেশন সম্পর্কে কথা বলতে চাচ্ছি।"
-      : "Hello M/S Eshayat Enterprise, I would like to discuss a wholesale inquiry."
-  )}`;
+  const greeting = t({
+    en: "Hello M/S Eshayat Enterprise, I would like to discuss a wholesale inquiry.",
+    bn: "আসসালামু আলাইকুম এম/এস এশায়াত এন্টারপ্রাইজ, আমি পাইকারি পণ্য ও কোটেশন সম্পর্কে কথা বলতে চাচ্ছি।",
+  });
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl max-w-md w-full border border-slate-200 shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-        {/* Modal Header */}
-        <div className="bg-[#0d2461] text-white px-5 py-4 flex items-center justify-between">
-          <div>
-            <h3 className="font-bold text-base sm:text-lg">
-              {t(UI_TEXT.callModal.title)}
-            </h3>
-            <p className="text-xs text-blue-200">
-              {t(UI_TEXT.callModal.subtitle)}
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => setIsCallModalOpen(false)}
-            className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
-            aria-label="Close"
-          >
-            <X className="w-5 h-5" />
-          </button>
-        </div>
-
-        {/* Phone Options */}
-        <div className="p-5 space-y-3">
-          {/* Line 1: 01862-679456 */}
+    <Sheet open={isCallModalOpen} onClose={close} side="center" tone="brand" title={t({ en: "Call us", bn: "কল করুন" })}>
+      <div className="overflow-y-auto px-6 pb-6">
+        {lines.map((line) => (
           <a
-            href={`tel:${COMPANY_INFO.phonePrimaryRaw}`}
+            key={line.number}
+            href={`tel:${line.raw}`}
             onClick={() => {
-              trackEvent({
-                type: "call_click",
-                phoneLine: "01862-679456",
-              });
-              setIsCallModalOpen(false);
+              trackEvent({ type: "call_click", phoneLine: line.number });
+              close();
             }}
-            className="flex items-center justify-between p-4 rounded-xl border-2 border-slate-200 hover:border-[#0d2461] bg-slate-50 hover:bg-blue-50/40 transition-all group"
+            className="group flex items-center gap-4 border-b border-line py-5"
           >
-            <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-xl bg-[#0d2461] text-white flex items-center justify-center shrink-0">
-                <Building2 className="w-5 h-5" />
-              </div>
-              <div>
-                <div className="text-xs font-semibold text-slate-500">
-                  {t(UI_TEXT.callModal.line1Label)}
-                </div>
-                <div className="text-lg font-extrabold text-[#0d2461] group-hover:text-[#c0272d]">
-                  {COMPANY_INFO.phonePrimary}
-                </div>
-              </div>
-            </div>
-            <span className="px-3 py-1.5 rounded-lg bg-[#0d2461] text-white text-xs font-bold inline-flex items-center gap-1">
-              <PhoneCall className="w-3.5 h-3.5" />
-              {lang === "bn" ? "কল" : "Call"}
+            <Phone className="size-7 shrink-0 text-brand" strokeWidth={1.4} />
+            <span className="min-w-0 grow">
+              <span className="block text-[14px]">{line.who}</span>
+              <span className="block text-[22px] font-semibold leading-tight text-ink group-hover:text-brand">
+                {line.number}
+              </span>
+              <span className="block text-[13px] text-quiet">{line.about}</span>
             </span>
+            <span className="btn btn-lime group-hover:bg-lime-dark">{t({ en: "Call", bn: "কল" })}</span>
           </a>
-
-          {/* Line 2: Efaz Alam (01309-816266) */}
-          <a
-            href={`tel:${COMPANY_INFO.phoneSalesRaw}`}
-            onClick={() => {
-              trackEvent({
-                type: "call_click",
-                phoneLine: "01309-816266",
-              });
-              setIsCallModalOpen(false);
-            }}
-            className="flex items-center justify-between p-4 rounded-xl border-2 border-slate-200 hover:border-[#c0272d] bg-slate-50 hover:bg-red-50/40 transition-all group"
-          >
-            <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-xl bg-[#c0272d] text-white flex items-center justify-center shrink-0">
-                <UserCheck className="w-5 h-5" />
-              </div>
-              <div>
-                <div className="text-xs font-semibold text-slate-500">
-                  {t(UI_TEXT.callModal.line2Label)}
-                </div>
-                <div className="text-lg font-extrabold text-[#0d2461] group-hover:text-[#c0272d]">
-                  {COMPANY_INFO.phoneSales}
-                </div>
-              </div>
-            </div>
-            <span className="px-3 py-1.5 rounded-lg bg-[#c0272d] text-white text-xs font-bold inline-flex items-center gap-1">
-              <PhoneCall className="w-3.5 h-3.5" />
-              {lang === "bn" ? "কল" : "Call"}
-            </span>
-          </a>
-
-          {/* Direct WhatsApp Button (Always 01862-679456) */}
-          <div className="pt-2 border-t border-slate-100">
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => {
-                trackEvent({ type: "whatsapp_click" });
-                setIsCallModalOpen(false);
-              }}
-              className="w-full py-3 px-4 rounded-xl bg-[#16a34a] hover:bg-[#15803d] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition-colors"
-            >
-              <MessageCircle className="w-4 h-4" />
-              <span>{t(UI_TEXT.callModal.whatsappInstead)}</span>
-            </a>
-          </div>
-        </div>
+        ))}
+        <a
+          href={`https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent(greeting)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => {
+            trackEvent({ type: "whatsapp_click" });
+            close();
+          }}
+          className="btn btn-leaf mt-6 min-h-[46px] w-full"
+        >
+          <WhatsAppIcon className="size-[18px]" />
+          {t({ en: "Message on WhatsApp", bn: "হোয়াটসঅ্যাপে মেসেজ দিন" })}
+        </a>
+        <p className="pt-4 text-center text-[13px] text-quiet">
+          {t({ en: "Open Saturday to Thursday, 9 AM to 8 PM", bn: "শনি থেকে বৃহস্পতি, সকাল ৯টা – রাত ৮টা" })}
+        </p>
       </div>
-    </div>
+    </Sheet>
   );
 }

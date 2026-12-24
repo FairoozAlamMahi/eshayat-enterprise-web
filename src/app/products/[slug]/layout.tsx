@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import { INITIAL_PRODUCTS } from "@/data/initialProducts";
 
+/** Known products are built ahead; ones added later render on first visit. */
+export function generateStaticParams() {
+  return INITIAL_PRODUCTS.map((p) => ({ slug: p.slug }));
+}
+
 export async function generateMetadata({
   params,
 }: {

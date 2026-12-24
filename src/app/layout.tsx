@@ -1,27 +1,22 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Inter, Noto_Sans_Bengali } from "next/font/google";
+import { Cabin, Lato, Noto_Sans_Bengali } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { RfqBasketProvider } from "@/context/RfqBasketContext";
-import { TopBar } from "@/components/layout/TopBar";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
-import { MobileThumbBar } from "@/components/layout/MobileThumbBar";
-import { CallPickerModal } from "@/components/rfq/CallPickerModal";
-import { RfqDrawer } from "@/components/rfq/RfqDrawer";
+import { SiteShell } from "@/components/layout/SiteShell";
 import { AnalyticsTracker } from "@/components/common/AnalyticsTracker";
 import { COMPANY_INFO } from "@/data/translations";
 
-const jakarta = Plus_Jakarta_Sans({
+const cabin = Cabin({
   subsets: ["latin"],
-  variable: "--font-jakarta",
-  weight: ["600", "700", "800"],
+  variable: "--font-cabin",
+  weight: ["400", "500", "600", "700"],
 });
 
-const inter = Inter({
+const lato = Lato({
   subsets: ["latin"],
-  variable: "--font-inter",
-  weight: ["400", "500", "600", "700"],
+  variable: "--font-lato",
+  weight: ["400", "700"],
 });
 
 const bengali = Noto_Sans_Bengali({
@@ -124,7 +119,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${jakarta.variable} ${inter.variable} ${bengali.variable}`}
+      className={`${cabin.variable} ${lato.variable} ${bengali.variable}`}
     >
       <head>
         <script
@@ -132,17 +127,11 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased overflow-x-clip">
+      <body className="min-h-screen bg-page text-body">
         <LanguageProvider>
           <RfqBasketProvider>
             <AnalyticsTracker />
-            <TopBar />
-            <Navbar />
-            <main className="flex-1">{children}</main>
-            <Footer />
-            <MobileThumbBar />
-            <CallPickerModal />
-            <RfqDrawer />
+            <SiteShell>{children}</SiteShell>
           </RfqBasketProvider>
         </LanguageProvider>
       </body>

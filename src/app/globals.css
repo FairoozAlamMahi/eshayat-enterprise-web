@@ -1,12 +1,48 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-sans: var(--font-cabin), var(--font-bengali), system-ui, sans-serif;
+  --font-nav: var(--font-lato), var(--font-bengali), system-ui, sans-serif;
+}
+
+@theme {
+  --color-page: #ffffff;
+  --color-panel: #f6f7f4;
+  --color-ink: #22281c;
+  --color-body: #545c4c;
+  --color-quiet: #656d5c;
+  --color-line: #e3e6de;
+  /* Deep green: header, headings on white, main buttons (white text). */
+  --color-brand: #4a7a05;
+  --color-brand-dark: #385d03;
+  --color-brand-tint: #eaf3d8;
+  --color-brand-wash: #f5f9ec;
+  /* Top strip and accents. Dark text only on these two. */
+  --color-strip: #8cc122;
+  --color-lime: #a8db00;
+  --color-lime-dark: #97c500;
+  --color-navy: #0b2a63;
+  --color-signal: #c8161d;
+  --color-signal-dark: #a30f15;
+  --color-leaf: #14804a;
+  --color-leaf-dark: #0f683b;
+  --radius-card: 0px;
+  --radius-btn: 99px;
+}
+
 @layer base {
-  html,
-  body {
-    max-width: 100vw;
-    overflow-x: clip;
+  html {
     scroll-behavior: smooth;
-    font-family: var(--font-inter), var(--font-bengali), system-ui, -apple-system, sans-serif;
+    /* Room for the condensed header above anchors and focused controls. */
+    scroll-padding-top: 76px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    overflow-x: clip;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -14,19 +50,213 @@
   h1,
   h2,
   h3,
-  h4,
-  h5,
-  h6 {
-    font-family: var(--font-jakarta), var(--font-bengali), system-ui, -apple-system, sans-serif;
+  h4 {
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  summary,
+  select {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
   }
 
   ::selection {
-    background-color: #0d2461;
-    color: #ffffff;
+    background-color: var(--color-brand);
+    color: #fff;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
-/* Hide scrollbars on horizontal filter pill bars while keeping scrollability */
+@layer components {
+  /* Focus rings on the green bars. */
+  .on-brand :focus-visible {
+    outline-color: #fff;
+  }
+
+  /* Boxed panel with the lime frame. */
+  .frame {
+    border: 2px solid var(--color-lime-dark);
+    background: #fff;
+  }
+
+
+  .wrap {
+    width: 100%;
+    max-width: 1252px;
+    margin-inline: auto;
+    padding-inline: 15px;
+  }
+
+  /* Square product tile with a soft shadow. */
+  .card {
+    background: #fff;
+    border-radius: var(--radius-card);
+    box-shadow: 0 0 5px rgb(30 45 10 / 0.16);
+  }
+
+  /* Uppercase block title: grey rule with a lime underline below the words. */
+  .title-rule {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 2px solid var(--color-line);
+  }
+  .title-rule > :first-child {
+    margin-bottom: -2px;
+    padding-bottom: 9px;
+    border-bottom: 2px solid var(--color-lime-dark);
+    font-size: 21px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--color-ink);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 6px 18px;
+    border-radius: var(--radius-btn);
+    font-family: var(--font-nav);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 1.25;
+    text-align: center;
+    transition: background-color 0.15s, color 0.15s, box-shadow 0.15s;
+  }
+  .btn:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+  .btn-brand {
+    background: var(--color-brand);
+    color: #fff;
+  }
+  .btn-brand:hover:not(:disabled) {
+    background: var(--color-brand-dark);
+  }
+  /* Outlined pill for photo banners and green bands. */
+  .btn-ghost {
+    color: #fff;
+    box-shadow: inset 0 0 0 2px #fff;
+  }
+  .btn-ghost:hover {
+    background: #fff;
+    color: var(--color-ink);
+  }
+  .btn-lime {
+    background: var(--color-lime);
+    color: var(--color-ink);
+  }
+  .btn-lime:hover:not(:disabled) {
+    background: var(--color-lime-dark);
+  }
+  .btn-leaf {
+    background: var(--color-leaf);
+    color: #fff;
+  }
+  .btn-leaf:hover {
+    background: var(--color-leaf-dark);
+  }
+  .btn-signal {
+    background: var(--color-signal);
+    color: #fff;
+  }
+  .btn-signal:hover {
+    background: var(--color-signal-dark);
+  }
+  .btn-tint {
+    background: var(--color-brand-tint);
+    color: var(--color-brand-dark);
+  }
+  .btn-tint:hover {
+    background: #dcebc0;
+  }
+  .btn-line {
+    background: #fff;
+    color: var(--color-ink);
+    box-shadow: inset 0 0 0 1px var(--color-line);
+  }
+  .btn-line:hover {
+    box-shadow: inset 0 0 0 1px var(--color-brand);
+    color: var(--color-brand);
+  }
+
+  .field {
+    width: 100%;
+    min-height: 46px;
+    padding: 8px 18px;
+    border: 2px solid #c3cab7;
+    border-radius: 23px;
+    background: #fff;
+    color: var(--color-ink);
+    font-size: 15px;
+    transition: border-color 0.15s;
+  }
+  .field::placeholder {
+    color: #747c6b;
+  }
+  .field:hover {
+    border-color: #a6b096;
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-brand);
+  }
+  select.field {
+    appearance: none;
+    padding-right: 40px;
+    background: #fff
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%236c7463' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E")
+      no-repeat right 15px center;
+  }
+  textarea.field {
+    border-radius: 18px;
+    padding-block: 12px;
+  }
+  .field-label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  .text-link {
+    color: var(--color-brand-dark);
+  }
+  .text-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Glass items are photographed on white; multiply lets them sit on tints. */
+  .on-tint {
+    mix-blend-mode: multiply;
+  }
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -35,9 +265,25 @@
   scrollbar-width: none;
 }
 
+@keyframes toast-in {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+}
+
 @media print {
-  .print\:hidden,
   .no-print {
     display: none !important;
   }
+  body {
+    background: #fff !important;
+  }
+}
+
+.sheet::backdrop {
+  background: rgb(20 28 10 / 0.6);
+}
+html:has(dialog.sheet[open]) {
+  overflow: hidden;
 }

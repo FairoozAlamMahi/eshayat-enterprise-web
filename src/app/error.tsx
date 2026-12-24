@@ -1,56 +1,38 @@
 "use client";
 
-import React from "react";
-import Link from "next/link";
-import { RefreshCw, Home, MessageCircle } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 import { COMPANY_INFO } from "@/data/translations";
+import { CategoryTiles } from "@/components/layout/CategoryTiles";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
-export default function GlobalError({
-  reset,
-}: {
-  error: Error & { digest?: string };
-  reset: () => void;
-}) {
+export default function GlobalError({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
+  const { t } = useLanguage();
   return (
-    <div className="min-h-[70vh] bg-slate-50 flex items-center justify-center px-4 py-16">
-      <div className="max-w-lg w-full bg-white rounded-3xl border border-slate-200 p-8 shadow-sm text-center space-y-5">
-        <div className="w-12 h-12 rounded-2xl bg-rose-100 text-[#c0272d] font-bold flex items-center justify-center mx-auto text-xl">
-          !
-        </div>
-        <h1 className="text-2xl font-extrabold text-slate-900">
-          Something Went Wrong
-        </h1>
-        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-          We encountered a temporary issue loading this view. Please try
-          refreshing, or reach out to our wholesale desk directly on WhatsApp.
+    <>
+      <PageHeader title={t({ en: "This page did not load", bn: "পেজটি লোড হয়নি" })}>
+        <p className="mt-4 max-w-[520px] text-[17px]">
+          {t({
+            en: "Please try again. If it keeps happening, message us on WhatsApp and we will help you there.",
+            bn: "আবার চেষ্টা করুন। সমস্যা থাকলে হোয়াটসঅ্যাপে মেসেজ দিন, আমরা সেখানেই সাহায্য করব।",
+          })}
         </p>
-        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-          <button
-            type="button"
-            onClick={() => reset()}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer"
-          >
-            <RefreshCw className="w-4 h-4 text-amber-400" />
-            <span>Try Again</span>
+        <div className="mt-6 flex flex-wrap justify-center gap-[10px]">
+          <button type="button" onClick={reset} className="btn btn-lime">
+            {t({ en: "Try again", bn: "আবার চেষ্টা করুন" })}
           </button>
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 text-xs font-bold"
-          >
-            <Home className="w-4 h-4" />
-            <span>Home Page</span>
-          </Link>
           <a
             href={`https://wa.me/${COMPANY_INFO.whatsappNumber}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold"
+            className="btn btn-ghost"
           >
-            <MessageCircle className="w-4 h-4" />
-            <span>WhatsApp Support</span>
+            <WhatsAppIcon className="size-4" />
+            WhatsApp
           </a>
         </div>
-      </div>
-    </div>
+      </PageHeader>
+      <CategoryTiles />
+    </>
   );
 }
