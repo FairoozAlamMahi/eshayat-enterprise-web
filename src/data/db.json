@@ -1406,6 +1406,46 @@
       "path": "/",
       "lang": "en",
       "device": "mobile",
+      "id": "evt-1798092961746-6pg2",
+      "timestamp": "2026-12-24T06:16:01.746Z"
+    },
+    {
+      "type": "pageview",
+      "path": "/products",
+      "lang": "en",
+      "device": "mobile",
+      "id": "evt-1798092953274-ijp4",
+      "timestamp": "2026-12-24T06:15:53.274Z"
+    },
+    {
+      "type": "language_switch",
+      "path": "/",
+      "lang": "en",
+      "device": "mobile",
+      "id": "evt-1798092944463-z68o",
+      "timestamp": "2026-12-24T06:15:44.463Z"
+    },
+    {
+      "type": "language_switch",
+      "path": "/",
+      "lang": "bn",
+      "device": "mobile",
+      "id": "evt-1798092943545-7fxz",
+      "timestamp": "2026-12-24T06:15:43.545Z"
+    },
+    {
+      "type": "pageview",
+      "path": "/",
+      "lang": "en",
+      "device": "mobile",
+      "id": "evt-1798092909910-0abr",
+      "timestamp": "2026-12-24T06:15:09.910Z"
+    },
+    {
+      "type": "pageview",
+      "path": "/",
+      "lang": "en",
+      "device": "mobile",
       "id": "evt-1798052774525-6d5k",
       "timestamp": "2026-12-23T19:06:14.525Z"
     },
@@ -2200,11 +2240,11 @@
     }
   ],
   "counters": {
-    "totalPageviews": 200,
-    "mobileVisits": 133,
+    "totalPageviews": 203,
+    "mobileVisits": 136,
     "desktopVisits": 67,
-    "enViews": 145,
-    "bnViews": 57,
+    "enViews": 149,
+    "bnViews": 58,
     "whatsappClicks": 38,
     "callClicksLine1": 19,
     "callClicksLine2": 14,

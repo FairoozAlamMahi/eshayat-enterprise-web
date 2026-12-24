@@ -32,23 +32,20 @@ export function ProductCard({
   const inBasket = isInBasket(product.id);
   const whatsappUrl = getProductWhatsAppUrl(product, lang);
 
-  const statusBadge =
+  const statusMeta =
     product.status === "in_stock"
       ? {
           text: lang === "bn" ? "পাইকারি স্টক" : "Ready stock",
-          dot: "bg-[#2462a9]",
-          cls: "bg-[#e7eef7]/90 text-[#101d30] border-[#b8d1eb]/70",
+          dot: "bg-[#16a34a]",
         }
       : product.status === "available_bulk"
       ? {
           text: lang === "bn" ? "বাল্ক অর্ডার" : "Bulk supply",
-          dot: "bg-[#356cb5]",
-          cls: "bg-[#e7eef7]/70 text-[#2462a9] border-[#b8d1eb]/60",
+          dot: "bg-[#1f5594]",
         }
       : {
           text: lang === "bn" ? "কাস্টম সোর্সিং" : "Custom indent",
-          dot: "bg-[#59616a]",
-          cls: "bg-[#f5f3ed] text-[#59616a] border-[#deded8]",
+          dot: "bg-[#687380]",
         };
 
   const featuresList =
@@ -57,21 +54,19 @@ export function ProductCard({
       : product.features.en;
 
   return (
-    <article className="ib-glass-card rounded-[18px] flex flex-col overflow-hidden group hover:-translate-y-0.5">
+    <article className="ib-surface-card rounded-[16px] flex flex-col overflow-hidden group">
       {/* Top Meta Bar */}
-      <div className="px-4 py-2.5 border-b border-[#deded8]/70 flex items-center justify-between gap-2 bg-white/40">
+      <div className="px-4 h-10 border-b border-[rgba(20,33,46,0.08)] flex items-center justify-between gap-2 bg-[#f7f4ee]/60">
         {division ? (
-          <span className="text-[11px] font-semibold text-[#59616a] truncate">
+          <span className="text-xs font-normal text-[#687380] truncate">
             {t(division.shortName)}
           </span>
         ) : (
           <span />
         )}
-        <span
-          className={`inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-0.5 rounded-full border shrink-0 ${statusBadge.cls}`}
-        >
-          <span className={`w-1.5 h-1.5 rounded-full ${statusBadge.dot}`} />
-          <span>{statusBadge.text}</span>
+        <span className="inline-flex items-center gap-1.5 text-xs text-[#4e5864] shrink-0">
+          <span className={`w-1.5 h-1.5 rounded-full ${statusMeta.dot}`} />
+          <span>{statusMeta.text}</span>
         </span>
       </div>
 
@@ -80,31 +75,30 @@ export function ProductCard({
         onClick={() =>
           onImageClick && onImageClick(product.image, t(product.title))
         }
-        className="relative aspect-square w-full bg-[#fffefd] p-4 border-b border-[#deded8]/60 overflow-hidden cursor-zoom-in flex items-center justify-center"
+        className="relative aspect-square w-full bg-white p-4 border-b border-[rgba(20,33,46,0.08)] overflow-hidden cursor-zoom-in flex items-center justify-center"
       >
         <img
           src={product.image}
           alt={`${t(product.title)} - ${product.model}`}
-          className="w-full h-full object-contain group-hover:scale-103 transition-transform duration-300"
+          className="w-full h-full object-contain"
         />
-        <button
-          type="button"
-          aria-label="Zoom Product Image"
-          className="absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-[#101d30]/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-sm pointer-events-none"
+        <span
+          aria-hidden="true"
+          className="absolute bottom-3 right-3 w-8 h-8 rounded-[8px] bg-[#101d30]/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"
         >
-          <ZoomIn className="w-4 h-4" />
-        </button>
+          <ZoomIn className="w-4 h-4 stroke-[1.5]" />
+        </span>
       </div>
 
       {/* Body */}
       <div className="p-5 flex-1 flex flex-col justify-between gap-4">
         <div>
-          <div className="flex items-center justify-between gap-2 text-[11px] text-[#59616a] font-medium mb-1.5 min-w-0">
+          <div className="flex items-center justify-between gap-2 text-xs text-[#687380] mb-2 min-w-0">
             <span className="truncate min-w-0 flex-1" title={product.brand}>
               {product.brand}
             </span>
             <span
-              className="text-[#2462a9] font-semibold max-w-[52%] truncate bg-[#e7eef7] px-2 py-0.5 rounded-[6px]"
+              className="font-mono text-[11px] tabular-nums text-[#1f5594] max-w-[52%] truncate bg-[#efeae0] px-2 py-0.5 rounded-[4px]"
               title={product.model}
             >
               {product.model}
@@ -113,26 +107,26 @@ export function ProductCard({
 
           <Link
             href={`/products/${product.slug}`}
-            className="block font-[family-name:var(--font-bricolage)] font-semibold text-[17px] text-[#14212e] hover:text-[#2462a9] transition-colors leading-[1.2] tracking-[-0.025em] mb-2 line-clamp-2"
+            className="block font-[family-name:var(--font-bricolage)] font-medium text-base text-[#14212e] hover:text-[#1f5594] transition-colors leading-[1.25] mb-2 line-clamp-2"
           >
             {t(product.title)}
           </Link>
 
           {product.certifications && product.certifications.length > 0 && (
-            <div className="flex flex-wrap gap-1 mb-3">
+            <div className="flex flex-wrap gap-1.5 mb-3">
               {product.certifications.slice(0, 3).map((cert) => (
                 <span
                   key={cert}
-                  className="text-[11px] font-medium px-2 py-0.5 rounded-[6px] bg-[#e7eef7]/65 text-[#14212e] inline-flex items-center gap-1"
+                  className="text-xs px-2 py-0.5 rounded-[4px] bg-[#f7f4ee] border border-[rgba(20,33,46,0.08)] text-[#4e5864] inline-flex items-center gap-1"
                 >
-                  <ShieldCheck className="w-3 h-3 text-[#2462a9] shrink-0" />
+                  <ShieldCheck className="w-3.5 h-3.5 stroke-[1.5] text-[#687380] shrink-0" />
                   <span>{cert}</span>
                 </span>
               ))}
             </div>
           )}
 
-          <p className="text-[13px] text-[#59616a] leading-relaxed mb-3 line-clamp-2">
+          <p className="text-[13px] text-[#4e5864] leading-relaxed mb-3 line-clamp-2">
             {t(product.shortDescription)}
           </p>
 
@@ -140,9 +134,9 @@ export function ProductCard({
             {featuresList.slice(0, 2).map((feat, idx) => (
               <li
                 key={idx}
-                className="text-[12px] text-[#14212e]/85 flex items-start gap-1.5 leading-snug"
+                className="text-xs text-[#4e5864] flex items-start gap-2 leading-snug"
               >
-                <span className="text-[#2462a9] font-bold">·</span>
+                <span className="text-[#687380]">·</span>
                 <span className="line-clamp-1">{feat}</span>
               </li>
             ))}
@@ -150,17 +144,17 @@ export function ProductCard({
         </div>
 
         {/* Footer Actions */}
-        <div className="pt-3.5 border-t border-[#deded8]/80 space-y-2.5">
+        <div className="pt-4 border-t border-[rgba(20,33,46,0.08)] space-y-3">
           <div className="flex items-center justify-between gap-2 text-xs">
-            <span className="font-medium text-[#59616a] text-[11px]">
+            <span className="text-[#687380]">
               {t(UI_TEXT.productCard.noPublicPrice)}
             </span>
             <Link
               href={`/products/${product.slug}`}
-              className="text-xs font-semibold text-[#2462a9] hover:text-[#101d30] inline-flex items-center gap-0.5 shrink-0"
+              className="font-medium text-[#1f5594] hover:text-[#101d30] inline-flex items-center gap-1 shrink-0 transition-colors"
             >
               <span>{lang === "bn" ? "বিস্তারিত" : "Specs"}</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
+              <ArrowUpRight className="w-3.5 h-3.5 stroke-[1.5]" />
             </Link>
           </div>
 
@@ -177,9 +171,9 @@ export function ProductCard({
                   divisionId: product.divisionId,
                 })
               }
-              className="flex-1 py-2.5 px-3 rounded-[10px] bg-[#101d30] hover:bg-[#1a2f4d] text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap"
+              className="flex-1 h-9 px-3 rounded-[8px] bg-[#101d30] hover:bg-[#1a2d47] text-[#fdfbf7] font-medium text-xs flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap"
             >
-              <MessageCircle className="w-3.5 h-3.5 text-[#77b6f0] shrink-0" />
+              <MessageCircle className="w-4 h-4 stroke-[1.5] shrink-0" />
               <span>
                 {lang === "bn" ? "হোয়াটসঅ্যাপে দর" : "WhatsApp quote"}
               </span>
@@ -188,20 +182,20 @@ export function ProductCard({
             <button
               type="button"
               onClick={() => addItem(product)}
-              className={`py-2.5 px-3 rounded-[10px] font-semibold text-xs flex items-center justify-center gap-1 border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`h-9 px-3 rounded-[8px] font-medium text-xs flex items-center justify-center gap-1 border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 inBasket
-                  ? "bg-[#2462a9] text-white border-[#2462a9]"
-                  : "bg-[#e7eef7]/75 hover:bg-[#d1e0ee] text-[#101d30] border-white/70"
+                  ? "bg-[#1f5594] text-white border-[#1f5594]"
+                  : "bg-[#efeae0] hover:bg-[#e5ded0] text-[#14212e] border-[rgba(20,33,46,0.1)]"
               }`}
             >
               {inBasket ? (
                 <>
-                  <Check className="w-3.5 h-3.5 shrink-0" />
+                  <Check className="w-3.5 h-3.5 stroke-[1.5] shrink-0" />
                   <span>{lang === "bn" ? "যুক্ত" : "Added"}</span>
                 </>
               ) : (
                 <>
-                  <Plus className="w-3.5 h-3.5 text-[#2462a9] shrink-0" />
+                  <Plus className="w-3.5 h-3.5 stroke-[1.5] shrink-0" />
                   <span>{lang === "bn" ? "লিস্ট" : "Quote"}</span>
                 </>
               )}

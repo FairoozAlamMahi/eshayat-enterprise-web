@@ -121,7 +121,7 @@ function ProductsCatalogContent() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f5f3ed]">
+    <div className="min-h-screen bg-[#f7f4ee]">
       {/* Atmospheric Subpage Hero */}
       <div className="ib-subhero text-white pt-28 sm:pt-32 pb-14 px-4 sm:px-6">
         <div className="w-[min(1120px,calc(100%-16px))] mx-auto flex flex-col lg:flex-row lg:items-end justify-between gap-6">

@@ -38,7 +38,7 @@ export function Navbar() {
       let overFooter = false;
       if (footerEl) {
         const rect = footerEl.getBoundingClientRect();
-        overFooter = rect.top <= 90;
+        overFooter = rect.top <= 88;
       }
 
       if (overFooter) {
@@ -51,7 +51,7 @@ export function Navbar() {
         return;
       }
 
-      const heroThreshold = pathname === "/" ? 560 : 210;
+      const heroThreshold = pathname === "/" ? 520 : 200;
       setOnDarkSurface(y < heroThreshold);
     };
 
@@ -67,28 +67,27 @@ export function Navbar() {
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname?.startsWith(href);
 
-  // Hide on catalog-print
   if (pathname?.startsWith("/catalog-print")) {
     return null;
   }
 
   return (
-    <header className="fixed top-4 left-0 right-0 z-40 px-3 sm:px-4 pointer-events-none print:hidden">
+    <header className="fixed top-4 left-0 right-0 z-40 px-4 pointer-events-none print:hidden">
       <div
-        className={`ib-nav-pill pointer-events-auto mx-auto w-[min(1160px,100%)] min-h-[60px] px-3 sm:px-4 py-2 flex items-center justify-between gap-2 ${
+        className={`ib-nav-pill pointer-events-auto mx-auto w-[min(1160px,100%)] h-14 px-3 sm:px-4 flex items-center justify-between gap-2 ${
           onDarkSurface ? "on-hero" : "on-light"
         }`}
       >
         {/* Brand Mark & Wordmark */}
         <Link
           href="/"
-          className="flex items-center gap-2 sm:gap-2.5 group min-w-0 shrink-0"
+          className="flex items-center gap-2.5 min-w-0 shrink-0"
         >
           <div
-            className={`w-9 h-9 sm:w-10 sm:h-10 rounded-[11px] flex items-center justify-center overflow-hidden shrink-0 transition-all ${
+            className={`w-8 h-8 rounded-[8px] flex items-center justify-center overflow-hidden shrink-0 ${
               onDarkSurface
-                ? "bg-white/95 p-1 shadow-xs"
-                : "bg-white border border-[#deded8] p-1 shadow-2xs"
+                ? "bg-[#fdfbf7] p-1"
+                : "bg-white border border-[rgba(20,33,46,0.1)] p-1"
             }`}
           >
             <img
@@ -97,29 +96,17 @@ export function Navbar() {
               className="w-full h-full object-contain"
             />
           </div>
-          <div className="min-w-0 leading-tight">
-            <div
-              className={`font-[family-name:var(--font-bricolage)] font-bold text-[14px] sm:text-[15px] tracking-[-0.035em] whitespace-nowrap ${
-                onDarkSurface ? "text-white" : "text-[#101d30]"
-              }`}
-            >
-              {lang === "bn" ? "এশায়াত এন্টারপ্রাইজ" : "Eshayat Enterprise"}
-            </div>
-            <div
-              className={`hidden sm:block text-[10px] font-medium truncate max-w-[155px] xl:max-w-none ${
-                onDarkSurface ? "text-[#d2dcec]" : "text-[#59616a]"
-              }`}
-            >
-              {lang === "bn"
-                ? "ল্যাব, পিপিই ও ইন্ডাস্ট্রিয়াল সাপ্লাই"
-                : "Lab, PPE & Industrial Supply"}
-            </div>
-          </div>
+          <span
+            className={`font-[family-name:var(--font-bricolage)] font-medium text-base leading-none whitespace-nowrap ${
+              onDarkSurface ? "text-[#f4f6f9]" : "text-[#14212e]"
+            }`}
+          >
+            {lang === "bn" ? "এশায়াত এন্টারপ্রাইজ" : "Eshayat Enterprise"}
+          </span>
         </Link>
 
         {/* Desktop Nav Links */}
-        <nav className="hidden lg:flex items-center gap-0.5 shrink-0">
-          {/* 6 Divisions Dropdown */}
+        <nav className="hidden lg:flex items-center gap-1 shrink-0">
           <div
             className="relative"
             onMouseEnter={() => setDivisionsOpen(true)}
@@ -127,44 +114,44 @@ export function Navbar() {
           >
             <Link
               href="/products"
-              className={`px-2.5 py-2 rounded-[10px] text-[13px] font-medium whitespace-nowrap inline-flex items-center gap-1 transition-colors ${
+              className={`px-3 h-9 rounded-[8px] text-sm font-normal whitespace-nowrap inline-flex items-center gap-1.5 transition-colors ${
                 isActive("/products")
                   ? onDarkSurface
-                    ? "bg-white/18 text-white"
-                    : "bg-[#101d30]/10 text-[#101d30] font-semibold"
+                    ? "bg-white/12 text-white font-medium"
+                    : "bg-[#efeae0] text-[#14212e] font-medium"
                   : onDarkSurface
-                  ? "text-white/90 hover:text-[#b9d8ff] hover:bg-white/10"
-                  : "text-[#14212e] hover:text-[#2462a9] hover:bg-[#2462a9]/8"
+                  ? "text-[#cfd8e3] hover:text-white hover:bg-white/8"
+                  : "text-[#4e5864] hover:text-[#14212e] hover:bg-[#efeae0]/70"
               }`}
             >
               <span>{t(UI_TEXT.nav.catalogue)}</span>
-              <ChevronDown className="w-3.5 h-3.5 opacity-75 shrink-0" />
+              <ChevronDown className="w-4 h-4 stroke-[1.5] opacity-75 shrink-0" />
             </Link>
 
             {divisionsOpen && (
-              <div className="absolute left-0 top-full pt-3 w-80 z-50">
-                <div className="rounded-[18px] bg-[#fffefd]/95 backdrop-blur-xl border border-white/80 shadow-[0_18px_48px_-12px_rgba(16,29,48,0.22)] p-2 grid gap-0.5 text-[#14212e]">
-                  <div className="px-3 py-2 text-[12px] font-semibold text-[#2462a9] border-b border-[#deded8]/80">
+              <div className="absolute left-0 top-full pt-2 w-80 z-50">
+                <div className="rounded-[12px] bg-[#fdfbf7] border border-[rgba(20,33,46,0.12)] shadow-[0_8px_24px_rgba(20,33,46,0.08)] p-2 grid gap-1 text-[#14212e]">
+                  <div className="px-3 py-1.5 text-xs font-medium text-[#687380] border-b border-[rgba(20,33,46,0.08)]">
                     {lang === "bn"
-                      ? "আমাদের ৬টি প্রধান বিভাগ"
-                      : "6 Official Supply Divisions"}
+                      ? "ছয়টি সরবরাহ বিভাগ"
+                      : "Six supply divisions"}
                   </div>
                   {DIVISIONS.map((div) => (
                     <Link
                       key={div.id}
                       href={`/products?division=${div.id}`}
                       onClick={() => setDivisionsOpen(false)}
-                      className="px-3 py-2 rounded-[12px] hover:bg-[#e7eef7]/70 flex items-center justify-between gap-2 transition-colors group"
+                      className="px-3 py-2 rounded-[8px] hover:bg-[#efeae0] flex items-center justify-between gap-2 transition-colors group"
                     >
                       <div className="min-w-0">
-                        <div className="text-[13px] font-semibold text-[#14212e] group-hover:text-[#2462a9] truncate">
+                        <div className="text-[13px] font-medium text-[#14212e] truncate">
                           {t(div.shortName)}
                         </div>
-                        <div className="text-[11px] text-[#59616a] truncate">
+                        <div className="text-xs text-[#687380] truncate">
                           {div.subcategories.map((s) => t(s.name)).join(" · ")}
                         </div>
                       </div>
-                      <ArrowRight className="w-3.5 h-3.5 text-[#59616a] group-hover:text-[#2462a9] shrink-0" />
+                      <ArrowRight className="w-4 h-4 stroke-[1.5] text-[#687380] group-hover:text-[#14212e] shrink-0" />
                     </Link>
                   ))}
                 </div>
@@ -174,14 +161,14 @@ export function Navbar() {
 
           <Link
             href="/institutional-supply"
-            className={`px-2.5 py-2 rounded-[10px] text-[13px] font-medium whitespace-nowrap transition-colors ${
+            className={`px-3 h-9 rounded-[8px] text-sm font-normal whitespace-nowrap inline-flex items-center transition-colors ${
               isActive("/institutional-supply")
                 ? onDarkSurface
-                  ? "bg-white/18 text-white"
-                  : "bg-[#101d30]/10 text-[#101d30] font-semibold"
+                  ? "bg-white/12 text-white font-medium"
+                  : "bg-[#efeae0] text-[#14212e] font-medium"
                 : onDarkSurface
-                ? "text-white/90 hover:text-[#b9d8ff] hover:bg-white/10"
-                : "text-[#14212e] hover:text-[#2462a9] hover:bg-[#2462a9]/8"
+                ? "text-[#cfd8e3] hover:text-white hover:bg-white/8"
+                : "text-[#4e5864] hover:text-[#14212e] hover:bg-[#efeae0]/70"
             }`}
           >
             {t(UI_TEXT.nav.institutional)}
@@ -189,55 +176,54 @@ export function Navbar() {
 
           <Link
             href="/catalog-print"
-            className={`px-2.5 py-2 rounded-[10px] text-[13px] font-medium whitespace-nowrap inline-flex items-center gap-1.5 transition-colors ${
+            className={`px-3 h-9 rounded-[8px] text-sm font-normal whitespace-nowrap inline-flex items-center gap-1.5 transition-colors ${
               onDarkSurface
-                ? "text-white/90 hover:text-[#b9d8ff] hover:bg-white/10"
-                : "text-[#14212e] hover:text-[#2462a9] hover:bg-[#2462a9]/8"
+                ? "text-[#cfd8e3] hover:text-white hover:bg-white/8"
+                : "text-[#4e5864] hover:text-[#14212e] hover:bg-[#efeae0]/70"
             }`}
           >
-            <FileDown className="w-3.5 h-3.5 opacity-80 shrink-0" />
+            <FileDown className="w-4 h-4 stroke-[1.5] shrink-0" />
             <span>{lang === "bn" ? "প্রোফাইল PDF" : "Profile PDF"}</span>
           </Link>
 
           <Link
             href="/contact"
-            className={`px-2.5 py-2 rounded-[10px] text-[13px] font-medium whitespace-nowrap transition-colors ${
+            className={`px-3 h-9 rounded-[8px] text-sm font-normal whitespace-nowrap inline-flex items-center transition-colors ${
               isActive("/contact")
                 ? onDarkSurface
-                  ? "bg-white/18 text-white"
-                  : "bg-[#101d30]/10 text-[#101d30] font-semibold"
+                  ? "bg-white/12 text-white font-medium"
+                  : "bg-[#efeae0] text-[#14212e] font-medium"
                 : onDarkSurface
-                ? "text-white/90 hover:text-[#b9d8ff] hover:bg-white/10"
-                : "text-[#14212e] hover:text-[#2462a9] hover:bg-[#2462a9]/8"
+                ? "text-[#cfd8e3] hover:text-white hover:bg-white/8"
+                : "text-[#4e5864] hover:text-[#14212e] hover:bg-[#efeae0]/70"
             }`}
           >
             {t(UI_TEXT.nav.contact)}
           </Link>
         </nav>
 
-        {/* Right Actions: Language Pill + Quote List + Call CTA */}
-        <div className="flex items-center gap-1.5 shrink-0">
-          {/* Compact EN / বাংলা Toggle */}
+        {/* Quiet Right Controls: Language + Quote List + Single Primary Button */}
+        <div className="flex items-center gap-2 shrink-0">
           <div
-            className={`inline-flex items-center rounded-[10px] p-0.5 border text-[11px] font-semibold ${
+            className={`inline-flex items-center rounded-[8px] p-0.5 border text-xs font-medium ${
               onDarkSurface
-                ? "bg-white/10 border-white/20"
-                : "bg-[#e7eef7]/70 border-[#deded8]"
+                ? "bg-white/6 border-white/12"
+                : "bg-[#efeae0] border-[rgba(20,33,46,0.08)]"
             }`}
             role="group"
-            aria-label="Language Switcher"
+            aria-label="Language switcher"
           >
             <button
               type="button"
               onClick={() => setLang("en")}
-              className={`px-2 py-1 rounded-[8px] transition-all cursor-pointer ${
+              className={`px-2 h-7 rounded-[6px] transition-colors cursor-pointer ${
                 lang === "en"
                   ? onDarkSurface
-                    ? "bg-white text-[#101d30]"
-                    : "bg-[#101d30] text-white"
+                    ? "bg-[#fdfbf7] text-[#101d30]"
+                    : "bg-[#101d30] text-[#fdfbf7]"
                   : onDarkSurface
-                  ? "text-white/80 hover:text-white"
-                  : "text-[#59616a] hover:text-[#14212e]"
+                  ? "text-[#cfd8e3] hover:text-white"
+                  : "text-[#4e5864] hover:text-[#14212e]"
               }`}
             >
               EN
@@ -245,77 +231,74 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setLang("bn")}
-              className={`px-2 py-1 rounded-[8px] transition-all cursor-pointer ${
+              className={`px-2 h-7 rounded-[6px] transition-colors cursor-pointer ${
                 lang === "bn"
                   ? onDarkSurface
-                    ? "bg-white text-[#101d30]"
-                    : "bg-[#101d30] text-white"
+                    ? "bg-[#fdfbf7] text-[#101d30]"
+                    : "bg-[#101d30] text-[#fdfbf7]"
                   : onDarkSurface
-                  ? "text-white/80 hover:text-white"
-                  : "text-[#59616a] hover:text-[#14212e]"
+                  ? "text-[#cfd8e3] hover:text-white"
+                  : "text-[#4e5864] hover:text-[#14212e]"
               }`}
             >
               বাং
             </button>
           </div>
 
-          {/* Quote List Button */}
           <button
             type="button"
             onClick={() => setIsOpen(true)}
-            className={`relative inline-flex items-center gap-1.5 px-2.5 h-[36px] rounded-[11px] text-[13px] font-semibold transition-all cursor-pointer border ${
+            className={`inline-flex items-center gap-2 px-2.5 h-9 rounded-[8px] text-sm font-normal transition-colors cursor-pointer ${
               onDarkSurface
-                ? "bg-white/14 hover:bg-white/22 text-white border-white/22"
-                : "bg-white/80 hover:bg-white text-[#14212e] border-[#deded8]"
+                ? "text-[#cfd8e3] hover:text-white hover:bg-white/8"
+                : "text-[#4e5864] hover:text-[#14212e] hover:bg-[#efeae0]"
             }`}
-            title="Multi-Item Quotation Basket"
+            title="Quotation list"
           >
-            <ClipboardList className="w-4 h-4 shrink-0" />
+            <ClipboardList className="w-4 h-4 stroke-[1.5] shrink-0" />
             <span className="hidden xl:inline">{t(UI_TEXT.nav.quoteList)}</span>
             {items.length > 0 && (
-              <span className="bg-[#2462a9] text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full leading-none">
+              <span className="font-mono text-xs tabular-nums text-[#1f5594] bg-[#fdfbf7] px-1.5 py-0.5 rounded-[4px] leading-none">
                 {items.length}
               </span>
             )}
           </button>
 
-          {/* Primary Glass Pill CTA */}
           <button
             type="button"
             onClick={() => setIsCallModalOpen(true)}
-            className={`hidden sm:inline-flex items-center gap-1.5 px-3 h-[36px] rounded-[11px] text-[13px] font-semibold whitespace-nowrap transition-all cursor-pointer ${
+            className={`hidden sm:inline-flex items-center gap-2 px-3.5 h-9 rounded-[8px] text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
               onDarkSurface
-                ? "bg-white/85 hover:bg-white text-[#101d30] shadow-xs"
-                : "bg-[#2462a9]/20 hover:bg-[#2462a9]/30 text-[#101d30] border border-[#2462a9]/25"
+                ? "bg-[#fdfbf7] hover:bg-white text-[#101d30]"
+                : "bg-[#101d30] hover:bg-[#1a2d47] text-[#fdfbf7]"
             }`}
           >
-            <PhoneCall className="w-3.5 h-3.5 shrink-0" />
-            <span>{lang === "bn" ? "যোগাযোগ" : "Get in touch"}</span>
+            <PhoneCall className="w-4 h-4 stroke-[1.5] shrink-0" />
+            <span>{lang === "bn" ? "যোগাযোগ" : "Contact desk"}</span>
           </button>
 
-          {/* Mobile Menu Toggle */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className={`lg:hidden p-2 rounded-[10px] border transition-colors cursor-pointer ${
+            className={`lg:hidden p-2 rounded-[8px] border transition-colors cursor-pointer ${
               onDarkSurface
-                ? "border-white/22 text-white hover:bg-white/15"
-                : "border-[#deded8] text-[#14212e] hover:bg-[#e7eef7]"
+                ? "border-white/14 text-white hover:bg-white/10"
+                : "border-[rgba(20,33,46,0.12)] text-[#14212e] hover:bg-[#efeae0]"
             }`}
-            aria-label="Toggle Menu"
+            aria-label="Toggle menu"
           >
             {mobileMenuOpen ? (
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4 stroke-[1.5]" />
             ) : (
-              <Menu className="w-5 h-5" />
+              <Menu className="w-4 h-4 stroke-[1.5]" />
             )}
           </button>
         </div>
       </div>
 
-      {/* Mobile Glass Drawer */}
+      {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden pointer-events-auto mx-auto mt-2 w-[min(1040px,100%)] rounded-[18px] bg-[#fffefd]/96 backdrop-blur-2xl border border-white/80 shadow-[0_20px_50px_rgba(16,29,48,0.2)] p-4 space-y-3 text-[#14212e] max-h-[78vh] overflow-y-auto">
+        <div className="lg:hidden pointer-events-auto mx-auto mt-2 w-[min(1160px,100%)] rounded-[16px] bg-[#fdfbf7] border border-[rgba(20,33,46,0.12)] shadow-[0_8px_24px_rgba(20,33,46,0.1)] p-4 space-y-4 text-[#14212e] max-h-[78vh] overflow-y-auto">
           <div className="grid gap-1">
             {[
               { href: "/", label: t(UI_TEXT.nav.home) },
@@ -331,16 +314,16 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="px-3.5 py-2.5 rounded-[12px] font-medium text-sm text-[#14212e] hover:bg-[#e7eef7]/70 transition-colors"
+                className="px-3 py-2 rounded-[8px] font-medium text-sm text-[#14212e] hover:bg-[#efeae0] transition-colors"
               >
                 {item.label}
               </Link>
             ))}
           </div>
 
-          <div className="pt-3 border-t border-[#deded8]">
-            <div className="text-[12px] font-semibold text-[#2462a9] px-3 mb-2">
-              {lang === "bn" ? "৬টি পণ্য বিভাগ" : "6 Supply Divisions"}
+          <div className="pt-3 border-t border-[rgba(20,33,46,0.08)]">
+            <div className="text-xs font-medium text-[#687380] px-3 mb-2">
+              {lang === "bn" ? "ছয়টি পণ্য বিভাগ" : "Six supply divisions"}
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
               {DIVISIONS.map((div) => (
@@ -348,10 +331,10 @@ export function Navbar() {
                   key={div.id}
                   href={`/products?division=${div.id}`}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="px-3 py-2 rounded-[10px] bg-[#f5f3ed] hover:bg-[#e7eef7] text-xs font-medium text-[#14212e] flex items-center justify-between"
+                  className="px-3 py-2 rounded-[8px] bg-[#f7f4ee] hover:bg-[#efeae0] text-xs font-medium text-[#14212e] flex items-center justify-between"
                 >
                   <span className="truncate">{t(div.shortName)}</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#59616a] shrink-0" />
+                  <ArrowRight className="w-4 h-4 stroke-[1.5] text-[#687380] shrink-0" />
                 </Link>
               ))}
             </div>

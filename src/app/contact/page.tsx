@@ -89,7 +89,7 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f5f3ed] pb-20">
+    <div className="min-h-screen bg-[#f7f4ee] pb-20">
       {/* Atmospheric Subpage Header */}
       <section className="ib-subhero text-white pt-28 sm:pt-36 pb-14 sm:pb-18">
         <div className="w-[min(1120px,calc(100%-32px))] sm:w-[min(1120px,calc(100%-64px))] mx-auto">
@@ -118,7 +118,7 @@ export default function ContactPage() {
         {/* Left Column: Direct Contact Cards & Business Card */}
         <div className="lg:col-span-5 space-y-5">
           {/* Primary Hotline & WhatsApp Card */}
-          <div className="ib-glass-card rounded-[20px] p-6">
+          <div className="ib-surface-card rounded-[20px] p-6">
             <span className="ib-eyebrow block mb-1.5">
               {lang === "en"
                 ? "Line 1 · Primary sales & WhatsApp"
@@ -152,7 +152,7 @@ export default function ContactPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent({ type: "whatsapp_click", lang })}
-                className="ib-btn ib-btn-blue min-h-[42px] px-3 text-xs"
+                className="ib-btn ib-btn-secondary min-h-[42px] px-3 text-xs"
               >
                 <MessageCircle className="w-3.5 h-3.5 text-[#2462a9]" />
                 <span>{lang === "en" ? "WhatsApp" : "হোয়াটসঅ্যাপ"}</span>
@@ -161,7 +161,7 @@ export default function ContactPage() {
           </div>
 
           {/* Efaz Alam Direct Line Card */}
-          <div className="ib-glass-panel-blue rounded-[20px] p-6">
+          <div className="ib-panel-tinted rounded-[20px] p-6">
             <div className="flex items-center gap-2 mb-1.5">
               <UserCheck className="w-4 h-4 text-[#2462a9]" />
               <span className="text-xs font-semibold text-[#2462a9]">
@@ -200,7 +200,7 @@ export default function ContactPage() {
           </div>
 
           {/* Office Address, Email & Hours */}
-          <div className="ib-glass-card rounded-[20px] p-6 space-y-4">
+          <div className="ib-surface-card rounded-[20px] p-6 space-y-4">
             <div className="flex items-start gap-3">
               <MapPin className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
               <div>
@@ -292,7 +292,7 @@ export default function ContactPage() {
 
         {/* Right Column: Corporate RFQ Form & Map */}
         <div className="lg:col-span-7 space-y-6">
-          <div className="ib-glass-card rounded-[24px] p-6 sm:p-8">
+          <div className="ib-surface-card rounded-[20px] p-6 sm:p-8">
             <div className="flex items-center gap-2.5 mb-2">
               <Building2 className="w-5 h-5 text-[#2462a9]" />
               <h2 className="font-[family-name:var(--font-bricolage)] text-xl sm:text-2xl font-semibold text-[#14212e]">

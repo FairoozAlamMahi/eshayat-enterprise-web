@@ -23,7 +23,7 @@ export function CallPickerModal() {
 
   return (
     <div className="fixed inset-0 z-50 bg-[#0b182b]/65 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-[#fffefd] rounded-[24px] max-w-md w-full border border-white/80 shadow-[0_24px_64px_rgba(11,24,43,0.35)] overflow-hidden">
+      <div className="bg-[#fffefd] rounded-[20px] max-w-md w-full border border-white/80 shadow-[0_24px_64px_rgba(11,24,43,0.35)] overflow-hidden">
         {/* Modal Header */}
         <div className="bg-[#101d30] text-white px-6 py-5 flex items-center justify-between">
           <div>
@@ -45,14 +45,14 @@ export function CallPickerModal() {
         </div>
 
         {/* Phone Options */}
-        <div className="p-6 space-y-3 bg-[#f5f3ed]">
+        <div className="p-6 space-y-3 bg-[#f7f4ee]">
           <a
             href={`tel:${COMPANY_INFO.phonePrimaryRaw}`}
             onClick={() => {
               trackEvent({ type: "call_click", phoneLine: "01862-679456" });
               setIsCallModalOpen(false);
             }}
-            className="ib-glass-card flex items-center justify-between p-4 rounded-[16px] group"
+            className="ib-surface-card flex items-center justify-between p-4 rounded-[16px] group"
           >
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-[12px] bg-[#101d30] text-white flex items-center justify-center shrink-0">
@@ -79,7 +79,7 @@ export function CallPickerModal() {
               trackEvent({ type: "call_click", phoneLine: "01309-816266" });
               setIsCallModalOpen(false);
             }}
-            className="ib-glass-card flex items-center justify-between p-4 rounded-[16px] group"
+            className="ib-surface-card flex items-center justify-between p-4 rounded-[16px] group"
           >
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-[12px] bg-[#2462a9] text-white flex items-center justify-center shrink-0">
@@ -109,7 +109,7 @@ export function CallPickerModal() {
                 trackEvent({ type: "whatsapp_click" });
                 setIsCallModalOpen(false);
               }}
-              className="ib-btn ib-btn-blue w-full text-sm"
+              className="ib-btn ib-btn-secondary w-full text-sm"
             >
               <MessageCircle className="w-4 h-4 text-[#2462a9]" />
               <span>{t(UI_TEXT.callModal.whatsappInstead)}</span>

@@ -10,29 +10,29 @@ export function DivisionGrid() {
   const { lang, t } = useLanguage();
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
       {DIVISIONS.map((div, index) => (
         <Link
           key={div.id}
           href={`/products?division=${div.id}`}
-          className="ib-glass-card group rounded-[18px] p-7 flex flex-col justify-between hover:-translate-y-0.5"
+          className="ib-surface-card group rounded-[16px] p-6 flex flex-col justify-between"
         >
           <div>
             <div className="flex items-center justify-between gap-3 mb-4">
-              <span className="text-[13px] font-semibold text-[#2462a9]">
+              <span className="font-mono text-xs tabular-nums text-[#1f5594]">
                 0{index + 1}
               </span>
-              <span className="text-[11px] font-medium text-[#59616a]">
+              <span className="font-mono text-xs tabular-nums text-[#687380]">
                 {div.subcategories.length}{" "}
                 {lang === "bn" ? "উপ-বিভাগ" : "categories"}
               </span>
             </div>
 
-            <h3 className="font-[family-name:var(--font-bricolage)] font-semibold text-[21px] text-[#14212e] group-hover:text-[#2462a9] transition-colors mb-2.5 leading-[1.14] tracking-[-0.035em]">
+            <h3 className="font-[family-name:var(--font-bricolage)] font-medium text-xl text-[#14212e] group-hover:text-[#1f5594] transition-colors mb-2 leading-[1.2]">
               {t(div.name)}
             </h3>
 
-            <p className="text-[14px] text-[#59616a] leading-[1.58] mb-5">
+            <p className="text-sm text-[#4e5864] leading-relaxed mb-5">
               {t(div.description)}
             </p>
 
@@ -45,11 +45,11 @@ export function DivisionGrid() {
             </div>
           </div>
 
-          <div className="pt-4 border-t border-[#deded8]/90 flex items-center justify-between text-[13px] font-semibold text-[#2462a9]">
+          <div className="pt-4 border-t border-[rgba(20,33,46,0.08)] flex items-center justify-between text-sm font-medium text-[#14212e] group-hover:text-[#1f5594] transition-colors">
             <span>
               {lang === "bn" ? "এই বিভাগ দেখুন" : "Explore division"}
             </span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            <ArrowRight className="w-4 h-4 stroke-[1.5] text-[#687380] group-hover:text-[#1f5594] transition-colors" />
           </div>
         </Link>
       ))}

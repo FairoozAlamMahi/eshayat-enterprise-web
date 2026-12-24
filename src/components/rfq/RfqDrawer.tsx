@@ -93,7 +93,7 @@ export function RfqDrawer() {
 
   return (
     <div className="fixed inset-0 z-50 bg-[#0b182b]/65 backdrop-blur-sm flex justify-end">
-      <div className="bg-[#f5f3ed] w-full max-w-lg h-full flex flex-col shadow-2xl overflow-hidden border-l border-white/40">
+      <div className="bg-[#f7f4ee] w-full max-w-lg h-full flex flex-col shadow-2xl overflow-hidden border-l border-white/40">
         {/* Drawer Header */}
         <div className="bg-[#101d30] text-white px-6 py-5 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
@@ -126,7 +126,7 @@ export function RfqDrawer() {
         {/* Drawer Body */}
         <div className="flex-1 overflow-y-auto p-6 space-y-5">
           {submitted ? (
-            <div className="ib-glass-card rounded-[20px] p-6 text-center space-y-4">
+            <div className="ib-surface-card rounded-[20px] p-6 text-center space-y-4">
               <CheckCircle2 className="w-12 h-12 text-[#2462a9] mx-auto" />
               <h4 className="font-semibold text-lg text-[#101d30]">
                 {lang === "bn"
@@ -188,7 +188,7 @@ export function RfqDrawer() {
                 </div>
 
                 {items.length === 0 ? (
-                  <div className="ib-glass-card rounded-[16px] p-5 text-center space-y-2">
+                  <div className="ib-surface-card rounded-[16px] p-5 text-center space-y-2">
                     <p className="text-xs text-[#59616a]">
                       {lang === "bn"
                         ? "আপনার কোটেশন লিস্টে এখনো কোনো পণ্য যোগ করা হয়নি। যেকোনো পণ্যের '+ কোটেশন' বাটনে ট্যাপ করুন অথবা নিচে আপনার চাহিদা লিখুন।"
@@ -212,7 +212,7 @@ export function RfqDrawer() {
                     {items.map((item) => (
                       <div
                         key={item.product.id}
-                        className="ib-glass-card flex items-center gap-3 p-3 rounded-[14px]"
+                        className="ib-surface-card flex items-center gap-3 p-3 rounded-[14px]"
                       >
                         <img
                           src={item.product.image}
@@ -255,7 +255,7 @@ export function RfqDrawer() {
               </div>
 
               {items.length > 0 && (
-                <div className="ib-glass-panel-blue rounded-[16px] p-4 space-y-2.5">
+                <div className="ib-panel-tinted rounded-[16px] p-4 space-y-2.5">
                   <div className="text-xs font-semibold text-[#101d30]">
                     {lang === "bn"
                       ? "ফরম পূরণ ছাড়াই সরাসরি হোয়াটসঅ্যাপে পাঠান:"

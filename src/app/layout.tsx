@@ -133,7 +133,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-screen flex flex-col bg-[#f5f3ed] text-[#14212e] antialiased overflow-x-clip">
+      <body className="min-h-screen flex flex-col bg-[#f7f4ee] text-[#14212e] antialiased overflow-x-clip">
         <LanguageProvider>
           <RfqBasketProvider>
             <AnalyticsTracker />

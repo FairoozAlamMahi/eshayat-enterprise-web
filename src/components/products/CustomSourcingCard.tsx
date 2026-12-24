@@ -21,30 +21,30 @@ export function CustomSourcingCard({
   const whatsappUrl = getCustomSourcingWhatsAppUrl(divisionName, lang);
 
   return (
-    <div className="ib-glass-panel-blue rounded-[18px] p-6 flex flex-col justify-between text-[#14212e]">
+    <div className="ib-panel-tinted rounded-[16px] p-6 flex flex-col justify-between text-[#14212e]">
       <div>
         <span className="ib-eyebrow block mb-2">
           {t(UI_TEXT.sourcingCard.badge)}
         </span>
 
-        <h3 className="font-[family-name:var(--font-bricolage)] font-semibold text-[22px] text-[#101d30] leading-[1.15] tracking-[-0.035em] mb-3">
+        <h3 className="font-[family-name:var(--font-bricolage)] font-medium text-xl text-[#14212e] leading-[1.2] mb-3">
           {t(UI_TEXT.sourcingCard.title)}
         </h3>
 
-        <p className="text-[13px] text-[#263d56] leading-relaxed mb-5">
+        <p className="text-sm text-[#4e5864] leading-relaxed mb-5">
           {sourcingNote || t(UI_TEXT.sourcingCard.desc)}
         </p>
 
-        <div className="border-t border-[#365d85]/18 divide-y divide-[#365d85]/18 text-xs text-[#14212e] mb-6">
-          <div className="py-2.5 font-medium">
+        <div className="border-t border-[rgba(20,33,46,0.09)] divide-y divide-[rgba(20,33,46,0.09)] text-xs text-[#4e5864] mb-6">
+          <div className="py-2.5 text-[#14212e] font-medium">
             {lang === "bn"
               ? "হাসপাতাল ও ফ্যাক্টরি এনলিস্টমেন্ট সাপ্লাই"
-              : "Enlisted hospital & factory sourcing"}
+              : "Enlisted hospital and factory sourcing"}
           </div>
-          <div className="py-2.5 text-[#263d56]">
+          <div className="py-2.5">
             {lang === "bn"
               ? "২০+ অতিরিক্ত ব্র্যান্ডের সেফটি সুজ, ল্যাব গ্লাসওয়্যার ও মেডিকেল ফার্নিচার"
-              : "20+ additional shoe brands, lab models & hospital beds"}
+              : "20+ additional shoe brands, lab models and hospital beds"}
           </div>
         </div>
       </div>
@@ -55,9 +55,9 @@ export function CustomSourcingCard({
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => trackEvent({ type: "whatsapp_click" })}
-          className="ib-btn ib-btn-navy w-full text-xs"
+          className="ib-btn ib-btn-navy w-full h-10 text-xs"
         >
-          <MessageCircle className="w-4 h-4 text-[#77b6f0]" />
+          <MessageCircle className="w-4 h-4 stroke-[1.5]" />
           <span>{t(UI_TEXT.sourcingCard.ctaWhatsapp)}</span>
         </a>
 
@@ -65,17 +65,17 @@ export function CustomSourcingCard({
           <button
             type="button"
             onClick={() => setIsOpen(true)}
-            className="ib-btn ib-btn-light text-xs px-3 min-h-[40px]"
+            className="ib-btn ib-btn-light h-9 px-3 text-xs border border-[rgba(20,33,46,0.1)]"
           >
-            <ClipboardList className="w-3.5 h-3.5 text-[#2462a9]" />
+            <ClipboardList className="w-4 h-4 stroke-[1.5] text-[#4e5864]" />
             <span>{t(UI_TEXT.sourcingCard.ctaRfq)}</span>
           </button>
           <button
             type="button"
             onClick={() => setIsCallModalOpen(true)}
-            className="ib-btn ib-btn-light text-xs px-3 min-h-[40px]"
+            className="ib-btn ib-btn-light h-9 px-3 text-xs border border-[rgba(20,33,46,0.1)]"
           >
-            <PhoneCall className="w-3.5 h-3.5 text-[#2462a9]" />
+            <PhoneCall className="w-4 h-4 stroke-[1.5] text-[#4e5864]" />
             <span>{lang === "bn" ? "সরাসরি কল" : "Call desk"}</span>
           </button>
         </div>

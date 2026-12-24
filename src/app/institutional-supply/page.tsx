@@ -187,7 +187,7 @@ export default function InstitutionalSupplyPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#f5f3ed] pb-20">
+    <div className="min-h-screen bg-[#f7f4ee] pb-20">
       {/* Atmospheric Subpage Hero */}
       <section className="ib-subhero text-white pt-28 sm:pt-36 pb-16 sm:pb-20 relative overflow-hidden">
         <div className="w-[min(1120px,calc(100%-32px))] sm:w-[min(1120px,calc(100%-64px))] mx-auto relative z-10">
@@ -263,7 +263,7 @@ export default function InstitutionalSupplyPage() {
 
       {/* Why Unlisted Brands Matter Callout */}
       <section className="w-[min(1120px,calc(100%-32px))] sm:w-[min(1120px,calc(100%-64px))] mx-auto -mt-6 relative z-20 mb-16">
-        <div className="ib-glass-panel-blue rounded-[24px] p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div className="ib-panel-tinted rounded-[20px] p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div className="lg:col-span-8">
             <div className="ib-eyebrow mb-2 inline-flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5" />
@@ -284,7 +284,7 @@ export default function InstitutionalSupplyPage() {
                 : "উদাহরণস্বরূপ, আমাদের ওয়েবসাইটে সেফটি শু-এর ৩টি মূল মডেল প্রদর্শিত হলেও আমরা চাহিদা অনুযায়ী আরও ডজনখানেক ব্র্যান্ড ও বাজেট রেঞ্জের জুতা সরবরাহ করি। একইভাবে, হাসপাতালে তালিকাভুক্ত ভেন্ডর হিসেবে আমরা আপনার নির্দিষ্ট বাজেট অনুযায়ী রোগীর বেড, ট্রলি ও বিশেষায়িত ল্যাব সামগ্রীর দরপত্র প্রদান করি।"}
             </p>
           </div>
-          <div className="lg:col-span-4 bg-[#101d30] text-white rounded-[18px] p-6 border border-white/15">
+          <div className="lg:col-span-4 bg-[#101d30] text-white rounded-[16px] p-6 border border-white/15">
             <p className="text-xs font-semibold text-[#77b6f0] mb-1.5">
               {lang === "en" ? "Official tender email" : "অফিসিয়াল টেন্ডার ইমেইল"}
             </p>
@@ -335,7 +335,7 @@ export default function InstitutionalSupplyPage() {
             return (
               <div
                 key={idx}
-                className="ib-glass-card rounded-[18px] p-7 flex flex-col justify-between"
+                className="ib-surface-card rounded-[16px] p-7 flex flex-col justify-between"
               >
                 <div>
                   <div className="w-11 h-11 rounded-[12px] bg-[#101d30] text-[#b9d8ff] flex items-center justify-center mb-4">
@@ -369,7 +369,7 @@ export default function InstitutionalSupplyPage() {
 
       {/* How Our Tender Process Works */}
       <section className="w-[min(1120px,calc(100%-32px))] sm:w-[min(1120px,calc(100%-64px))] mx-auto mb-16">
-        <div className="bg-[#101d30] text-white rounded-[24px] p-7 sm:p-11">
+        <div className="bg-[#101d30] text-white rounded-[20px] p-7 sm:p-11">
           <div className="max-w-2xl mb-8">
             <span className="text-xs font-semibold text-[#77b6f0]">
               {lang === "en" ? "Procurement workflow" : "প্রকিউরমেন্ট প্রক্রিয়া"}
@@ -384,7 +384,7 @@ export default function InstitutionalSupplyPage() {
             {steps.map((st) => (
               <div
                 key={st.num}
-                className="ib-glass-panel-dark rounded-[16px] p-6"
+                className="ib-panel-dark rounded-[16px] p-6"
               >
                 <span className="text-lg font-semibold text-[#77b6f0]">
                   {st.num}
@@ -403,7 +403,7 @@ export default function InstitutionalSupplyPage() {
 
       {/* Direct Tender & Vendor Enlistment Form */}
       <section id="tender-form" className="max-w-4xl mx-auto px-4 sm:px-6">
-        <div className="ib-glass-card rounded-[24px] p-6 sm:p-10">
+        <div className="ib-surface-card rounded-[20px] p-6 sm:p-10">
           <div className="flex items-center gap-3 mb-2">
             <Layers className="w-5 h-5 text-[#2462a9]" />
             <h2 className="font-[family-name:var(--font-bricolage)] text-2xl font-semibold text-[#14212e]">
