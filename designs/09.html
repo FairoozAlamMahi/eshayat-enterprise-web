@@ -37,7 +37,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;
 .pr span small{display:block;font:400 16px/1.4 "Overpass Mono",monospace;opacity:.82}
 .pr.in::after{content:"";position:absolute;left:50%;top:50%;width:calc(100% + 70px);height:calc(100% + 70px);transform:translate(-50%,-50%) rotate(-4deg);border:7px solid var(--mk);border-radius:50%;clip-path:inset(0 0 0 0);animation:ring .55s cubic-bezier(.2,.8,.2,1)}
 @keyframes ring{from{clip-path:inset(0 100% 0 0)}}
-#r-mro h2{font-size:104px;top:64px!important}#r-mro .pr span{max-width:196px;font-size:20px}.sm{position:absolute;text-align:center;transform:translate(-50%,0);font-size:16px;line-height:1.15;width:126px}.sm img{height:86px;margin:0 auto 9px;filter:drop-shadow(0 8px 6px rgba(3,18,40,.45))}
+#r-mro h2{font-size:94px;top:68px!important}#r-mro .pr span{max-width:196px;font-size:20px}.sm{position:absolute;text-align:center;transform:translate(-50%,0);font-size:16px;line-height:1.15;width:126px}.sm img{height:86px;margin:0 auto 9px;filter:drop-shadow(0 8px 6px rgba(3,18,40,.45))}
 body.far .pr span,body.far .sm span,body.far .ds{opacity:0}
 .ds,.sm span{transition:opacity .35s}
 .go{display:inline-flex;align-items:center;gap:16px;height:78px;padding:5px 32px 0;background:var(--go);color:#07301f;font-weight:800;font-size:31px;letter-spacing:-.02em;transition:background .2s;cursor:pointer}.go:hover{background:#fff}.go.o{background:none;color:var(--ln);box-shadow:inset 0 0 0 3px var(--ln)}.go.o:hover{background:var(--ln);color:var(--bg2)}
@@ -114,7 +114,7 @@ const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,small=innerWidt
 const RM=[
  {k:"rec",n:"Reception",x:-700,y:-350,w:1100,h:750,d:[["l",.5]]},
  {k:"lab",n:"Laboratory",x:-2100,y:-1250,w:1200,h:950,d:[["b",.75]],v:0,p:[[0,290,470,300],[4,860,520,330],[1,560,520,270],[3,300,800,150],[2,690,782,165]]},
- {k:"con",n:"Clean store",x:-700,y:-1250,w:1100,h:750,d:[["b",.5]],v:1,p:[[5,185,385,185],[6,450,380,215],[7,695,390,175],[8,930,380,215]]},
+ {k:"con",n:"Clean store",x:-700,y:-1250,w:1100,h:750,d:[["b",.5]],v:1,p:[[5,185,398,180],[6,450,395,200],[7,695,400,170],[8,930,395,200]]},
  {k:"ppe",n:"Locker room",x:600,y:-1250,w:1560,h:1340,d:[["l",.7]],v:2,p:[[18,250,480,250],[15,520,480,250],[14,790,485,215],[17,1060,480,230],[16,1335,485,130],[20,270,860,270],[19,600,865,200],[12,920,870,190],[13,1210,860,270],[9,460,1160,125],[10,800,1158,135],[11,1140,1160,125]]},
  {k:"ind",n:"Fire point",x:-2100,y:-100,w:1200,h:1300,d:[["r",.3]],v:3,p:[[21,210,560,440],[23,560,480,290],[22,915,610,280]]},
  {k:"mro",n:"Workshop",x:-700,y:600,w:1100,h:600,d:[["t",.5]],v:4,p:[[24,742,172,190],[25,950,172,150]]},
@@ -132,7 +132,7 @@ const wall=(x,y,w,h,ds)=>{const seg=(ax,ay,bx,by,cuts)=>{let t=0;cuts.sort((a,b)
 /* furniture, room by room */
 const at=(k,f)=>{const r=by[k];f(r.x,r.y,r.w,r.h)};
 at("lab",(x,y,w,h)=>{B(x+90,y+340,1020,330);B(x+90,y+715,790,170);for(let i=0;i<9;i++)L(`M${x+90+i*113.3} ${y+340}v26M${x+90+i*113.3} ${y+670}v-26`,"fa");Q(x+990,y+790,58);Q(x+990,y+790,44,"fa");L(`M${x+990} ${y+732}v-30`);for(let i=0;i<4;i++){Q(x+170+i*260,y+306,24);Q(x+170+i*260,y+306,16,"fa")}B(x+1010,y+40,150,220,"fi");L(`M${x+1010} ${y+40}l150 220m0 -220l-150 220`,"fa");X(x+1085,y+288,"Fume hood")});
-at("con",(x,y,w,h)=>{for(let i=0;i<4;i++){B(x+75+i*245,y+260,220,250);L(`M${x+75+i*245} ${y+343}h220M${x+75+i*245} ${y+427}h220`,"fa")}B(x+860,y+36,200,150,"fi");for(let i=0;i<6;i++)L(`M${x+860} ${y+60+i*22}h200`,"fa");X(x+960,y+214,"Filtered air")});
+at("con",(x,y,w,h)=>{for(let i=0;i<4;i++){B(x+75+i*245,y+282,220,236);L(`M${x+75+i*245} ${y+361}h220M${x+75+i*245} ${y+440}h220`,"fa")}B(x+860,y+36,200,150,"fi");for(let i=0;i<6;i++)L(`M${x+860} ${y+60+i*22}h200`,"fa");X(x+960,y+214,"Filtered air")});
 at("ppe",(x,y,w,h)=>{for(const[a,b,n]of[[90,320,10],[90,705,10]]){B(x+a,y+b,1380,300);for(let i=1;i<n;i++)L(`M${x+a+i*138} ${y+b}v300`,"fa")}B(x+300,y+1080,1000,155);L(`M${x+300} ${y+1158}h1000`,"fa");for(let i=0;i<7;i++){B(x+1050+i*62,y+50,50,86,"fi");L(`M${x+1050+i*62} ${y+68}h50`,"fa")}X(x+1262,y+166,"Lockers")});
 at("ind",(x,y,w,h)=>{Q(x+210,y+560,190,"fi");Q(x+210,y+560,162,"fa");L(`M${x+20} ${y+560}h380M${x+210} ${y+370}v380`,"fa");B(x+430,y+310,300,340);B(x+770,y+380,360,350);for(let i=0;i<4;i++)B(x+790+i*82,y+390,72,38,"fi");B(x+60,y+850,1080,410);for(let i=1;i<7;i++)L(`M${x+60+i*154.3} ${y+850}v410`,"fa");L(`M${x+60} ${y+1055}h1080`,"fa")});
 at("mro",(x,y,w,h)=>{B(x+640,y+50,420,300);B(x+50,y+385,1000,180);for(let i=1;i<9;i++)L(`M${x+50+i*111} ${y+385}v180`,"fa")});
