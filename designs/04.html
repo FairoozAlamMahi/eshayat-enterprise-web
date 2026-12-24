@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Glasshouse · Eshayat Enterprise</title>
+<link rel="icon" href="images/emblem.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --glass:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.07) 45%,rgba(255,255,255,.12)),rgba(38,52,62,.34);
+  --hi:rgba(255,255,255,.62);--soft:rgba(255,255,255,.76);--faint:rgba(255,255,255,.16);
+  --spring:cubic-bezier(.2,1.3,.4,1);
+  --sw-bg:rgba(38,52,62,.42);--sw-solid:rgba(38,52,62,.62);--sw-line:rgba(255,255,255,.3);--sw-blur:blur(24px) saturate(1.7);--sw-font:Figtree,sans-serif;--sw-radius:22px
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#20424c}
+body{font:400 16px/1.5 Figtree,-apple-system,sans-serif;color:#fff;-webkit-font-smoothing:antialiased;user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}a{color:inherit;text-decoration:none}img{display:block}
+:focus-visible{outline:2.5px solid #fff;outline-offset:3px}
+#sky{position:fixed;inset:0;width:100%;height:100%}
+.ball{position:fixed;border-radius:50%;will-change:transform;pointer-events:none;
+  background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.95) 0 2.5%,rgba(255,255,255,.36) 7%,transparent 28%),radial-gradient(circle at 66% 82%,rgba(255,255,255,.55),transparent 36%),radial-gradient(circle at 50% 50%,transparent 56%,rgba(255,255,255,.34) 70%),var(--c,rgba(255,255,255,.09));
+  box-shadow:inset 0 0 60px rgba(255,255,255,.18),0 50px 90px rgba(6,24,32,.28)}
+.dust{position:fixed;inset:0;pointer-events:none;background:radial-gradient(120% 80% at 50% 110%,rgba(5,20,28,.5),transparent 60%)}
+
+/* glass surface: frosted body, bright rim that follows the light */
+.g{position:relative;background:var(--glass);backdrop-filter:blur(34px) saturate(1.75) brightness(1.04);-webkit-backdrop-filter:blur(34px) saturate(1.75);box-shadow:0 40px 90px -20px rgba(5,20,28,.5),0 6px 18px rgba(5,20,28,.16),inset 0 1px 1px rgba(255,255,255,.3),inset 0 -14px 30px -18px rgba(255,255,255,.28)}
+.g::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.4px;pointer-events:none;z-index:5;
+  background:conic-gradient(from calc(var(--la,0deg) - 62deg) at 50% 50%,rgba(255,255,255,.95),rgba(255,255,255,.1) 22%,rgba(255,255,255,.06) 44%,rgba(255,255,255,.62) 52%,rgba(255,255,255,.08) 62%,rgba(255,255,255,.08) 82%,rgba(255,255,255,.95));
+  -webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.g.sheen::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--mx,30%) var(--my,0%),rgba(255,255,255,.17),transparent 65%);opacity:.9}
+
+/* top row */
+.tl,.tr{position:fixed;top:22px;z-index:40;display:flex;align-items:center;height:52px;border-radius:26px}
+.tl{left:26px;padding:0 20px}.tl img{height:27px}
+.tr{right:26px;padding:6px;gap:4px}
+.pill{height:40px;padding:0 17px;border-radius:20px;font-weight:550;font-size:15px;transition:background .25s,transform .5s var(--spring);display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
+.pill:hover{background:rgba(255,255,255,.17)}.pill:active{transform:scale(.95)}
+.pill.s{background:#fff;color:#123039}.pill.s:hover{background:#fff;transform:scale(1.035)}
+.pill b{display:inline-grid;place-items:center;min-width:23px;height:23px;border-radius:12px;background:#fff;color:#123039;font-size:13px;font-weight:700;padding:0 6px}
+
+/* stage */
+.stage{position:fixed;inset:0;perspective:1500px;display:grid;place-items:center;padding-bottom:58px}
+.rig{position:relative;display:flex;align-items:center;gap:26px;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.win{border-radius:40px;transform-style:preserve-3d;transition:opacity .35s}
+.main{width:min(940px,calc(100vw - 430px));height:min(590px,calc(100vh - 250px))}
+.sideL,.sideR{width:304px;flex:none}
+.sideR{transform:rotateY(-15deg) translateZ(26px);transform-origin:0 50%;height:min(520px,calc(100vh - 300px));display:flex;flex-direction:column;padding:26px 24px 22px}
+
+/* home */
+.home{height:100%;padding:52px 54px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.home h1{font-weight:600;font-size:clamp(38px,4.6vw,66px);line-height:1.02;letter-spacing:-.035em;max-width:9.5ch}
+.home p{max-width:33ch;font-size:18px;color:var(--soft);line-height:1.45;margin-top:18px}
+.home .acts{display:flex;gap:10px}.home .acts .pill{height:50px;border-radius:25px;padding:0 23px;font-size:16.5px}.home .acts .pill:not(.s){background:rgba(255,255,255,.14)}
+.vol{position:absolute;right:-74px;top:50%;width:min(540px,41vw);height:118%;transform:translateY(-52%) translateZ(90px);transform-style:preserve-3d;pointer-events:none}
+.vol img{position:absolute;filter:drop-shadow(0 40px 34px rgba(5,20,28,.45));will-change:transform}
+
+/* division */
+.room{height:100%;display:flex;flex-direction:column;position:relative}
+.room header{display:flex;justify-content:space-between;align-items:end;gap:30px;padding:34px 40px 0}
+.room h2{font-weight:600;font-size:42px;letter-spacing:-.032em;line-height:1.05}.room header p{max-width:37ch;color:var(--soft);font-size:15.5px;line-height:1.42;text-align:right}
+.shelf{flex:1;display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;padding:74px 40px 34px;scroll-snap-type:x proximity;scroll-padding:40px;scrollbar-width:none;border-radius:0 0 40px 40px;min-height:0}
+.shelf::-webkit-scrollbar{display:none}
+.card{position:relative;flex:0 0 226px;scroll-snap-align:start;border-radius:26px;background:linear-gradient(170deg,rgba(255,255,255,.24),rgba(255,255,255,.07));box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),inset 0 1px 0 rgba(255,255,255,.42);display:flex;flex-direction:column;justify-content:flex-end;text-align:left;padding:18px 18px 17px;transition:transform .7s var(--spring),background .3s}
+.card:hover{transform:translateY(-8px) scale(1.025);background:linear-gradient(170deg,rgba(255,255,255,.36),rgba(255,255,255,.12))}
+.card .im{position:absolute;left:0;right:0;top:-44px;bottom:112px;display:grid;place-items:center}
+.card img{max-width:84%;max-height:100%;object-fit:contain;filter:drop-shadow(0 22px 18px rgba(5,20,28,.4));transition:transform .8s var(--spring);min-height:0}
+.card .im.c{top:16px;left:16px;right:16px}.card .im.c img{width:100%;height:100%;max-width:none;object-fit:cover;border-radius:16px;filter:none}
+.card:hover .im:not(.c) img{transform:translateY(-10px) scale(1.09) rotate(-2.5deg)}
+.card b{font-weight:600;font-size:16.5px;line-height:1.22;letter-spacing:-.012em}.card span{font-size:14px;color:var(--soft);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card.in::after{content:"";position:absolute;right:14px;top:14px;width:28px;height:28px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23123039' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4.500 8.300 2.400 2.400 4.700-5.200'/%3E%3C/svg%3E") center/19px no-repeat;animation:pop .6s var(--spring)}
+@keyframes pop{from{transform:scale(0)}}
+
+/* side window: hours at home, the list elsewhere */
+.sideR h3{font-weight:600;font-size:22px;letter-spacing:-.02em}
+.clock{font-weight:500;font-size:62px;letter-spacing:-.05em;line-height:1;margin-top:auto;font-variant-numeric:tabular-nums}
+.sideR .st{display:flex;align-items:center;gap:9px;color:var(--soft);font-size:15.5px;margin-top:10px}.st i{width:9px;height:9px;border-radius:50%;background:#ffc27a}.st.on i{background:#8dffc0;box-shadow:0 0 14px #8dffc0}
+.rows{margin-top:20px;border-top:1px solid var(--faint)}.rows a,.rows p{display:block;padding:11px 0;border-bottom:1px solid var(--faint);font-size:15px;line-height:1.35}.rows a:hover{padding-left:6px}.rows a{transition:padding .4s var(--spring)}.rows small{display:block;color:var(--soft);font-size:13.5px}
+.items{flex:1;overflow:auto;margin:14px -10px 14px;scrollbar-width:none}
+.items div{display:grid;grid-template-columns:44px 1fr 26px;gap:12px;align-items:center;padding:8px 10px;border-radius:15px;animation:drop .7s var(--spring)}
+@keyframes drop{from{opacity:0;transform:translateX(-34px) scale(.86)}}
+.items div:hover{background:rgba(255,255,255,.12)}.items img{width:44px;height:44px;object-fit:contain}.items b{font-weight:550;font-size:14.5px;line-height:1.22}.items button{width:26px;height:26px;border-radius:50%;font-size:18px;line-height:1;opacity:.72}.items button:hover{background:rgba(255,255,255,.25);opacity:1}
+.none{color:var(--soft);padding:0 10px;font-size:15.5px;line-height:1.45}
+.sideR .pill.s{height:48px;border-radius:24px;justify-content:center}
+
+/* dock */
+.dock{position:fixed;left:50%;bottom:22px;z-index:50;transform:translateX(-50%);height:82px;border-radius:41px;padding:0 13px;display:flex;align-items:center;gap:4px}
+.dock.lens{backdrop-filter:var(--lens);-webkit-backdrop-filter:blur(8px);background:linear-gradient(rgba(255,255,255,.12),rgba(255,255,255,.04)),rgba(38,52,62,.16)}
+.dock button{position:relative;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;transform-origin:50% 100%;will-change:transform}
+.dock button i{position:absolute;inset:0;border-radius:50%;background:rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 0 1px rgba(255,255,255,.1);transition:background .3s}
+.dock button[aria-current=true] i{background:rgba(255,255,255,.9)}
+.dock img{position:relative;width:42px;height:42px;object-fit:contain;filter:drop-shadow(0 4px 4px rgba(5,20,28,.35))}
+.dock span{position:absolute;bottom:calc(100% + 11px);left:50%;padding:6px 13px;border-radius:15px;background:rgba(20,36,44,.72);font-size:13.5px;font-weight:550;white-space:nowrap;opacity:0;transform:translateX(-50%) translateY(6px) scale(.9);transition:.3s var(--spring);pointer-events:none}
+.dock button:hover span,.dock button:focus-visible span{opacity:1;transform:translateX(-50%)}
+
+/* close-up */
+.veil{position:fixed;inset:0;z-index:60;background:rgba(6,22,30,.34);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .4s}.veil.on{opacity:1;pointer-events:auto}
+.close{position:fixed;z-index:61;left:50%;top:50%;width:min(960px,calc(100vw - 48px));height:min(580px,calc(100vh - 130px));margin:calc(min(580px,100vh - 130px)/-2 - 14px) 0 0 calc(min(960px,100vw - 48px)/-2);border-radius:44px;visibility:hidden;display:grid;grid-template-columns:1.08fr 1fr;transform-origin:0 0}
+.close .pic{position:relative;display:grid;place-items:center;min-width:0;min-height:0;perspective:900px}
+.close .pic img{max-width:92%;max-height:min(470px,62vh);object-fit:contain;filter:drop-shadow(0 50px 44px rgba(5,20,28,.5));transform:rotateX(var(--px,0deg)) rotateY(var(--py,0deg)) translateY(-10px);will-change:transform}
+.close .pic.c{padding:18px 0 18px 18px}.close .pic.c img{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;border-radius:28px;transform:none;filter:none}
+.close .tx{padding:52px 48px 38px 26px;display:flex;flex-direction:column;min-height:0;overflow:auto;scrollbar-width:none}
+.close h2{font-weight:600;font-size:36px;line-height:1.06;letter-spacing:-.03em}.close .tx>p{color:var(--soft);margin:14px 0 20px;font-size:16.5px}
+.close dl{border-top:1px solid var(--faint);margin-bottom:22px}.close dl div{display:grid;grid-template-columns:118px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--faint);font-size:15px;line-height:1.35}.close dt{color:var(--soft)}.close dd{margin:0}
+.close .bt{display:flex;gap:10px;margin-top:auto}.close .bt .pill{height:50px;border-radius:25px;padding:0 24px;font-size:16.5px}
+.x{position:absolute;right:18px;top:18px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;transition:transform .6s var(--spring),background .2s;z-index:6}.x:hover{transform:rotate(90deg) scale(1.08);background:rgba(255,255,255,.3)}.x svg{width:17px;stroke:#fff;stroke-width:2.2;stroke-linecap:round}
+
+@media(max-width:1080px){.sideR{position:fixed;z-index:55;right:18px;top:88px;width:310px;transform:none;visibility:hidden;opacity:0}.sideR.show{visibility:visible;opacity:1}.main{width:min(900px,calc(100vw - 48px))}}
+@media(max-width:760px){
+  .tl{left:12px;top:12px;padding:0 15px;height:46px}.tl img{height:22px}.tr{right:12px;top:12px;height:46px;padding:4px}.tr a.pill{display:none}.pill{height:38px}
+  .stage{padding:0;place-items:start center;padding-top:72px}.main{width:calc(100vw - 24px);height:calc(100dvh - 72px - 146px);border-radius:32px}
+  .home{padding:30px 24px 24px}.home h1{font-size:38px}.home p{font-size:16.5px}.vol{right:-14px;width:92vw;top:59%;height:58%}
+  .room header{display:block;padding:26px 24px 0}.room h2{font-size:32px}.room header p{text-align:left;margin-top:8px;font-size:15px}.shelf{padding:62px 24px 24px}.card{flex-basis:206px}
+  .dock{bottom:66px;height:66px;padding:0 8px;gap:1px;border-radius:33px}.dock button{width:49px;height:49px}.dock img{width:32px;height:32px}
+  .sideR{left:12px;right:12px;width:auto;top:68px;height:60vh}
+  .close{grid-template-columns:1fr;grid-template-rows:minmax(0,.8fr) minmax(0,1fr);height:calc(100dvh - 90px);margin-top:calc((100dvh - 90px)/-2 - 20px);width:calc(100vw - 24px);margin-left:calc((100vw - 24px)/-2);border-radius:34px}.close .pic img{max-height:32vh}.close .tx{padding:4px 24px 24px}.close h2{font-size:27px}.close .pic.c{padding:14px 14px 0}.close .bt .pill{padding:0 17px;font-size:15px}
+}
+</style>
+</head>
+<body>
+<canvas id="sky" width="160" height="90"></canvas>
+<div id="balls"></div><div class="dust"></div>
+<svg width="0" height="0" style="position:absolute" id="defs"></svg>
+
+<a class="tl g" href="#" id="logo" aria-label="Home"><img src="images/logo-light.svg" alt="M/S Eshayat Enterprise"></a>
+<div class="tr g"><button class="pill" id="lb">Quote list <b id="n">0</b></button><a class="pill s" href="https://wa.me/8801862679456">WhatsApp</a></div>
+
+<div class="stage"><div class="rig" id="rig">
+  <section class="win g sheen main" id="main" aria-live="polite"></section>
+  <aside class="win g sheen sideR" id="side"></aside>
+</div></div>
+<nav class="dock g" id="dock" aria-label="Divisions"></nav>
+<div class="veil" id="veil"></div>
+<div class="close g sheen" id="close" role="dialog" aria-modal="true" aria-label="Product"></div>
+<!-- Design switcher: shared by all ten designs. Colours come from the --sw-* variables of each page. -->
+<design-switcher n="4" pos="bl"></design-switcher>
+<script>
+(() => {
+  const NAMES = ["Bench", "Lookbook", "Loud", "Glasshouse", "Hard Hat", "Loose Parts", "Reagent", "Cold Storage", "Site Plan", "Delivery Run"];
+  customElements.define("design-switcher", class extends HTMLElement {
+    connectedCallback() {
+      const n = +this.getAttribute("n"), pos = this.getAttribute("pos") || "bl", two = (x) => String(x).padStart(2, "0");
+      const prev = two(n === 1 ? 10 : n - 1), next = two(n === 10 ? 1 : n + 1), root = this.attachShadow({ mode: "open" });
+      const y = pos[0] === "t" ? "top" : "bottom", x = pos[1] === "l" ? "left:16px" : pos[1] === "r" ? "right:16px" : "left:50%;transform:translateX(-50%)";
+      root.innerHTML = `<style>
+        :host{position:fixed;${y}:calc(16px + env(safe-area-inset-${y}));${x};z-index:2147483000;font:500 13px/1 var(--sw-font,system-ui,sans-serif);color:var(--sw-fg,#fff)}
+        .bar{display:flex;align-items:center;height:38px;background:var(--sw-bg,#111);border:1px solid var(--sw-line,rgba(255,255,255,.16));border-radius:var(--sw-radius,10px);box-shadow:var(--sw-shadow,none);backdrop-filter:var(--sw-blur,none);-webkit-backdrop-filter:var(--sw-blur,none)}
+        a,button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;height:100%;padding:0 11px;transition:opacity .2s}
+        a:hover,button:hover{opacity:.62} a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:-4px;border-radius:var(--sw-radius,10px)}
+        button{gap:8px;padding:0 6px;font-variant-numeric:tabular-nums;white-space:nowrap} svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+        .list{position:absolute;${y}:46px;${pos[1] === "r" ? "right:0" : "left:0"};width:230px;padding:6px;background:var(--sw-solid,var(--sw-bg,#111));border:1px solid var(--sw-line,rgba(255,255,255,.16));border-radius:var(--sw-radius,10px);opacity:0;visibility:hidden;transform:translateY(${y === "top" ? "-" : ""}8px);transition:.22s}
+        .open .list{opacity:1;visibility:visible;transform:none} .list a{height:32px;padding:0 10px;gap:12px;border-radius:calc(var(--sw-radius,10px) - 4px)} .list a[aria-current]{background:var(--sw-fg,#fff);color:var(--sw-on,#111);opacity:1}
+        .list .all{margin-top:6px;border-top:1px solid var(--sw-line,rgba(255,255,255,.16));border-radius:0;height:38px} i{font-style:normal;opacity:.6;font-variant-numeric:tabular-nums}
+        b{font-weight:500;display:none} @media(min-width:1700px){b{display:inline}}
+      </style><div class="wrap"><div class="bar">
+        <a href="${prev}.html" aria-label="Previous design"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></a>
+        <button aria-expanded="false" aria-label="All designs"><span>${n} / 10</span><b>${NAMES[n - 1]}</b></button>
+        <a href="${next}.html" aria-label="Next design"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></a></div>
+        <div class="list">${NAMES.map((m, i) => `<a href="${two(i + 1)}.html" ${i + 1 === n ? 'aria-current="page"' : ""}><i>${i + 1}</i>${m}</a>`).join("")}<a class="all" href="../index.html">Back to the catalogue</a></div></div>`;
+      const wrap = root.querySelector(".wrap"), b = root.querySelector("button"), set = (o) => { wrap.classList.toggle("open", o); b.setAttribute("aria-expanded", o); };
+      b.onclick = () => set(!wrap.classList.contains("open"));
+      addEventListener("pointerdown", (e) => { if (!e.composedPath().includes(this)) set(false); });
+      addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
+    }
+  });
+})();
+</script>
+
+<script>
+const P=[{"i":0,"v":"lab-glassware","t":"Reagent bottles, clear and amber","m":"30mL – 2000mL Screw Cap","c":["ISO 4796","Autoclavable","Borosilicate 3.3"],"d":"Chemical and heat-resistant borosilicate glass reagent bottles in clear and amber with leak-proof GL45 screw caps and pouring rings.","s":{"Material":"Borosilicate Glass 3.3","Sizes":"30mL to 2000mL","Cap":"PP Screw Cap (GL45)","Origin":"Germany / Imported"},"p":"photos/reagent-bottles.webp","cover":false,"st":"in_stock"},{"i":1,"v":"lab-glassware","t":"Class A volumetric pipettes","m":"5mL | 10mL | 20mL | 25mL | 50mL","c":["Class A Accuracy","TD Calibrated","Borosilicate"],"d":"High-precision Class A borosilicate volumetric pipettes calibrated to deliver (TD) exact liquid volumes for QC and analytical laboratories.","s":{"Accuracy":"Class A (TD 20°C)","Sizes":"5mL, 10mL, 20mL, 25mL, 50mL","Material":"Borosilicate Glass"},"p":"photos/pipettes.webp","cover":false,"st":"in_stock"},{"i":2,"v":"lab-glassware","t":"Digital micropipette","m":"QIUJING / DLAB HiPette 20–200 µL","c":["ISO 8655 Calibrated","2-Year Warranty","CE"],"d":"Ergonomic variable-volume single-channel micropipette with clear 4-digit volume display and 2-year brand warranty.","s":{"Volume Range":"20–200 µL","Channels":"Single Channel","Warranty":"2 Years Brand Warranty"},"p":"photos/micropipette.webp","cover":false,"st":"in_stock"},{"i":3,"v":"lab-glassware","t":"Touch-screen peristaltic pump","m":"BT600FC & CF3000","c":["CE Certified","ISO 9001","Pharma Grade"],"d":"Precision fluid transfer peristaltic pump featuring smart color touch-screen control, low-noise motor, and programmable dispensing modes.","s":{"Models":"BT600FC / CF3000","Control":"Color Touch Screen","Application":"Pharma, Lab, Chemical Dosing"},"p":"photos/peristaltic-pump.webp","cover":false,"st":"available_bulk"},{"i":4,"v":"lab-glassware","t":"Borosilicate glassware suite","m":"Full Range 10mL – 5000mL","c":["Borosilicate 3.3","ASTM / ISO Standard"],"d":"Complete institutional supply of graduated beakers, Erlenmeyer conical flasks, volumetric flasks, test tubes, burettes, and measuring cylinders.","s":{},"p":"photos/lab-set.webp","cover":false,"st":"in_stock"},{"i":5,"v":"lab-consumables","t":"2 mL autosampler vials","m":"2mL (32×12mm, 9mm Neck)","c":["HPLC / GC Grade","ISO 9001","PTFE / Silicone Septa"],"d":"Clear and amber 2mL borosilicate chromatography autosampler vials with write-on patch, 9mm PP screw cap, and pre-slit/bonded PTFE-silicone septa.","s":{"Volume":"2 mL","Dimensions":"32mm (H) × 12mm (D), 9mm Neck","Septa":"PTFE / Silicone (6.2mm)","Brands":"BKMAM® | WQS®"},"p":"photos/vials.webp","cover":false,"st":"in_stock"},{"i":6,"v":"lab-consumables","t":"Sterile petri dishes","m":"55mm | 90mm×15mm | 100mm | 150mm","c":["FDA Approved","ISO Certified","CE Certified","Sterile"],"d":"100% virgin medical-grade polystyrene sterile Petri dishes with crystal-clear optical transparency and flat uniform growth surface.","s":{"Material":"100% Virgin Polystyrene","Sizes":"55mm, 90mm, 100mm, 150mm","Packing":"300 / 500 / 2000 PCS per Carton","Certifications":"FDA • ISO • CE"},"p":"photos/petri-dishes.webp","cover":false,"st":"in_stock"},{"i":7,"v":"lab-consumables","t":"Sterilization heat seal reel","m":"300mm × 200m Flat Roll","c":["ISO 11607","EN 868-5","Steam & EO Indicators"],"d":"Heavy-duty medical and pharmaceutical sterilization packaging reel (300mm × 200m) with multi-layer laminated film and microbial barrier paper.","s":{"Dimensions":"300mm × 200m","Brand":"KMN®","Sterilization":"Steam & Ethylene Oxide (EO)"},"p":"photos/heat-seal-reel.webp","cover":false,"st":"in_stock"},{"i":8,"v":"lab-consumables","t":"Sintered and mesh filters","m":"SS 304 / 316L Multi-Layer","c":["SS 316L Grade","High-Temp Resistant","Corrosion Proof"],"d":"Precision stainless steel sintered porous cartridges and fine mesh disc filters for high-temperature, corrosive chemical, and pharmaceutical filtration.","s":{"Material":"SS 304 / SS 316L Stainless Steel","Types":"Sintered Cylinder & Woven Mesh"},"p":"photos/mesh-filter.webp","cover":false,"st":"in_stock"},{"i":9,"v":"ppe-products","t":"Runner steel-toe shoes","m":"Runner® Classic & Knit Series","c":["200J Steel Toe","Slip-Resistant","CE EN ISO 20345"],"d":"Breathable, lightweight steel-toe safety footwear with oil and slip-resistant outsole. Plus wholesale sourcing for 20+ additional shoe brands.","s":{"Toe Cap":"200J Impact Resistant Steel Toe","Outsole":"Dual-Density Anti-Slip PU","Sizes":"EU 38 – 45 (All Sizes)"},"p":"photos/runner-shoes.webp","cover":false,"st":"in_stock"},{"i":10,"v":"ppe-products","t":"Trek and HAOIA safety boots","m":"Trek & HAOIA Industrial Series","c":["Steel Toe + Midsole","Puncture Proof","Oil & Acid Resistant"],"d":"Rugged ankle-support industrial safety boots with steel toe cap and puncture-resistant midsole plate for construction, steel mills, and engineering sites.","s":{"Protection":"Steel Toe + Steel Midsole Plate","Upper":"Embossed Industrial Leather","Application":"Construction, Heavy Industry, Steel"},"p":"photos/trek-boot.webp","cover":false,"st":"in_stock"},{"i":11,"v":"ppe-products","t":"Autoclavable cleanroom shoes","m":"Sterile Cleanroom Grade","c":["Autoclave Safe 121°C","Cleanroom Class 100","Anti-Static"],"d":"Specialized cleanroom and hospital footwear engineered to withstand high-temperature steam autoclave sterilization without deformation.","s":{"Sterilization":"Steam Autoclave Compatible","Environment":"GMP Cleanroom, Pharma, Hospital"},"p":"photos/autoclave-shoes.webp","cover":false,"st":"in_stock"},{"i":12,"v":"ppe-products","t":"1000V insulating gloves","m":"1000V Insulated Grip Series","c":["1000V Insulation","Water & Wear Proof","Anti-Slip"],"d":"High-protection 1000V dielectric insulating gloves with anti-slip palm coating for electrical panels, substation maintenance, and live wiring.","s":{"Voltage Rating":"Up to 1000V","Colors":"Blue 1000V / Green 1000V","Coating":"Anti-Slip Dielectric Rubber"},"p":"photos/gloves-1000v.webp","cover":false,"st":"in_stock"},{"i":13,"v":"ppe-products","t":"14-inch chemical gloves","m":"35cm Length × 20cm Opening","c":["EN 374 Chemical","Acid & Alkali Proof","Lab Tested"],"d":"Extended 14-inch (35 cm) gauntlet rubber gloves protecting hands and forearms against strong acids, alkalis, oils, and industrial solvents.","s":{"Length":"14 Inch (35 cm)","Opening Diameter":"20 cm","Protection":"Acids, Oils, Solvents & Abrasion"},"p":"photos/rubber-gloves.webp","cover":false,"st":"in_stock"},{"i":14,"v":"ppe-products","t":"Half-face respirator","m":"EN 140:1998 Dual-Filter System","c":["EN 140:1998","CE Certified","Dual Cartridge"],"d":"EN 140:1998 certified reusable elastomeric half-face respirator mask with replaceable gas, organic vapor, acid gas, and particulate filters.","s":{"Standard":"EN 140:1998 & CE","Filters":"Gas/Vapor, Combined & Particulate","Type":"Reusable Half-Face"},"p":"photos/respirator.webp","cover":false,"st":"in_stock"},{"i":15,"v":"ppe-products","t":"Karam ES 71 welding shield","m":"KARAM ES 71","c":["CE Certified","EN 175","Polycarbonate Lens"],"d":"Heavy-duty polypropylene welding shield with flip-up yellow inspection window and universal adjustable helmet-mounting brackets.","s":{"Model":"KARAM ES 71","Shell":"High-Impact Polypropylene","Mounting":"Universal Helmet Bracket"},"p":"photos/welding-shield.webp","cover":false,"st":"in_stock"},{"i":16,"v":"ppe-products","t":"Chemical splash goggles","m":"1710IN & Indirect-Vent Goggles","c":["ANSI Z87.1","Anti-Fog","UV & Splash Protection"],"d":"Panoramic indirect-vent chemical splash goggles and lightweight polycarbonate safety spectacles for lab technicians and factory workers.","s":{},"p":"photos/goggles.webp","cover":false,"st":"in_stock"},{"i":17,"v":"ppe-products","t":"Industrial ear muffs","m":"Heavy-Duty Cushioned Headband","c":["High NRR Rating","CE EN 352-1"],"d":"Acoustic foam-cushioned industrial ear muffs with padded adjustable headband for generator rooms, textile mills, and heavy machinery.","s":{},"p":"photos/ear-muff.webp","cover":false,"st":"in_stock"},{"i":18,"v":"ppe-products","t":"EN 50365 helmet with visor","m":"Class 0 (1000V AC / 1500V DC) + ABS Shell","c":["EN 50365:2002 Class 0","1000V AC / 1500V DC","ABS Shell"],"d":"High-impact ABS safety helmets with 6-point ratchet suspension, chin strap, and retractable clear visor. Custom company logo printing available.","s":{"Standard":"EN 50365:2002 Class 0","Shell":"High-Impact ABS","Suspension":"6-Point Ratchet + Chin Strap","Customization":"Custom Logo & Color Available"},"p":"photos/helmet-visor.webp","cover":false,"st":"in_stock"},{"i":19,"v":"ppe-products","t":"High-visibility vests","m":"Zipper Front with 2\" Reflective Tape","c":["EN ISO 20471","360° Reflective","Breathable Mesh"],"d":"Fluorescent orange and neon yellow safety vests with high-intensity retro-reflective stripes, front zipper, and multi-pocket utility layout.","s":{},"p":"photos/safety-vest.webp","cover":false,"st":"in_stock"},{"i":20,"v":"ppe-products","t":"Full-body harness and lanyard","m":"5-Point Adjustable + Double Hook","c":["CE EN 361","EN 355 Shock Absorber","High-Tensile Webbing"],"d":"Heavy-duty 5-point full-body fall protection harness with dorsal D-ring, energy-absorbing lanyard, and forged steel scaffold hooks.","s":{},"p":"photos/safety-harness.webp","cover":false,"st":"in_stock"},{"i":21,"v":"industrial-safety","t":"Emergency shower and eyewash","m":"SS 304 Industrial Combination Unit","c":["ANSI Z358.1","SS 304 Stainless","Factory Audit Approved"],"d":"Corrosion-resistant SS 304 combination emergency drench shower and dual-nozzle eyewash station for rapid chemical spill decontamination.","s":{"Material":"304 Stainless Steel (Corrosion Proof)","Activation":"Pull Rod (Shower) + Push Handle & Foot Pedal (Eyewash)","Standard":"ANSI Z358.1 / EN 15154"},"p":"photos/eyewash-shower.webp","cover":false,"st":"in_stock"},{"i":22,"v":"industrial-safety","t":"Switchboard isolation mat","m":"IEC 61111 / IS 15652 Dielectric Rubber","c":["High Dielectric Strength","Anti-Slip Ribbed","Flame Retardant"],"d":"Heavy-duty insulating anti-slip elastomer floor matting for HT/LT electrical panels, substation switchboards, transformer rooms, and control rooms.","s":{"Surface":"Anti-Slip Ribbed / Textured","Application":"HT/LT Switchgear, Control Panels, Substations"},"p":"scenes/switchgear-mat.webp","cover":true,"st":"in_stock"},{"i":23,"v":"industrial-safety","t":"Fire protection suite","m":"1.2×1.8m Blanket | Cabinets | Extinguishers | Boots","c":["EN 1869 Fire Blanket","FSCD Audit Compliant","CE"],"d":"Complete workplace fire protection supply: fiberglass fire blankets (1.2×1.8m), ABC/CO2 fire extinguishers, fire hose cabinets, fire boots, helmets, and bolt cutters.","s":{"Fire Blanket":"1.2m × 1.8m Fiberglass","Range":"Extinguishers, Cabinets, Boots, Helmets, Tools"},"p":"photos/fire-suite.webp","cover":false,"st":"in_stock"},{"i":24,"v":"mro-items","t":"SAFT LS 17500 battery","m":"LS 17500 (A-Size 3.6V Primary Lithium)","c":["Original SAFT","3.6V Li-SOCl2","UL & IEC Certified"],"d":"Genuine SAFT LS 17500 3.6V Lithium-Thionyl Chloride battery for industrial PLC memory backup, smart utility meters, CNC machines, and IoT sensors.","s":{"Model":"SAFT LS 17500","Chemistry":"3.6V Li-SOCl₂ (Lithium-Thionyl Chloride)","Size":"A-Size (17.1mm × 50.9mm)","Origin":"France"},"p":"photos/lithium-battery.webp","cover":false,"st":"in_stock"},{"i":25,"v":"mro-items","t":"150 mm digital caliper","m":"0–150mm / 0–6\" LCD Digital","c":["0.01mm Resolution","Hardened SS","Metric/Inch"],"d":"Hardened stainless steel digital Vernier caliper with instant mm/inch conversion, plus complete factory MRO tools, fasteners, lubricants, and maintenance supplies.","s":{"Range":"0 – 150 mm (0 – 6 inch)","Material":"Hardened Stainless Steel","Conversion":"Metric (mm) / Inch"},"p":"scenes/caliper-kit.webp","cover":true,"st":"in_stock"},{"i":26,"v":"general-supply","t":"Hospital beds and ward furniture","m":"Manual / Semi-Fowler / Full-Electric ICU / Ward Beds & Trolleys","c":["Hospital Enlisted Vendor","ISO 13485 Sourcing","Competitive Tender Rate"],"d":"M/S Eshayat Enterprise is an enlisted institutional vendor supplying hospital patient beds, examination tables, stainless steel medicine trolleys, and clinical fixtures on tender.","s":{"Supply Mode":"Hospital Enlistment / Tender / Direct Work Order","Items":"Patient Beds, ICU Beds, Trolleys, Lockers, Ward Equipment","Quotation":"eshayat.enterprise@outlook.com | 01309-816266"},"p":"photos/bed.webp","cover":false,"st":"custom_sourcing"},{"i":27,"v":"general-supply","t":"Multi-brand sourcing","m":"20+ Safety Shoe, Lab & Hospital Brands Beyond Online Display","c":["Direct Importer Network","20+ Partner Brands","Lowest Tender Quote"],"d":"Need a specific brand, budget tier, or technical model not shown on our website? We source across 20+ partner brands and direct importers to deliver the lowest wholesale quotation.","s":{"Scope":"Unlisted Brands, Hospital Tenders & Bulk Corporate Indenting","Contact":"Efaz Alam (Business Manager) — 01309-816266"},"p":"photos/safety-shoes-black.webp","cover":false,"st":"custom_sourcing"}],D=[{"id":"lab-glassware","n":"Lab glassware","b":"ল্যাব গ্লাসওয়্যার","d":"Reagent bottles, Class A pipettes, micropipettes, peristaltic pumps and research instruments."},{"id":"lab-consumables","n":"Lab consumables","b":"ল্যাব কনজিউমেবলস","d":"Petri dishes, autosampler vials, sterilization reels and precision filters."},{"id":"ppe-products","n":"PPE","b":"পিপিই","d":"Safety shoes, 1000V gloves, respirators, welding shields, helmets and harnesses."},{"id":"industrial-safety","n":"Industrial safety","b":"ইন্ডাস্ট্রিয়াল সেফটি","d":"Emergency showers, switchboard isolation mats and fire protection."},{"id":"mro-items","n":"MRO items","b":"এমআরও সামগ্রী","d":"Industrial batteries, precision calipers, tools, fasteners and lubricants."},{"id":"general-supply","n":"General supply","b":"জেনারেল সাপ্লাই","d":"Hospital beds, ward furniture and brands sourced to order."}];
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t;
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,small=innerWidth<=760;
+
+/* real spring curves, handed to the browser as linear() easings */
+const spring=(k=170,c=17,m=1)=>{const w=Math.sqrt(k/m),z=c/(2*Math.sqrt(k*m)),wd=w*Math.sqrt(Math.max(1e-4,1-z*z)),T=Math.min(2.2,6.2/(z*w)),pts=[];for(let i=0;i<=60;i++){const t=i/60*T;pts.push((1-Math.exp(-z*w*t)*(Math.cos(wd*t)+z*w/wd*Math.sin(wd*t))).toFixed(4))}pts[60]=1;return{easing:`linear(${pts.join(",")})`,duration:calm?1:T*1000}};
+const S1=spring(150,15),S2=spring(230,21),S3=spring(110,13);
+document.documentElement.style.setProperty("--spring",S2.easing);
+
+/* sky: each division has its own weather */
+const SKY=[["#17404b","#2b8c8c","#f4b183","#8fd0c8","#e78f79"],["#1b2f52","#3b6fc4","#e39a4a","#8fbbe8","#a9561f"],["#1a4a55","#5fc3bd","#f2b8c0","#c5efe4","#3a7fa3"],["#234047","#e0a72e","#f06a35","#b9c96a","#2f7f86"],["#47202b","#d8483f","#f2a07b","#8b3550","#f0c06a"],["#24393a","#5b9c78","#d9e3b4","#7fa6b4","#36635f"],["#28476b","#8cbdea","#f4dcc0","#cfe4f5","#5c8fc7"]];
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));let sky=SKY[0].map(rgb),goal=SKY[0].map(rgb);
+const cv=$("#sky"),cx=cv.getContext("2d");let mx=0,my=0,sx=0,sy=0;
+const paint=t=>{sky=sky.map((c,i)=>c.map((v,j)=>v+(goal[i][j]-v)*.03));const css=(c,a)=>`rgba(${c.map(Math.round)},${a})`;cx.globalCompositeOperation="source-over";cx.fillStyle=css(sky[0],1);cx.fillRect(0,0,160,90);
+  [[1,.24,.3,78,.16,.11],[2,.8,.2,62,.13,.17],[3,.58,.86,72,.19,.12],[4,.1,.92,58,.12,.2],[2,.42,.5,34,.27,.22]].forEach(([c,x,y,r,a,b],i)=>{const X=(x+Math.sin(t*.00013*(i+2)+i*2)*a-sx*.03)*160,Y=(y+Math.cos(t*.00016*(i+1.4)+i)*b-sy*.03)*90,g=cx.createRadialGradient(X,Y,0,X,Y,r);g.addColorStop(0,css(sky[c],.92));g.addColorStop(.55,css(sky[c],.36));g.addColorStop(1,css(sky[c],0));cx.fillStyle=g;cx.fillRect(0,0,160,90)})};
+const BALL=[[.07,.2,210,.5],[.9,.62,300,.9],[.2,.84,130,1.3],[.71,.07,120,1.1],[.5,.3,90,1.6]];$("#balls").innerHTML=BALL.map(b=>`<div class="ball" style="left:${b[0]*100}%;top:${b[1]*100}%;width:${b[2]*(small?.6:1)}px;height:${b[2]*(small?.6:1)}px;margin:${-b[2]/2}px"></div>`).join("");const balls=$$(".ball");
+
+/* scenes */
+let scene=0,list=[];const main=$("#main"),side=$("#side");
+const VOL=[["reagent-bottles","left:4%;bottom:7%;height:52%",38,1],["helmet-visor","right:0;top:1%;height:50%",80,-1.3],["respirator","right:7%;bottom:0;height:33%",124,1.6],["micropipette","left:10%;top:6%;height:38%",20,-.8]];
+const home=()=>`<div class="home"><div><h1>Safe work, in clear view.</h1><p>Lab glassware, protective gear, fire safety and hospital furniture. Imported and wholesaled from Dhaka.</p></div><div class="acts"><button class="pill s" id="go">Look around</button><a class="pill" href="tel:+8801862679456">01862-679456</a></div><div class="vol">${VOL.map(([f,s,z])=>`<img src="images/photos/${f}.webp" alt="" data-z="${z}" style="${s}">`).join("")}</div></div>`;
+const room=i=>{const d=D[i-1],ps=P.filter(p=>p.v===d.id);return`<div class="room"><header><h2>${d.n}</h2><p>${d.d}</p></header><div class="shelf">${ps.map(p=>`<button class="card ${list.includes(p.i)?"in":""}" data-i="${p.i}"><div class="im ${p.cover?"c":""}"><img src="images/${p.p}" alt=""></div><b>${p.t}</b><span>${p.c[0]}</span></button>`).join("")}</div></div>`};
+const open=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Dhaka",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date).map(x=>[x.type,x.value]));return{t:`${p.hour}:${p.minute}`,on:p.weekday!=="Fri"&&+p.hour>=9&&+p.hour<20}};
+const sideHome=()=>{const o=open();return`<h3>Our office</h3><p style="color:var(--soft);font-size:15.5px;margin-top:6px">1035/1 East Shewrapara,<br>Mirpur, Dhaka-1216</p><div class="clock">${o.t}</div><div class="st ${o.on?"on":""}"><i></i>${o.on?"Open until 8 PM":"Closed. Open Sat to Thu, 9 AM"}</div><div class="rows"><a href="tel:+8801309816266">01309-816266<small>Efaz Alam, Business Manager</small></a><a href="mailto:eshayat.enterprise@outlook.com" style="border:0;padding-bottom:0">Email us<small>eshayat.enterprise@outlook.com</small></a></div>`};
+const wa=()=>"https://wa.me/8801862679456?text="+encodeURIComponent("Please quote:\n"+list.map(i=>"- "+P[i].t+" ("+P[i].m+")").join("\n"));
+const sideList=()=>`<h3>Quote list</h3>${list.length?`<div class="items">${list.map(i=>`<div><img src="images/${P[i].p}" alt=""><b>${P[i].t}</b><button data-x="${i}" aria-label="Remove ${P[i].t}">×</button></div>`).join("")}</div><a class="pill s" href="${wa()}">Send on WhatsApp</a>`:`<p class="none" style="padding:12px 0">Open anything on the shelf and add it here. We'll reply with a price.</p>`}`;
+const drawSide=f=>{side.innerHTML=scene||f?sideList():sideHome();$("#n").textContent=list.length};
+function show(i,first){const dir=Math.sign(i-scene)||1;scene=i;goal=SKY[i].map(rgb);$$("#dock button").forEach((b,j)=>b.setAttribute("aria-current",j===i));
+  const put=()=>{main.innerHTML=i?room(i):home();drawSide();const kids=i?$$(".card",main):$$(".vol img",main);kids.slice(0,8).forEach((k,n)=>k.animate([{opacity:0,transform:i?`translate(${90*dir}px,40px) scale(.8)`:`translateY(140px) scale(.6) rotate(${n%2?24:-24}deg)`},{opacity:1,transform:i?"none":"translateY(0) scale(1)"}],{...S1,delay:80+n*(i?45:90),fill:"backwards"}));
+    $$("h1,h2,p,.acts",main).forEach((k,n)=>k.animate([{opacity:0,transform:"translateY(22px)"},{opacity:1,transform:"none"}],{...S2,delay:40+n*50,fill:"backwards"}));
+    main.animate([{transform:first?"translateZ(-500px) translateY(60px)":`rotateY(${dir*13}deg) scale(.955)`,opacity:first?0:1},{transform:"none",opacity:1}],S1);side.animate([{transform:"rotateY(-38deg) translateZ(-120px) translateX(60px)",opacity:first?0:1},{opacity:1}],{...S3,delay:first?160:0,fill:"backwards"});
+    const sh=$(".shelf",main);if(sh)sh.addEventListener("wheel",e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){sh.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false})};
+  if(first)put();else main.animate([{opacity:1},{opacity:.0,transform:`rotateY(${-dir*9}deg) scale(.96)`}],{duration:calm?1:150,easing:"ease-in"}).onfinish=put}
+
+/* close-up grows out of the card */
+const cl=$("#close"),veil=$("#veil");let from=null;
+function zoom(i,el){const p=P[i];from=el;const s=Object.entries(p.s).length?Object.entries(p.s):[["Model",p.m]];
+  cl.innerHTML=`<button class="x" aria-label="Close"><svg viewBox="0 0 16 16"><path d="m3 3 10 10M13 3 3 13"/></svg></button><div class="pic ${p.cover?"c":""}"><img src="images/${p.p}" alt="${p.t}"></div><div class="tx"><h2>${p.t}</h2><p>${p.d}</p><dl>${s.slice(0,3).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}<div><dt>Certified</dt><dd>${p.c.join(", ")}</dd></div></dl><div class="bt"><button class="pill s" id="ad">${list.includes(i)?"Remove from list":"Add to list"}</button><button class="pill" id="bk" style="background:rgba(255,255,255,.14)">Back</button></div></div>`;
+  cl.style.visibility="visible";veil.classList.add("on");const a=el.getBoundingClientRect(),b=cl.getBoundingClientRect();
+  cl.animate([{transform:`translate(${a.x-b.x}px,${a.y-b.y}px) scale(${a.width/b.width},${a.height/b.height})`,opacity:.2},{opacity:1,offset:.12},{transform:"none",opacity:1}],spring(140,16));
+  $(".pic img",cl).animate([{scale:.55,translate:"0 60px"},{scale:1,translate:"0 0"}],{...S3,delay:60,fill:"backwards"});$$(".tx>*",cl).forEach((k,n)=>k.animate([{opacity:0,transform:"translateX(40px)"},{opacity:1,transform:"none"}],{...S2,delay:130+n*45,fill:"backwards"}));
+  $(".x",cl).onclick=$("#bk").onclick=shut;$("#ad").onclick=()=>{const on=!list.includes(i);list=on?[...list,i]:list.filter(x=>x!==i);el.classList.toggle("in",on);shut();setTimeout(()=>{drawSide();side.animate([{scale:1},{scale:1.045},{scale:1}],{duration:520,easing:S2.easing})},180)};$(".x",cl).focus({preventScroll:true})}
+function shut(){if(!from)return;const a=from.getBoundingClientRect(),b=cl.getBoundingClientRect();veil.classList.remove("on");cl.animate([{transform:"none",opacity:1},{transform:`translate(${a.x-b.x}px,${a.y-b.y}px) scale(${a.width/b.width},${a.height/b.height})`,opacity:0}],{duration:calm?1:330,easing:"cubic-bezier(.5,0,.2,1)"}).onfinish=()=>cl.style.visibility="hidden";from.focus({preventScroll:true});from=null}
+veil.onclick=shut;addEventListener("keydown",e=>{if(e.key==="Escape"){shut();side.classList.remove("show")}if(!from&&(e.key==="ArrowRight"||e.key==="ArrowLeft"))show((scene+(e.key==="ArrowRight"?1:6))%7)});
+main.addEventListener("click",e=>{const c=e.target.closest(".card");if(c)zoom(+c.dataset.i,c);if(e.target.id==="go")show(1)});
+side.addEventListener("click",e=>{const b=e.target.closest("[data-x]");if(b){list=list.filter(i=>i!=b.dataset.x);drawSide();$(`.card[data-i="${b.dataset.x}"]`)?.classList.remove("in")}});
+$("#logo").onclick=e=>{e.preventDefault();show(0)};$("#lb").onclick=()=>{side.classList.toggle("show");side.innerHTML=sideList();side.animate([{scale:.94},{scale:1}],S1)};
+
+/* dock with magnification */
+const IC=["helmet-visor","reagent-bottles","petri-dishes","respirator","fire-extinguisher","lithium-battery","bed"],NM=["Home",...D.map(d=>d.n)];
+$("#dock").innerHTML=IC.map((f,i)=>`<button aria-label="${NM[i]}"><i></i>${i?`<img src="images/photos/${f}.webp" alt="">`:`<svg viewBox="0 0 24 24" width="27" style="position:relative" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" class="hm"><path d="M4 11 12 4.500 20 11v8.500h-5.500V14h-5v5.500H4z"/></svg>`}<span>${NM[i]}</span></button>`).join("");
+const db=$$("#dock button"),mag=db.map(()=>({s:1,v:0}));db.forEach((b,i)=>b.onclick=()=>show(i));let dx=null;const dock=$("#dock");
+if(!small){dock.addEventListener("pointermove",e=>dx=e.clientX);dock.addEventListener("pointerleave",()=>dx=null)}
+const hs=document.createElement("style");hs.textContent=`.dock button[aria-current=true] .hm{color:#123039}`;document.head.append(hs);
+
+/* lens: the dock bends what is behind it (Chromium), other browsers get frosted glass */
+function lens(el,name,bezel,power){const w=Math.round(el.offsetWidth),h=Math.round(el.offsetHeight),r=h/2,c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d"),im=x.createImageData(w,h);
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const qx=Math.max(r-i-.5,i+.5-(w-r),0),qy=j+.5-r,cx=i+.5<w/2?-1:1;const d=Math.hypot(qx,qy),inside=r-d,k=clamp(1-inside/bezel,0,1),f=k*k*k;const nx=d?(qx*cx)/d:0,ny=d?qy/d:0,o=(j*w+i)*4;im.data[o]=128-nx*f*127;im.data[o+1]=128-ny*f*127;im.data[o+2]=128;im.data[o+3]=255}
+  x.putImageData(im,0,0);$("#defs").innerHTML+=`<filter id="${name}" filterUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}" color-interpolation-filters="sRGB"><feImage href="${c.toDataURL()}" x="0" y="0" width="${w}" height="${h}" result="m"/><feGaussianBlur in="SourceGraphic" stdDeviation="2.2" result="b"/><feDisplacementMap in="b" in2="m" scale="${power}" xChannelSelector="R" yChannelSelector="G" result="d"/><feColorMatrix in="d" type="saturate" values="1.5"/></filter>`;el.style.setProperty("--lens",`url(#${name})`);el.classList.add("lens")}
+if(navigator.userAgentData)requestAnimationFrame(()=>lens(dock,"lz",32,96));
+
+/* everything drifts */
+addEventListener("pointermove",e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1;$$(".sheen").forEach(w=>{const r=w.getBoundingClientRect();w.style.setProperty("--mx",e.clientX-r.left+"px");w.style.setProperty("--my",e.clientY-r.top+"px")})});
+let fr=false;const rig=$("#rig"),root=document.documentElement;(function f(t=0){const ax=mx+(calm?0:Math.sin(t*.0004)*.14),ay=my+(calm?0:Math.cos(t*.0005)*.14);sx+=(ax-sx)*.055;sy+=(ay-sy)*.055;if((fr=!fr))paint(calm?0:t);rig.style.setProperty("--ry",sx*4.6+"deg");rig.style.setProperty("--rx",-sy*3.4+"deg");root.style.setProperty("--la",sx*42+sy*16+"deg");
+  balls.forEach((b,i)=>b.style.transform=`translate(${-sx*34*BALL[i][3]+Math.sin(t*.00023*(i+2))*26}px,${-sy*26*BALL[i][3]+Math.cos(t*.0003*(i+1.5))*30}px)`);
+  if(!scene)$$(".vol img").forEach((m,i)=>m.style.translate=`${sx*VOL[i][2]*.34}px ${sy*VOL[i][2]*.24+(calm?0:Math.sin(t*.0009+i*1.9)*9)}px`);if(!scene)$$(".vol img").forEach((m,i)=>m.style.rotate=(calm?0:Math.sin(t*.0006+i)*2.4*VOL[i][3])+"deg");
+  cl.style.setProperty("--py",sx*17+"deg");cl.style.setProperty("--px",-sy*13+"deg");
+  db.forEach((b,i)=>{const r=b.offsetLeft+b.offsetWidth/2+dock.offsetLeft-dock.offsetWidth/2,d=dx==null?999:Math.abs(dx-r),g=1+.42*Math.exp(-(d*d)/5200),m=mag[i];m.v=(m.v+(g-m.s)*.17)*.72;m.s+=m.v;b.style.transform=`translateY(${-(m.s-1)*15}px) scale(${m.s})`;b.style.zIndex=Math.round(m.s*10)});
+  requestAnimationFrame(f)})();
+show(0,true);setInterval(()=>{if(!scene&&!side.classList.contains("show")){const o=open(),c=$(".clock");if(c)c.textContent=o.t}},5000);
+</script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loud · Eshayat Enterprise</title>
+<link rel="icon" href="images/emblem.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&display=swap" rel="stylesheet">
+<style>
+:root{--k:#000;--w:#fff;--o:#ff4d12;--sw-bg:#000;--sw-line:#fff;--sw-font:Anybody,sans-serif;--sw-radius:0px}
+*{box-sizing:border-box;margin:0}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--w);color:var(--k);font-family:Anybody,sans-serif;font-variation-settings:"wdth" 100,"wght" 500;font-size:18px;line-height:1.35;}
+html,body,main{overflow-x:clip}
+a{color:inherit;text-decoration:none}img{display:block}
+:focus-visible{outline:4px solid var(--o);outline-offset:3px}
+.x{text-transform:uppercase;line-height:.74;font-variation-settings:"wdth" var(--wd,100),"wght" var(--wg,900);white-space:nowrap}
+
+/* four words that fill the window */
+.hero{height:100svh;display:flex;flex-direction:column;position:relative;background:var(--k);gap:5px;border-bottom:5px solid var(--k);overflow:hidden}
+.bar{position:relative;flex:1 1 0;min-height:0;background:var(--w);overflow:hidden;cursor:pointer;display:block}
+.bar svg{position:absolute;left:1vw;right:1vw;top:6%;width:98vw;height:88%;overflow:visible}
+.bar text{font-family:Anybody;font-variation-settings:"wdth" 100,"wght" 900;text-transform:uppercase;fill:var(--k)}
+.bar img{position:absolute;left:var(--l,50%);top:50%;height:min(62svh,92vw);max-width:none;transform:translate(-50%,-50%) scale(var(--s,0)) rotate(var(--r,0deg));filter:drop-shadow(0 26px 22px rgba(0,0,0,.34));will-change:transform;pointer-events:none}
+.bar::before{content:"";position:absolute;inset:0;background:var(--o);transform:scaleY(var(--f,0));transform-origin:50% 100%}
+.bar p{position:absolute;right:2vw;bottom:18px;max-width:30ch;background:var(--k);color:var(--w);padding:10px 14px;opacity:var(--p,0);z-index:3;font-size:16px}
+.top{position:fixed;left:0;right:0;top:0;z-index:60;display:flex;justify-content:space-between;pointer-events:none}
+.top a{pointer-events:auto;background:var(--k);color:var(--w);padding:13px 18px;font-variation-settings:"wdth" 100,"wght" 700;transition:background .2s,color .2s}
+.top a:hover{background:var(--o);color:var(--k)}.top img{height:26px}
+
+/* strips */
+.strips{position:relative;height:66vh;overflow:hidden;background:var(--w)}
+.strip{position:absolute;left:-6vw;width:112vw;padding:20px 0;white-space:nowrap;overflow:hidden;font-size:clamp(38px,6vw,96px)}
+.strip.a{top:15vh;background:var(--o);transform:rotate(-4deg);z-index:2}.strip.b{top:31vh;background:var(--k);color:var(--w);transform:rotate(3.4deg)}
+.strip div{display:inline-flex;will-change:transform}.strip span{display:inline-flex;align-items:center;padding:.14em .32em .1em;line-height:.8}
+.strip span::after{content:"";width:.42em;height:.42em;margin-left:.64em;background:currentColor;transform:rotate(45deg)}
+
+/* pinned sideways run */
+.run{position:relative;background:var(--k);overflow:hidden}
+.track{display:flex;height:100vh;width:max-content;will-change:transform}
+.pan{position:relative;height:100vh;display:flex;align-items:center;padding:0 7vw;overflow:hidden;flex:none}
+.pan .x{font-size:88vh;will-change:transform;letter-spacing:-.02em}
+.pan .x small{font-size:.42em;vertical-align:.5em;letter-spacing:0;margin-left:.04em;text-transform:none}
+.pan img{position:absolute;height:86vh;top:7vh;will-change:transform;filter:drop-shadow(0 40px 30px rgba(0,0,0,.4))}
+.pan p{position:absolute;left:7vw;bottom:5vh;max-width:36ch;font-size:19px;z-index:3;background:var(--k);color:var(--w);padding:12px 16px}
+.pan.k{background:var(--k);color:var(--w)}.pan.k p{background:var(--w);color:var(--k)}.pan.o{background:var(--o)}.pan.w{background:var(--w)}
+.pan.intro{width:100vw;flex-direction:column;align-items:flex-start;justify-content:center;gap:4vh}
+.pan.intro .x{font-size:15.5vw;line-height:.82}.pan.intro p{position:static;font-size:21px;padding:0;background:none;color:inherit;max-width:40ch}
+
+/* divisions: width follows distance from centre */
+.wide{padding:22vh 0 20vh;background:var(--w);position:relative}
+.wide a{display:block;position:relative;padding:.7vw 2vw;overflow:hidden}
+.wide .x{display:block;font-size:clamp(46px,10.4vw,190px);transform-origin:0 50%;padding:.1em 0 .06em}
+.wide a::before{content:"";position:absolute;inset:0;background:var(--o);transform:scaleX(0);transform-origin:0 0;transition:transform .5s cubic-bezier(.8,0,.1,1)}.wide a:hover::before{transform:none}
+.wide a span{position:relative}
+.wide a p{position:absolute;right:2vw;top:50%;transform:translateY(-50%);max-width:27ch;font-size:16px;background:var(--k);color:var(--w);padding:10px 13px;opacity:0;transition:opacity .2s;z-index:3}.wide a:hover p{opacity:1}
+
+/* fire conveyor */
+.belt{background:var(--o);padding:9vh 0 0;overflow:hidden;position:relative}
+.belt h2{font-size:27.5vw;text-align:center;letter-spacing:-.03em;display:flex;justify-content:center;padding:.06em 0}
+.belt h2 span{display:inline-block;transform-origin:50% 100%}
+.belt .items{display:inline-flex;will-change:transform;margin-top:-7vw;position:relative;z-index:2;background:var(--k);color:var(--w);padding:0 0 26px}
+.belt figure{margin:0;width:19vw;min-width:190px;flex:none;text-align:center;font-size:17px}
+.belt figure img{height:15vw;min-height:150px;margin:-5vw auto 20px;filter:drop-shadow(0 16px 10px rgba(0,0,0,.45));will-change:transform}
+
+/* call */
+.call{background:var(--k);color:var(--w);min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:16vh 0 0}
+.call h2{font-size:14.6vw;padding:0 2vw;line-height:.84}
+.num{display:flex;justify-content:space-between;padding:0 1.6vw;margin:9vh 0 0;color:var(--o);font-size:14.5vw;align-items:center;height:20vw}
+.num b{display:inline-block;font-weight:inherit;will-change:font-variation-settings,transform}
+.call .ft{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:40px 2vw 78px;border-top:5px solid var(--w)}
+.call .ft a:hover{background:var(--o);color:var(--k)}
+
+@media(max-width:760px){
+  .bar svg{left:3vw;width:94vw}.bar p{left:3vw;right:auto;font-size:14.5px;padding:8px 11px}.top a{padding:10px 13px;font-size:15px}.top img{height:22px}
+  .strips{height:46vh}.strip.a{top:10vh}.strip.b{top:21vh}
+  .pan .x{font-size:58vh}.pan img{height:56vh;top:20vh}.pan p{left:18px;bottom:84px;max-width:calc(100vw - 36px);font-size:16px}.pan.intro{padding:0 18px}.pan.intro .x{font-size:21vw}
+  .wide .x{font-size:15.5vw}.wide a{padding:8px 4vw}.wide a p{position:static;transform:none;opacity:1;background:none;color:inherit;padding:0 0 12px;max-width:none}
+  .belt h2{font-size:33vw}.belt .items{margin-top:0;padding-top:70px}.belt figure img{margin-top:-60px}
+  .call h2{font-size:19vw;padding:0 4vw}.num{height:26vw}.call .ft{grid-template-columns:1fr;padding:28px 4vw 90px}
+}
+</style>
+</head>
+<body>
+<div class="top"><a href="#top"><img src="images/logo-light.svg" alt="M/S Eshayat Enterprise"></a><a href="tel:+8801862679456">Call 01862-679456</a></div>
+<main id="top">
+<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Eshayat Enterprise: lab glass, PPE, fire protection and hospital wards. Wholesale from Dhaka.</h1>
+<section class="hero" id="hero"></section>
+<section class="strips" aria-hidden="true"><div class="strip a x"><div id="sa"></div></div><div class="strip b x"><div id="sb"></div></div></section>
+<section class="run" id="run"><div class="track" id="track"></div></section>
+<section class="wide" id="wide"></section>
+<section class="belt"><h2 class="x" id="fh">Fire</h2><div class="items" id="items"></div></section>
+<section class="call"><h2 class="x" style="--wd:92">Say it<br>out loud.</h2><div><a class="num x" id="num" href="tel:+8801862679456" aria-label="Call 01862-679456"></a>
+<div class="ft"><p><a href="https://wa.me/8801862679456">WhatsApp the same number</a></p><p>Efaz Alam, Business Manager<br><a href="tel:+8801309816266">01309-816266</a></p><p><a href="mailto:eshayat.enterprise@outlook.com">eshayat.enterprise@outlook.com</a></p><p>1035/1 East Shewrapara, Mirpur, Dhaka-1216. Saturday to Thursday, 9 AM to 8 PM.</p></div></div></section>
+</main>
+<!-- Design switcher: shared by all ten designs. Colours come from the --sw-* variables of each page. -->
+<design-switcher n="3" pos="bl"></design-switcher>
+<script>
+(() => {
+  const NAMES = ["Bench", "Lookbook", "Loud", "Glasshouse", "Hard Hat", "Loose Parts", "Reagent", "Cold Storage", "Site Plan", "Delivery Run"];
+  customElements.define("design-switcher", class extends HTMLElement {
+    connectedCallback() {
+      const n = +this.getAttribute("n"), pos = this.getAttribute("pos") || "bl", two = (x) => String(x).padStart(2, "0");
+      const prev = two(n === 1 ? 10 : n - 1), next = two(n === 10 ? 1 : n + 1), root = this.attachShadow({ mode: "open" });
+      const y = pos[0] === "t" ? "top" : "bottom", x = pos[1] === "l" ? "left:16px" : pos[1] === "r" ? "right:16px" : "left:50%;transform:translateX(-50%)";
+      root.innerHTML = `<style>
+        :host{position:fixed;${y}:calc(16px + env(safe-area-inset-${y}));${x};z-index:2147483000;font:500 13px/1 var(--sw-font,system-ui,sans-serif);color:var(--sw-fg,#fff)}
+        .bar{display:flex;align-items:center;height:38px;background:var(--sw-bg,#111);border:1px solid var(--sw-line,rgba(255,255,255,.16));border-radius:var(--sw-radius,10px);box-shadow:var(--sw-shadow,none);backdrop-filter:var(--sw-blur,none);-webkit-backdrop-filter:var(--sw-blur,none)}
+        a,button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;height:100%;padding:0 11px;transition:opacity .2s}
+        a:hover,button:hover{opacity:.62} a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:-4px;border-radius:var(--sw-radius,10px)}
+        button{gap:8px;padding:0 6px;font-variant-numeric:tabular-nums;white-space:nowrap} svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+        .list{position:absolute;${y}:46px;${pos[1] === "r" ? "right:0" : "left:0"};width:230px;padding:6px;background:var(--sw-solid,var(--sw-bg,#111));border:1px solid var(--sw-line,rgba(255,255,255,.16));border-radius:var(--sw-radius,10px);opacity:0;visibility:hidden;transform:translateY(${y === "top" ? "-" : ""}8px);transition:.22s}
+        .open .list{opacity:1;visibility:visible;transform:none} .list a{height:32px;padding:0 10px;gap:12px;border-radius:calc(var(--sw-radius,10px) - 4px)} .list a[aria-current]{background:var(--sw-fg,#fff);color:var(--sw-on,#111);opacity:1}
+        .list .all{margin-top:6px;border-top:1px solid var(--sw-line,rgba(255,255,255,.16));border-radius:0;height:38px} i{font-style:normal;opacity:.6;font-variant-numeric:tabular-nums}
+        b{font-weight:500;display:none} @media(min-width:1700px){b{display:inline}}
+      </style><div class="wrap"><div class="bar">
+        <a href="${prev}.html" aria-label="Previous design"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></a>
+        <button aria-expanded="false" aria-label="All designs"><span>${n} / 10</span><b>${NAMES[n - 1]}</b></button>
+        <a href="${next}.html" aria-label="Next design"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></a></div>
+        <div class="list">${NAMES.map((m, i) => `<a href="${two(i + 1)}.html" ${i + 1 === n ? 'aria-current="page"' : ""}><i>${i + 1}</i>${m}</a>`).join("")}<a class="all" href="../index.html">Back to the catalogue</a></div></div>`;
+      const wrap = root.querySelector(".wrap"), b = root.querySelector("button"), set = (o) => { wrap.classList.toggle("open", o); b.setAttribute("aria-expanded", o); };
+      b.onclick = () => set(!wrap.classList.contains("open"));
+      addEventListener("pointerdown", (e) => { if (!e.composedPath().includes(this)) set(false); });
+      addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
+    }
+  });
+})();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script>
+const D=[{"id":"lab-glassware","n":"Lab glassware","b":"ল্যাব গ্লাসওয়্যার","d":"Reagent bottles, Class A pipettes, micropipettes, peristaltic pumps and research instruments."},{"id":"lab-consumables","n":"Lab consumables","b":"ল্যাব কনজিউমেবলস","d":"Petri dishes, autosampler vials, sterilization reels and precision filters."},{"id":"ppe-products","n":"PPE","b":"পিপিই","d":"Safety shoes, 1000V gloves, respirators, welding shields, helmets and harnesses."},{"id":"industrial-safety","n":"Industrial safety","b":"ইন্ডাস্ট্রিয়াল সেফটি","d":"Emergency showers, switchboard isolation mats and fire protection."},{"id":"mro-items","n":"MRO items","b":"এমআরও সামগ্রী","d":"Industrial batteries, precision calipers, tools, fasteners and lubricants."},{"id":"general-supply","n":"General supply","b":"জেনারেল সাপ্লাই","d":"Hospital beds, ward furniture and brands sourced to order."}],FIRE=[["fire-extinguisher","Extinguishers"],["hose-reel","Hose reel"],["hydrant","Hydrant system"],["fire-alarm","Alarm and detector"],["fire-blanket","Fire blanket"],["fire-suit","Fire suit"],["fire-helmet","Fire helmet"],["fire-gloves","Fire gloves"],["fire-boots","Fire boots"],["escape-mask","Escape mask"],["emergency-light","Emergency light"],["exit-sign","Exit sign"],["fire-axe","Fire axe"],["escape-ladder","Escape ladder"]];
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t;
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,small=innerWidth<=760;
+gsap.registerPlugin(ScrollTrigger);
+
+/* content */
+const BARS=[["Glass","reagent-bottles",.63,-7,"Reagent bottles, pipettes and flasks in borosilicate 3.3."],["PPE","helmet-yellow",.36,8,"Helmets, gloves, shoes, masks, vests and harnesses."],["Fire","fire-extinguisher",.71,10,"Extinguishers, hose reels, hydrants, suits and blankets."],["Wards","bed",.45,-4,"Hospital beds and ward furniture, supplied by tender."]];
+$("#hero").innerHTML=BARS.map(([t,f,l,r,p])=>`<a class="bar" href="#wide" aria-label="${t}. ${p}" style="--l:${l*100}%"><svg preserveAspectRatio="none" aria-hidden="true"><text>${t}</text></svg><img src="images/photos/${f}.webp" alt=""><p>${p}</p></a>`).join("");
+const strip=(el,a)=>{const s=a.map(t=>`<span>${t}</span>`).join("");el.innerHTML=s+s+s};
+strip($("#sa"),["Sold by the carton","Sold by the pair","Sold by the pallet"]);strip($("#sb"),["EN 50365","ISO 8655","EN 140","IEC 61111","ANSI Z358.1","EN 361","ISO 4796"]);
+const PAN=[["w","1000<small>V</small>","gloves-1000v","58%","Insulating gloves, rated up to 1000V. Blue or green, with an anti-slip palm.",.72],["o","200<small>J</small>","runner-shoes","42%","Runner steel-toe shoes. The cap takes a 200 joule impact. EU 38 to 45.",.74],["k","121<small>°C</small>","autoclave-shoes","46%","Cleanroom shoes you can put through a steam autoclave.",.68],["w","35<small>cm</small>","rubber-gloves","44%","Chemical gauntlets, 14 inches from fingertip to cuff. EN 374.",.98],["o","3.6<small>V</small>","lithium-battery","50%","Original SAFT LS 17500 cells for PLCs, meters and CNC machines.",.86],["w","20+","safety-shoes-black","40%","Partner brands we source from when the model you need isn't listed.",.7]];
+$("#track").innerHTML=`<div class="pan intro k"><div class="x" style="--wd:80">Read the<br>rating.</div><p>These are the numbers printed on the products. We made them bigger.</p></div>`+PAN.map(([c,t,f,l,p,h])=>`<div class="pan ${c}"><div class="x">${t}</div><img src="images/photos/${f}.webp" alt="" style="left:${l};${small?"":`height:${h*86}vh;top:${50-h*43}vh`}"><p>${p}</p></div>`).join("");
+$("#wide").innerHTML=D.map(d=>`<a href="https://wa.me/8801862679456?text=${encodeURIComponent("Please quote: "+d.n)}"><span class="x">${d.n}</span><p>${d.d}</p></a>`).join("");
+$("#items").innerHTML=(h=>h+h+h)(FIRE.map(([f,n])=>`<figure><img src="images/range/${f}.webp" alt="">${n}</figure>`).join(""));
+$("#fh").innerHTML=[..."FIRE"].map(c=>`<span>${c}</span>`).join("");$("#num").innerHTML=[..."01862-679456"].map(c=>`<b>${c}</b>`).join("");
+
+const lenis=new Lenis({lerp:.1,anchors:true});window.__lenis=lenis;lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+
+document.fonts.load('900 100px Anybody').then(()=>document.fonts.ready).then(()=>{
+  /* fit each word to its bar edge to edge */
+  const c=document.createElement("canvas").getContext("2d");c.font="900 200px Anybody";const cap=c.measureText("E").actualBoundingBoxAscent;
+  $$(".bar").forEach(b=>{const s=$("svg",b),t=$("text",s);t.setAttribute("font-size",200);const bb=t.getBBox();s.setAttribute("viewBox",`${bb.x+6} ${-cap} ${bb.width-12} ${cap}`)});
+  /* bars: one swells, the others are squeezed */
+  const bars=$$(".bar"),g=[1,1,1,1],a=[0,0,0,0];let act=1,held=false,last=0;const intro={k:0};gsap.to(intro,{k:1,duration:1.5,ease:"expo.out",delay:.1});
+  bars.forEach((b,i)=>{b.addEventListener("pointerenter",()=>{act=i;held=true});b.addEventListener("pointerleave",()=>{held=false;last=performance.now()})});
+  let mx=0;addEventListener("pointermove",e=>mx=e.clientX/innerWidth-.5);
+  gsap.ticker.add((t,dt)=>{if(scrollY>innerHeight)return;const now=performance.now();if(!held&&!calm&&now-last>2700){act=(act+1)%4;last=now}const e=1-Math.exp(-dt/150);
+    bars.forEach((b,i)=>{const on=i===act?1:0;g[i]+=((on?5.2:.92)-g[i])*e;a[i]+=(on-a[i])*e;b.style.flexGrow=g[i]*mix(i+1,1,intro.k)*(intro.k<.02?.01:1);const s=b.style;s.setProperty("--f",a[i]>.995?1:a[i]);s.setProperty("--s",Math.pow(a[i],1.6));s.setProperty("--r",BARS[i][3]*(2-a[i])+mx*14+"deg");s.setProperty("--l",BARS[i][2]*100+mx*5+"%");s.setProperty("--p",clamp(a[i]*3-2,0,1))})});
+
+  /* scroll speed drives strips, skew and letter width */
+  let v=0,xa=0,xb=0,xc=0;const sa=$("#sa"),sb=$("#sb"),it=$("#items"),figs=$$("#items img"),big=$$(".pan:not(.intro) .x"),W=()=>[sa.scrollWidth/3,sb.scrollWidth/3,it.scrollWidth/3];let w3=W();addEventListener("resize",()=>w3=W());setTimeout(()=>w3=W(),800);
+  gsap.ticker.add((t,dt)=>{v+=(clamp(lenis.velocity||0,-90,90)-v)*.12;const k=calm?0:dt/16.7,d=v<-1?-1:1;
+    xa=(xa-(2.1+Math.abs(v)*.5)*k*d)%w3[0];if(xa>0)xa-=w3[0];xb=(xb+(1.7+Math.abs(v)*.5)*k*d)%w3[1];if(xb>0)xb-=w3[1];xc=(xc-(1.5+Math.abs(v)*.4)*k*d)%w3[2];if(xc>0)xc-=w3[2];
+    sa.style.transform=`translateX(${xa}px) skewX(${-v*.42}deg)`;sb.style.transform=`translateX(${xb}px) skewX(${v*.42}deg)`;it.style.transform=`translateX(${xc}px)`;figs.forEach((f,i)=>f.style.transform=`rotate(${clamp(v*.5,-22,22)+(i%2?2:-2)}deg) translateY(${Math.sin(t*2.2+i)*4}px)`);
+    big.forEach(b=>b.style.transform=`skewX(${clamp(-v*.45,-26,26)}deg)`)});
+
+  /* sideways run: each panel keeps its width and the number inflates to fill it */
+  const size=()=>$$('.pan:not(.intro)').forEach(p=>{const x=$('.x',p);p.style.width='auto';x.style.setProperty('--wd',104);p.style.width=Math.ceil(p.getBoundingClientRect().width)+'px'});size();ScrollTrigger.addEventListener('refreshInit',size);
+  const tr=$("#track"),dist=()=>tr.scrollWidth-innerWidth;
+  const run=gsap.to(tr,{x:()=>-dist(),ease:"none",scrollTrigger:{trigger:"#run",start:"top top",end:()=>"+="+dist()*.82,pin:true,scrub:.5,invalidateOnRefresh:true}});
+  gsap.fromTo(".pan.intro .x",{"--wd":150},{"--wd":60,ease:"none",scrollTrigger:{trigger:"#run",start:"top 80%",end:"+=130%",scrub:.4}});
+  $$(".pan:not(.intro)").forEach((p,i)=>{gsap.fromTo($("img",p),{x:"26vw",rotate:i%2?16:-14},{x:"-16vw",rotate:i%2?-8:9,ease:"none",scrollTrigger:{trigger:p,containerAnimation:run,start:"left right",end:"right left",scrub:true}});
+    gsap.fromTo($(".x",p),{"--wd":50},{"--wd":104,ease:"none",scrollTrigger:{trigger:p,containerAnimation:run,start:"left 92%",end:"right 96%",scrub:true}})});
+
+  /* division names widen at the centre line */
+  const lines=$$("#wide .x");const base=lines.map(l=>{l.style.setProperty("--wd",150);l.style.setProperty("--wg",900);const w=l.getBoundingClientRect(),r=document.createRange();r.selectNodeContents(l);return Math.min(1,(innerWidth*.955)/r.getBoundingClientRect().width)});
+  lines.forEach((l,i)=>l.style.fontSize=`calc(${getComputedStyle(l).fontSize} * ${base[i]*1})`);
+  gsap.ticker.add(()=>{const r0=$("#wide").getBoundingClientRect();if(r0.top>innerHeight||r0.bottom<0)return;lines.forEach(l=>{const r=l.getBoundingClientRect(),d=Math.abs((r.top+r.height/2)/innerHeight-.5),k=Math.pow(clamp(1-d*2.1,0,1),1.25);l.style.setProperty("--wd",mix(50,150,k));l.style.setProperty("--wg",mix(180,900,k));l.style.transform=`scaleY(${mix(1.0,1.12,k)})`})});
+
+  /* flames lick upward */
+  gsap.ticker.add(t=>{$$("#fh span").forEach((s,i)=>{const n=Math.sin(t*3.1+i*1.7)*.5+Math.sin(t*5.3+i*2.9)*.3;s.style.transform=`scaleY(${1+n*.09}) skewX(${n*4}deg)`})});
+
+  /* phone number swells under the cursor */
+  const nb=$$("#num b"),nw=nb.map(()=>0);let px=-9999,py=0,auto=0;addEventListener("pointermove",e=>{px=e.clientX;py=e.clientY;auto=performance.now()});
+  gsap.ticker.add(t=>{const R=$("#num").getBoundingClientRect();if(R.top>innerHeight||R.bottom<0)return;let x=px;if(performance.now()-auto>1600||py<R.top-80||py>R.bottom+80)x=calm?-999:(Math.sin(t*.9)*.5+.5)*innerWidth;nb.forEach((b,i)=>{const r=b.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-x)/innerWidth,k=Math.exp(-(d*d)/.014);nw[i]+=(k-nw[i])*.12;b.style.setProperty("--wd",mix(50,132,nw[i]));b.style.setProperty("--wg",mix(320,900,nw[i]));b.style.fontVariationSettings=`"wdth" ${mix(50,132,nw[i])},"wght" ${mix(320,900,nw[i])}`;b.style.transform=`scaleY(${mix(1,1.42,nw[i])})`})});
+  ScrollTrigger.refresh();
+});
+</script>
+</body>
+</html>

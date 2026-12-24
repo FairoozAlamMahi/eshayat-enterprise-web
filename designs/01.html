@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bench · Eshayat Enterprise</title>
+<link rel="icon" href="images/emblem.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#09090b;--p1:#0d0d10;--p2:#131317;--p3:#1a1a1f;
+  --line:rgba(255,255,255,.075);--line2:rgba(255,255,255,.14);
+  --fg:#f2f2f3;--mid:#a3a3ad;--low:#72727d;
+  --amber:#eda24a;--amber-d:#7a4a14;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --sw-bg:rgba(19,19,23,.86);--sw-solid:#131317;--sw-line:rgba(255,255,255,.12);--sw-blur:blur(14px);--sw-font:Geist,sans-serif;--sw-radius:9px;
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:84px}
+body{font:400 15px/1.55 Geist,system-ui,sans-serif;color:var(--fg);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+img{display:block;max-width:100%}
+img[src$="photos/pipettes.webp"]{filter:invert(1) hue-rotate(180deg) brightness(1.3)!important}
+:focus-visible{outline:1.5px solid var(--amber);outline-offset:3px;border-radius:6px}
+.mono{font-family:"Geist Mono",monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;height:60px;border-bottom:1px solid transparent;transition:.4s}
+header.on{background:rgba(9,9,11,.72);backdrop-filter:blur(16px);border-color:var(--line)}
+header .wrap{height:100%;display:flex;align-items:center;gap:34px}
+header img{height:27px;width:auto}
+nav{display:flex;gap:4px;margin-left:auto}
+nav a{padding:6px 12px;border-radius:7px;color:var(--mid);font-size:14px;transition:.25s}
+nav a:hover{color:var(--fg);background:rgba(255,255,255,.055)}
+.btn{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 15px;border-radius:9px;font-weight:500;font-size:14px;transition:transform .25s var(--ease),background .25s,box-shadow .25s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn.w{background:#f2f2f3;color:#0b0b0d;box-shadow:0 0 0 1px #fff,0 6px 24px -8px rgba(255,255,255,.35)}
+.btn.w:hover{background:#fff;box-shadow:0 0 0 1px #fff,0 8px 34px -6px rgba(255,255,255,.55)}
+.btn.g{box-shadow:inset 0 0 0 1px var(--line2);color:var(--fg);background:rgba(255,255,255,.03)}
+.btn.g:hover{background:rgba(255,255,255,.08)}
+header .btn{height:33px}
+
+/* hero */
+.hero{position:relative;padding:158px 0 0}
+.hero::before{content:"";position:absolute;inset:0 0 auto;height:900px;background:radial-gradient(60% 60% at 72% 0,rgba(237,162,74,.13),transparent 70%),radial-gradient(46% 50% at 14% 6%,rgba(255,255,255,.055),transparent 70%);pointer-events:none}
+h1{font-weight:500;font-size:clamp(39px,5.7vw,74px);line-height:1.02;letter-spacing:-.045em;max-width:15.5ch;position:relative}
+h1 .w{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(16px);animation:word .9s var(--ease) forwards;animation-delay:calc(var(--i)*55ms + 100ms)}
+@keyframes word{to{opacity:1;filter:none;transform:none}}
+.sub{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-top:26px;position:relative}
+.sub p{max-width:52ch;color:var(--mid);font-size:17px;line-height:1.55;letter-spacing:-.008em}
+.sub div{display:flex;gap:10px;flex:none}
+.late{opacity:0;animation:word .9s var(--ease) .75s forwards;transform:translateY(12px)}
+
+/* app panel */
+.stage{perspective:1900px;margin-top:62px;position:relative}
+.stage::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:120px;background:linear-gradient(transparent,var(--bg));pointer-events:none;opacity:var(--fade,1)}
+.app{--mx:50%;--my:0px;position:relative;border-radius:14px;background:var(--p1);transform-origin:50% 0;transform:rotateX(var(--rx,13deg)) scale(var(--sc,.965));box-shadow:0 0 0 1px var(--line2),0 60px 120px -40px #000,0 0 140px -50px rgba(237,162,74,.28);display:grid;grid-template-columns:210px minmax(0,1fr) 352px;height:588px;overflow:hidden;animation:rise 1.5s var(--ease) .45s backwards}
+@keyframes rise{from{opacity:0;transform:rotateX(30deg) translateY(120px) scale(.92)}}
+.app::before{content:"";position:absolute;inset:0;border-radius:14px;padding:1px;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(255,255,255,.55),transparent 65%);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none;z-index:4;opacity:0;transition:opacity .4s}
+.app:hover::before{opacity:1}
+.side{border-right:1px solid var(--line);padding:16px 10px;display:flex;flex-direction:column;gap:1px}
+.side p{font-size:12.5px;color:var(--low);padding:2px 10px 10px}
+.side button{display:flex;justify-content:space-between;align-items:center;height:32px;padding:0 10px;border-radius:7px;font-size:13.5px;color:var(--mid);transition:background .2s,color .2s;text-align:left}
+.side button span{font-size:12px;color:var(--low)}
+.side button:hover{background:rgba(255,255,255,.04);color:var(--fg)}
+.side button[aria-pressed=true]{background:rgba(255,255,255,.085);color:var(--fg)}
+.side footer{margin-top:auto;border-top:1px solid var(--line);padding:14px 10px 0;font-size:12.5px;color:var(--low);line-height:1.75}
+kbd{font:500 11px/1 "Geist Mono",monospace;display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:5px;background:var(--p3);box-shadow:inset 0 0 0 1px var(--line2),0 1px 0 #000;color:var(--mid);margin-right:3px}
+.list{position:relative;overflow:hidden;display:flex;flex-direction:column}
+.find{display:flex;align-items:center;gap:10px;height:49px;flex:none;padding:0 18px;border-bottom:1px solid var(--line)}
+.find svg{width:15px;color:var(--low);flex:none}
+.find input{all:unset;flex:1;min-width:0;font-size:14px;color:var(--fg)}.find input::placeholder{color:var(--low)}
+.rows{position:relative;overflow:auto;flex:1;padding:6px;scrollbar-width:thin;scrollbar-color:#2a2a31 transparent}
+.hl{position:absolute;left:6px;right:6px;top:0;height:50px;border-radius:8px;background:rgba(255,255,255,.065);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);transition:transform .32s var(--ease),opacity .2s;pointer-events:none}
+.row{position:relative;width:100%;height:50px;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:13px;align-items:center;padding:0 12px;text-align:left;border-radius:8px}
+.row i{width:34px;height:34px;display:grid;place-items:center}.row img{max-width:34px;max-height:34px;object-fit:contain}
+.row img.c{width:34px;height:34px;object-fit:cover;border-radius:5px;max-width:none}
+.row b{font-weight:450;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.005em}
+.row em{font-style:normal;font-size:12px;color:var(--low);white-space:nowrap}
+.row.in em{color:var(--amber)}
+.det{border-left:1px solid var(--line);display:flex;flex-direction:column;background:linear-gradient(180deg,#121216,#0d0d10)}
+.pic{position:relative;height:246px;flex:none;display:grid;place-items:center;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(62% 62% at 50% 56%,#2b2b33,transparent 72%)}
+.pic img{max-width:76%;max-height:200px;object-fit:contain;filter:drop-shadow(0 22px 22px rgba(0,0,0,.6));animation:swap .55s var(--ease)}
+.pic img.c{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;filter:none}
+@keyframes swap{from{opacity:0;transform:translateY(14px) scale(.95);filter:blur(8px)}}
+.info{padding:19px 20px 18px;display:flex;flex-direction:column;flex:1;min-height:0}
+.info h3{font-weight:500;font-size:17px;letter-spacing:-.018em;line-height:1.3}
+.info>p{color:var(--mid);font-size:13px;line-height:1.5;margin-top:6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.info dl{margin:14px 0 auto;font-size:12.5px;overflow:hidden}
+.info dl div{display:flex;gap:12px;padding:6px 0;border-top:1px solid var(--line)}
+.info dt{color:var(--low);flex:0 0 92px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.info dd{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.add{position:relative;height:38px;border-radius:9px;background:var(--amber);color:#1a0f02;font-weight:550;font-size:14px;overflow:hidden;transition:transform .2s,background .3s;flex:none;margin-top:12px}
+.add:active{transform:scale(.98)}.add span{position:absolute;inset:0;display:grid;place-items:center;transition:transform .45s var(--ease)}
+.add span+span{transform:translateY(100%)}.add.in{background:#26262c;color:var(--fg)}.add.in span{transform:translateY(-100%)}.add.in span+span{transform:none}
+
+section{padding:148px 0 0}
+h2{font-weight:500;font-size:clamp(30px,3.7vw,47px);line-height:1.07;letter-spacing:-.038em;max-width:19ch}
+.lead{color:var(--mid);font-size:17px;max-width:54ch;margin-top:16px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--d,0)*70ms)}.rv.on{opacity:1;transform:none}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:12px;margin-top:52px}
+.cell{--mx:-400px;--my:-400px;position:relative;border-radius:14px;background:var(--p1);overflow:hidden;min-height:372px;display:flex;flex-direction:column;justify-content:flex-end}
+.cell::before,.cell::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.cell::before{padding:1px;background:radial-gradient(360px circle at var(--mx) var(--my),rgba(255,255,255,.5),transparent 62%),linear-gradient(var(--line),var(--line));-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);z-index:3}
+.cell::after{background:radial-gradient(440px circle at var(--mx) var(--my),rgba(255,255,255,.05),transparent 62%)}
+.cell .txt{position:relative;z-index:2;padding:0 24px 22px}
+.cell h3{font-weight:500;font-size:17px;letter-spacing:-.018em}.cell .txt p{color:var(--mid);font-size:14px;margin-top:3px;max-width:48ch}
+.s7{grid-column:span 7}.s5{grid-column:span 5}.s4{grid-column:span 4}
+.vis{position:absolute;inset:0 0 96px}
+/* caliper */
+.cal svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.cal .jaw{cursor:grab}.cal .jaw:active{cursor:grabbing}
+/* pipette dial */
+.dial{display:flex;align-items:center;justify-content:center;gap:34px;touch-action:none;cursor:ns-resize;user-select:none}
+.odo{display:flex;flex-direction:column;border-radius:9px;background:#050506;box-shadow:inset 0 0 0 1px var(--line2),inset 0 14px 20px #000,inset 0 -14px 20px #000}
+.odo div{height:56px;width:54px;overflow:hidden;position:relative}.odo div+div{border-top:1px solid var(--line)}
+.odo ol{list-style:none;padding:0;transition:transform .5s var(--ease)}.odo li{height:56px;display:grid;place-items:center;font:500 31px/1 "Geist Mono",monospace}
+.odo+div{position:relative;height:226px;width:62px}
+/* wave */
+.wave canvas{position:absolute;inset:0;width:100%;height:100%}
+.wave img{position:absolute;top:50%;left:0;height:168px;max-width:none;transform:translate(-50%,-50%);left:var(--gx,56%);filter:drop-shadow(0 16px 26px #000);pointer-events:none}
+/* autoclave */
+.clave{display:grid;place-items:center}.clave svg{width:214px;height:214px;transform:rotate(-90deg)}
+.clave b{position:absolute;font:500 44px/1 Geist;letter-spacing:-.05em;transform:translateY(-6px)}.clave b small{font-size:19px;color:var(--mid);letter-spacing:0;margin-left:3px;font-weight:400}
+.clave em{position:absolute;font-style:normal;font-size:12.5px;color:var(--low);transform:translateY(30px)}
+/* vials */
+.vials{display:grid;grid-template-columns:repeat(10,1fr);gap:9px;padding:24px;align-content:center}
+.vials i{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 50%,#050506 0 32%,#26262d 33% 40%,#101014 41% 62%,#2d2d35 63%);box-shadow:0 0 0 1px rgba(255,255,255,.05);transition:background .1s,transform .9s var(--ease),box-shadow 1.2s}
+.vials i.a{background:radial-gradient(circle at 50% 50%,#ffd49a 0 30%,#b86c1f 31% 40%,#4b2908 41% 62%,#c98536 63%);transform:scale(1.13);box-shadow:0 0 22px rgba(237,162,74,.55)}
+/* muffs */
+.muff{display:flex;align-items:center;justify-content:center;gap:4px}
+.muff i{width:5px;border-radius:3px;background:linear-gradient(#fff,#6e6e78);height:100%;transform:scaleY(.05);will-change:transform}
+.muff img{position:absolute;height:196px;opacity:.0;transform:translateY(-56px) scale(1.06);transition:.6s var(--ease);filter:drop-shadow(0 26px 26px #000)}
+.cell:hover .muff img,.cell.hot .muff img{opacity:1;transform:none}
+
+/* divisions */
+.div{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:72px;margin-top:46px;align-items:start}
+.div ul{list-style:none;padding:0}
+.div li a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;padding:23px 0;border-top:1px solid var(--line);transition:padding .45s var(--ease),opacity .3s;align-items:baseline}
+.div li:last-child a{border-bottom:1px solid var(--line)}
+.div li b{font-weight:450;font-size:25px;letter-spacing:-.03em}.div li p{grid-column:1/-1;color:var(--low);font-size:14.5px;transition:color .3s}
+.div li span{color:var(--low);font-size:13px}
+.div ul:hover a{opacity:.42}.div ul a:hover,.div ul a:focus-visible{opacity:1;padding-left:16px}.div a:hover p{color:var(--mid)}
+.peek{position:sticky;top:110px;height:476px;border-radius:14px;box-shadow:0 0 0 1px var(--line);overflow:hidden;background:radial-gradient(70% 60% at 50% 52%,#25252c,#0d0d10 78%)}
+.peek img{position:absolute;inset:0;margin:auto;max-width:78%;max-height:76%;object-fit:contain;opacity:0;transform:scale(.92) translateY(18px);filter:blur(9px) drop-shadow(0 30px 34px rgba(0,0,0,.6));transition:.6s var(--ease)}
+.peek img.on{opacity:1;transform:none;filter:drop-shadow(0 30px 34px rgba(0,0,0,.6))}
+
+/* hairline grid */
+.hair{--mx:-400px;--my:-400px;position:relative;margin-top:50px;display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:radial-gradient(330px circle at var(--mx) var(--my),rgba(255,255,255,.5),transparent 68%),var(--line);border-radius:14px;padding:1px;overflow:hidden}
+.hair a{position:relative;background:var(--bg);aspect-ratio:.92;display:grid;place-items:center;padding:22px 14px 44px;transition:background .3s}
+.hair a:first-child{border-top-left-radius:13px}.hair a:hover{background:var(--p2)}
+.hair img{max-height:88px;max-width:88px;object-fit:contain;transition:transform .55s var(--ease)}.hair a:hover img{transform:translateY(-5px) scale(1.1)}
+.hair span{position:absolute;bottom:15px;left:0;right:0;text-align:center;font-size:13px;color:var(--mid)}
+.tabs{display:inline-flex;margin-top:28px;padding:3px;border-radius:10px;background:var(--p2);box-shadow:inset 0 0 0 1px var(--line);position:relative}
+.tabs button{position:relative;height:31px;padding:0 15px;font-size:13.5px;color:var(--mid);border-radius:8px;transition:.3s}.tabs button[aria-pressed=true]{background:#2a2a31;color:var(--fg);box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 2px 8px #000}
+
+/* contact */
+.end{padding:160px 0 130px}
+.end .box{--mx:-400px;--my:-400px;position:relative;border-radius:18px;padding:64px;background:radial-gradient(520px circle at var(--mx) var(--my),rgba(237,162,74,.1),transparent 65%),var(--p1);box-shadow:0 0 0 1px var(--line);display:grid;grid-template-columns:1.25fr 1fr;gap:64px;align-items:end}
+.end dl{font-size:14.5px}.end dl div{display:grid;grid-template-columns:104px 1fr;padding:12px 0;border-top:1px solid var(--line)}.end dt{color:var(--low)}.end dd{margin:0}.end dd a:hover{color:var(--amber)}
+.end .btns{display:flex;gap:10px;margin-top:32px;flex-wrap:wrap}
+
+@media(max-width:1020px){.app{grid-template-columns:minmax(0,1fr) 320px}.side{display:none}.div{grid-template-columns:1fr}.peek{display:none}.s7,.s5,.s4{grid-column:span 6}.hair{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:720px){
+  .wrap{padding:0 18px}nav{display:none}header .btn{margin-left:auto}.hero{padding-top:118px}.sub{flex-direction:column;align-items:flex-start;gap:24px}
+  .app{grid-template-columns:1fr;height:auto;transform:none}.det{order:-1;border:0;border-bottom:1px solid var(--line)}.rows{max-height:320px}.stage{margin-top:40px}.stage::after{display:none}
+  section{padding-top:104px}.s7,.s5,.s4{grid-column:span 12}.cell{min-height:340px}.hair{grid-template-columns:repeat(2,1fr)}.end{padding:104px 0 110px}.end .box{grid-template-columns:1fr;padding:32px 24px;gap:40px}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}.rv{transition-duration:.01s}}
+</style>
+</head>
+<body>
+<header id="hd"><div class="wrap">
+  <a href="#top" aria-label="Eshayat Enterprise"><img src="images/logo-light.svg" alt="M/S Eshayat Enterprise"></a>
+  <nav><a href="#instruments">Instruments</a><a href="#divisions">Divisions</a><a href="#range">Fire and MRO</a><a href="#contact">Contact</a></nav>
+  <a class="btn w" href="#contact" id="hq">Request a quote</a>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+  <h1 id="h1">The supply list for labs, factories and hospital wards.</h1>
+  <div class="sub late">
+    <p>Eshayat Enterprise imports and wholesales lab glassware, PPE and safety equipment from Dhaka. Find what you need, add it to one list, and we'll come back with a price.</p>
+    <div><button class="btn w" id="start">Start a list</button><a class="btn g" href="https://wa.me/8801862679456">WhatsApp us</a></div>
+  </div>
+  <div class="stage" id="stage"><div class="app" id="app">
+    <aside class="side"><p>Divisions</p><div id="divs" style="display:contents"></div>
+      <footer><kbd>↑</kbd><kbd>↓</kbd> move<br><kbd>↵</kbd> add to list<br><kbd>/</kbd> search</footer></aside>
+    <div class="list">
+      <label class="find"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.6"/><path d="m10.6 10.6 3.2 3.2"/></svg><input id="q" placeholder="Search bottles, gloves, EN 140, SAFT…" aria-label="Search products" autocomplete="off"></label>
+      <div class="rows" id="rows"></div>
+    </div>
+    <div class="det" id="det"></div>
+  </div></div>
+</div></div>
+
+<section id="instruments"><div class="wrap">
+  <h2 class="rv">Six products you can try right here.</h2>
+  <p class="lead rv">Each tile behaves like the thing it describes. The numbers are the rated ones.</p>
+  <div class="bento">
+    <div class="cell s7 rv"><div class="vis cal"><svg viewBox="0 0 680 280" preserveAspectRatio="xMidYMid slice" id="cal"></svg></div>
+      <div class="txt"><h3>150 mm digital caliper</h3><p>Drag the jaw. Hardened stainless steel, 0.01 mm resolution, metric and inch.</p></div></div>
+    <div class="cell s5 rv" style="--d:1"><div class="vis dial" id="dial" tabindex="0" role="slider" aria-label="Pipette volume" aria-valuemin="20" aria-valuemax="200" aria-valuenow="100"></div>
+      <div class="txt"><h3>Digital micropipette</h3><p>Drag up or down to set the volume, from 20 to 200 µL. ISO 8655 calibrated.</p></div></div>
+    <div class="cell s4 rv"><div class="vis clave" id="clave"></div><div class="txt"><h3>Autoclavable cleanroom shoes</h3><p>Hover to run a cycle. They hold their shape through steam at 121 °C.</p></div></div>
+    <div class="cell s4 rv" style="--d:1"><div class="vis vials" id="vials"></div><div class="txt"><h3>2 mL autosampler vials</h3><p>Clear or amber glass, 9 mm neck, PTFE and silicone septa.</p></div></div>
+    <div class="cell s4 rv" style="--d:2" id="muffc"><div class="vis muff" id="muff"></div><div class="txt"><h3>Industrial ear muffs</h3><p>Hover to put them on. CE EN 352-1, for generator rooms and textile mills.</p></div></div>
+    <div class="cell rv" style="grid-column:1/-1;min-height:330px"><div class="vis wave" id="wave"><canvas></canvas><img src="images/photos/gloves-1000v.webp" alt="Blue and green insulating gloves"></div>
+      <div class="txt"><h3>1000V insulating gloves</h3><p>Move the gloves along the line. The current stops where they are.</p></div></div>
+  </div>
+</div></section>
+
+<section id="divisions"><div class="wrap">
+  <h2 class="rv">Six divisions, one phone number.</h2>
+  <div class="div"><ul id="dl" class="rv"></ul><div class="peek rv" id="peek"></div></div>
+</div></section>
+
+<section id="range"><div class="wrap">
+  <h2 class="rv">Fire protection and MRO, item by item.</h2>
+  <div class="tabs rv" id="tabs"><button aria-pressed="true">Fire protection</button><button aria-pressed="false">MRO</button></div>
+  <div class="hair rv" id="hair"></div>
+</div></section>
+
+<div class="end" id="contact"><div class="wrap"><div class="box rv" data-glow>
+  <div><h2>Send the list. We'll price it.</h2><p class="lead">If you need a brand or model that isn't here, name it. We source from more than 20 partner brands and direct importers.</p>
+    <div class="btns"><a class="btn w" href="https://wa.me/8801862679456" id="send">Send on WhatsApp</a><a class="btn g" href="mailto:eshayat.enterprise@outlook.com">Send by email</a></div></div>
+  <dl><div><dt>Phone</dt><dd><a href="tel:+8801862679456">01862-679456</a></dd></div><div><dt>Efaz Alam</dt><dd><a href="tel:+8801309816266">01309-816266</a>, Business Manager</dd></div><div><dt>Email</dt><dd><a href="mailto:eshayat.enterprise@outlook.com">eshayat.enterprise@outlook.com</a></dd></div><div><dt>Office</dt><dd>1035/1 East Shewrapara, Mirpur, Dhaka-1216</dd></div><div><dt>Open</dt><dd>Saturday to Thursday, 9 AM to 8 PM</dd></div></dl>
+</div></div></div>
+</main>
+<!-- Design switcher: shared by all ten designs. Colours come from the --sw-* variables of each page. -->
+<design-switcher n="1" pos="bl"></design-switcher>
+<script>
+(() => {
+  const NAMES = ["Bench", "Lookbook", "Loud", "Glasshouse", "Hard Hat", "Loose Parts", "Reagent", "Cold Storage", "Site Plan", "Delivery Run"];
+  customElements.define("design-switcher", class extends HTMLElement {
+    connectedCallback() {
+      const n = +this.getAttribute("n"), pos = this.getAttribute("pos") || "bl", two = (x) => String(x).padStart(2, "0");
+      const prev = two(n === 1 ? 10 : n - 1), next = two(n === 10 ? 1 : n + 1), root = this.attachShadow({ mode: "open" });
+      const y = pos[0] === "t" ? "top" : "bottom", x = pos[1] === "l" ? "left:16px" : pos[1] === "r" ? "right:16px" : "left:50%;transform:translateX(-50%)";
+      root.innerHTML = `<style>
+        :host{position:fixed;${y}:calc(16px + env(safe-area-inset-${y}));${x};z-index:2147483000;font:500 13px/1 var(--sw-font,system-ui,sans-serif);color:var(--sw-fg,#fff)}
+        .bar{display:flex;align-items:center;height:38px;background:var(--sw-bg,#111);border:1px solid var(--sw-line,rgba(255,255,255,.16));border-radius:var(--sw-radius,10px);box-shadow:var(--sw-shadow,none);backdrop-filter:var(--sw-blur,none);-webkit-backdrop-filter:var(--sw-blur,none)}
+        a,button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;height:100%;padding:0 11px;transition:opacity .2s}
+        a:hover,button:hover{opacity:.62} a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:-4px;border-radius:var(--sw-radius,10px)}
+        button{gap:8px;padding:0 6px;font-variant-numeric:tabular-nums;white-space:nowrap} svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+        .list{position:absolute;${y}:46px;${pos[1] === "r" ? "right:0" : "left:0"};width:230px;padding:6px;background:var(--sw-solid,var(--sw-bg,#111));border:1px solid var(--sw-line,rgba(255,255,255,.16));border-radius:var(--sw-radius,10px);opacity:0;visibility:hidden;transform:translateY(${y === "top" ? "-" : ""}8px);transition:.22s}
+        .open .list{opacity:1;visibility:visible;transform:none} .list a{height:32px;padding:0 10px;gap:12px;border-radius:calc(var(--sw-radius,10px) - 4px)} .list a[aria-current]{background:var(--sw-fg,#fff);color:var(--sw-on,#111);opacity:1}
+        .list .all{margin-top:6px;border-top:1px solid var(--sw-line,rgba(255,255,255,.16));border-radius:0;height:38px} i{font-style:normal;opacity:.6;font-variant-numeric:tabular-nums}
+        b{font-weight:500;display:none} @media(min-width:1700px){b{display:inline}}
+      </style><div class="wrap"><div class="bar">
+        <a href="${prev}.html" aria-label="Previous design"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></a>
+        <button aria-expanded="false" aria-label="All designs"><span>${n} / 10</span><b>${NAMES[n - 1]}</b></button>
+        <a href="${next}.html" aria-label="Next design"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></a></div>
+        <div class="list">${NAMES.map((m, i) => `<a href="${two(i + 1)}.html" ${i + 1 === n ? 'aria-current="page"' : ""}><i>${i + 1}</i>${m}</a>`).join("")}<a class="all" href="../index.html">Back to the catalogue</a></div></div>`;
+      const wrap = root.querySelector(".wrap"), b = root.querySelector("button"), set = (o) => { wrap.classList.toggle("open", o); b.setAttribute("aria-expanded", o); };
+      b.onclick = () => set(!wrap.classList.contains("open"));
+      addEventListener("pointerdown", (e) => { if (!e.composedPath().includes(this)) set(false); });
+      addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
+    }
+  });
+})();
+</script>
+
+<script>
+const P=[{"i":0,"v":"lab-glassware","t":"Reagent bottles, clear and amber","m":"30mL – 2000mL Screw Cap","c":["ISO 4796","Autoclavable","Borosilicate 3.3"],"d":"Chemical and heat-resistant borosilicate glass reagent bottles in clear and amber with leak-proof GL45 screw caps and pouring rings.","s":{"Material":"Borosilicate Glass 3.3","Sizes":"30mL to 2000mL","Cap":"PP Screw Cap (GL45)","Origin":"Germany / Imported"},"p":"photos/reagent-bottles.webp","cover":false,"st":"in_stock"},{"i":1,"v":"lab-glassware","t":"Class A volumetric pipettes","m":"5mL | 10mL | 20mL | 25mL | 50mL","c":["Class A Accuracy","TD Calibrated","Borosilicate"],"d":"High-precision Class A borosilicate volumetric pipettes calibrated to deliver (TD) exact liquid volumes for QC and analytical laboratories.","s":{"Accuracy":"Class A (TD 20°C)","Sizes":"5mL, 10mL, 20mL, 25mL, 50mL","Material":"Borosilicate Glass"},"p":"photos/pipettes.webp","cover":false,"st":"in_stock"},{"i":2,"v":"lab-glassware","t":"Digital micropipette","m":"QIUJING / DLAB HiPette 20–200 µL","c":["ISO 8655 Calibrated","2-Year Warranty","CE"],"d":"Ergonomic variable-volume single-channel micropipette with clear 4-digit volume display and 2-year brand warranty.","s":{"Volume Range":"20–200 µL","Channels":"Single Channel","Warranty":"2 Years Brand Warranty"},"p":"photos/micropipette.webp","cover":false,"st":"in_stock"},{"i":3,"v":"lab-glassware","t":"Touch-screen peristaltic pump","m":"BT600FC & CF3000","c":["CE Certified","ISO 9001","Pharma Grade"],"d":"Precision fluid transfer peristaltic pump featuring smart color touch-screen control, low-noise motor, and programmable dispensing modes.","s":{"Models":"BT600FC / CF3000","Control":"Color Touch Screen","Application":"Pharma, Lab, Chemical Dosing"},"p":"photos/peristaltic-pump.webp","cover":false,"st":"available_bulk"},{"i":4,"v":"lab-glassware","t":"Borosilicate glassware suite","m":"Full Range 10mL – 5000mL","c":["Borosilicate 3.3","ASTM / ISO Standard"],"d":"Complete institutional supply of graduated beakers, Erlenmeyer conical flasks, volumetric flasks, test tubes, burettes, and measuring cylinders.","s":{},"p":"photos/lab-set.webp","cover":false,"st":"in_stock"},{"i":5,"v":"lab-consumables","t":"2 mL autosampler vials","m":"2mL (32×12mm, 9mm Neck)","c":["HPLC / GC Grade","ISO 9001","PTFE / Silicone Septa"],"d":"Clear and amber 2mL borosilicate chromatography autosampler vials with write-on patch, 9mm PP screw cap, and pre-slit/bonded PTFE-silicone septa.","s":{"Volume":"2 mL","Dimensions":"32mm (H) × 12mm (D), 9mm Neck","Septa":"PTFE / Silicone (6.2mm)","Brands":"BKMAM® | WQS®"},"p":"photos/vials.webp","cover":false,"st":"in_stock"},{"i":6,"v":"lab-consumables","t":"Sterile petri dishes","m":"55mm | 90mm×15mm | 100mm | 150mm","c":["FDA Approved","ISO Certified","CE Certified","Sterile"],"d":"100% virgin medical-grade polystyrene sterile Petri dishes with crystal-clear optical transparency and flat uniform growth surface.","s":{"Material":"100% Virgin Polystyrene","Sizes":"55mm, 90mm, 100mm, 150mm","Packing":"300 / 500 / 2000 PCS per Carton","Certifications":"FDA • ISO • CE"},"p":"photos/petri-dishes.webp","cover":false,"st":"in_stock"},{"i":7,"v":"lab-consumables","t":"Sterilization heat seal reel","m":"300mm × 200m Flat Roll","c":["ISO 11607","EN 868-5","Steam & EO Indicators"],"d":"Heavy-duty medical and pharmaceutical sterilization packaging reel (300mm × 200m) with multi-layer laminated film and microbial barrier paper.","s":{"Dimensions":"300mm × 200m","Brand":"KMN®","Sterilization":"Steam & Ethylene Oxide (EO)"},"p":"photos/heat-seal-reel.webp","cover":false,"st":"in_stock"},{"i":8,"v":"lab-consumables","t":"Sintered and mesh filters","m":"SS 304 / 316L Multi-Layer","c":["SS 316L Grade","High-Temp Resistant","Corrosion Proof"],"d":"Precision stainless steel sintered porous cartridges and fine mesh disc filters for high-temperature, corrosive chemical, and pharmaceutical filtration.","s":{"Material":"SS 304 / SS 316L Stainless Steel","Types":"Sintered Cylinder & Woven Mesh"},"p":"photos/mesh-filter.webp","cover":false,"st":"in_stock"},{"i":9,"v":"ppe-products","t":"Runner steel-toe shoes","m":"Runner® Classic & Knit Series","c":["200J Steel Toe","Slip-Resistant","CE EN ISO 20345"],"d":"Breathable, lightweight steel-toe safety footwear with oil and slip-resistant outsole. Plus wholesale sourcing for 20+ additional shoe brands.","s":{"Toe Cap":"200J Impact Resistant Steel Toe","Outsole":"Dual-Density Anti-Slip PU","Sizes":"EU 38 – 45 (All Sizes)"},"p":"photos/runner-shoes.webp","cover":false,"st":"in_stock"},{"i":10,"v":"ppe-products","t":"Trek and HAOIA safety boots","m":"Trek & HAOIA Industrial Series","c":["Steel Toe + Midsole","Puncture Proof","Oil & Acid Resistant"],"d":"Rugged ankle-support industrial safety boots with steel toe cap and puncture-resistant midsole plate for construction, steel mills, and engineering sites.","s":{"Protection":"Steel Toe + Steel Midsole Plate","Upper":"Embossed Industrial Leather","Application":"Construction, Heavy Industry, Steel"},"p":"photos/trek-boot.webp","cover":false,"st":"in_stock"},{"i":11,"v":"ppe-products","t":"Autoclavable cleanroom shoes","m":"Sterile Cleanroom Grade","c":["Autoclave Safe 121°C","Cleanroom Class 100","Anti-Static"],"d":"Specialized cleanroom and hospital footwear engineered to withstand high-temperature steam autoclave sterilization without deformation.","s":{"Sterilization":"Steam Autoclave Compatible","Environment":"GMP Cleanroom, Pharma, Hospital"},"p":"photos/autoclave-shoes.webp","cover":false,"st":"in_stock"},{"i":12,"v":"ppe-products","t":"1000V insulating gloves","m":"1000V Insulated Grip Series","c":["1000V Insulation","Water & Wear Proof","Anti-Slip"],"d":"High-protection 1000V dielectric insulating gloves with anti-slip palm coating for electrical panels, substation maintenance, and live wiring.","s":{"Voltage Rating":"Up to 1000V","Colors":"Blue 1000V / Green 1000V","Coating":"Anti-Slip Dielectric Rubber"},"p":"photos/gloves-1000v.webp","cover":false,"st":"in_stock"},{"i":13,"v":"ppe-products","t":"14-inch chemical gloves","m":"35cm Length × 20cm Opening","c":["EN 374 Chemical","Acid & Alkali Proof","Lab Tested"],"d":"Extended 14-inch (35 cm) gauntlet rubber gloves protecting hands and forearms against strong acids, alkalis, oils, and industrial solvents.","s":{"Length":"14 Inch (35 cm)","Opening Diameter":"20 cm","Protection":"Acids, Oils, Solvents & Abrasion"},"p":"photos/rubber-gloves.webp","cover":false,"st":"in_stock"},{"i":14,"v":"ppe-products","t":"Half-face respirator","m":"EN 140:1998 Dual-Filter System","c":["EN 140:1998","CE Certified","Dual Cartridge"],"d":"EN 140:1998 certified reusable elastomeric half-face respirator mask with replaceable gas, organic vapor, acid gas, and particulate filters.","s":{"Standard":"EN 140:1998 & CE","Filters":"Gas/Vapor, Combined & Particulate","Type":"Reusable Half-Face"},"p":"photos/respirator.webp","cover":false,"st":"in_stock"},{"i":15,"v":"ppe-products","t":"Karam ES 71 welding shield","m":"KARAM ES 71","c":["CE Certified","EN 175","Polycarbonate Lens"],"d":"Heavy-duty polypropylene welding shield with flip-up yellow inspection window and universal adjustable helmet-mounting brackets.","s":{"Model":"KARAM ES 71","Shell":"High-Impact Polypropylene","Mounting":"Universal Helmet Bracket"},"p":"photos/welding-shield.webp","cover":false,"st":"in_stock"},{"i":16,"v":"ppe-products","t":"Chemical splash goggles","m":"1710IN & Indirect-Vent Goggles","c":["ANSI Z87.1","Anti-Fog","UV & Splash Protection"],"d":"Panoramic indirect-vent chemical splash goggles and lightweight polycarbonate safety spectacles for lab technicians and factory workers.","s":{},"p":"photos/goggles.webp","cover":false,"st":"in_stock"},{"i":17,"v":"ppe-products","t":"Industrial ear muffs","m":"Heavy-Duty Cushioned Headband","c":["High NRR Rating","CE EN 352-1"],"d":"Acoustic foam-cushioned industrial ear muffs with padded adjustable headband for generator rooms, textile mills, and heavy machinery.","s":{},"p":"photos/ear-muff.webp","cover":false,"st":"in_stock"},{"i":18,"v":"ppe-products","t":"EN 50365 helmet with visor","m":"Class 0 (1000V AC / 1500V DC) + ABS Shell","c":["EN 50365:2002 Class 0","1000V AC / 1500V DC","ABS Shell"],"d":"High-impact ABS safety helmets with 6-point ratchet suspension, chin strap, and retractable clear visor. Custom company logo printing available.","s":{"Standard":"EN 50365:2002 Class 0","Shell":"High-Impact ABS","Suspension":"6-Point Ratchet + Chin Strap","Customization":"Custom Logo & Color Available"},"p":"photos/helmet-visor.webp","cover":false,"st":"in_stock"},{"i":19,"v":"ppe-products","t":"High-visibility vests","m":"Zipper Front with 2\" Reflective Tape","c":["EN ISO 20471","360° Reflective","Breathable Mesh"],"d":"Fluorescent orange and neon yellow safety vests with high-intensity retro-reflective stripes, front zipper, and multi-pocket utility layout.","s":{},"p":"photos/safety-vest.webp","cover":false,"st":"in_stock"},{"i":20,"v":"ppe-products","t":"Full-body harness and lanyard","m":"5-Point Adjustable + Double Hook","c":["CE EN 361","EN 355 Shock Absorber","High-Tensile Webbing"],"d":"Heavy-duty 5-point full-body fall protection harness with dorsal D-ring, energy-absorbing lanyard, and forged steel scaffold hooks.","s":{},"p":"photos/safety-harness.webp","cover":false,"st":"in_stock"},{"i":21,"v":"industrial-safety","t":"Emergency shower and eyewash","m":"SS 304 Industrial Combination Unit","c":["ANSI Z358.1","SS 304 Stainless","Factory Audit Approved"],"d":"Corrosion-resistant SS 304 combination emergency drench shower and dual-nozzle eyewash station for rapid chemical spill decontamination.","s":{"Material":"304 Stainless Steel (Corrosion Proof)","Activation":"Pull Rod (Shower) + Push Handle & Foot Pedal (Eyewash)","Standard":"ANSI Z358.1 / EN 15154"},"p":"photos/eyewash-shower.webp","cover":false,"st":"in_stock"},{"i":22,"v":"industrial-safety","t":"Switchboard isolation mat","m":"IEC 61111 / IS 15652 Dielectric Rubber","c":["High Dielectric Strength","Anti-Slip Ribbed","Flame Retardant"],"d":"Heavy-duty insulating anti-slip elastomer floor matting for HT/LT electrical panels, substation switchboards, transformer rooms, and control rooms.","s":{"Surface":"Anti-Slip Ribbed / Textured","Application":"HT/LT Switchgear, Control Panels, Substations"},"p":"scenes/switchgear-mat.webp","cover":true,"st":"in_stock"},{"i":23,"v":"industrial-safety","t":"Fire protection suite","m":"1.2×1.8m Blanket | Cabinets | Extinguishers | Boots","c":["EN 1869 Fire Blanket","FSCD Audit Compliant","CE"],"d":"Complete workplace fire protection supply: fiberglass fire blankets (1.2×1.8m), ABC/CO2 fire extinguishers, fire hose cabinets, fire boots, helmets, and bolt cutters.","s":{"Fire Blanket":"1.2m × 1.8m Fiberglass","Range":"Extinguishers, Cabinets, Boots, Helmets, Tools"},"p":"photos/fire-suite.webp","cover":false,"st":"in_stock"},{"i":24,"v":"mro-items","t":"SAFT LS 17500 battery","m":"LS 17500 (A-Size 3.6V Primary Lithium)","c":["Original SAFT","3.6V Li-SOCl2","UL & IEC Certified"],"d":"Genuine SAFT LS 17500 3.6V Lithium-Thionyl Chloride battery for industrial PLC memory backup, smart utility meters, CNC machines, and IoT sensors.","s":{"Model":"SAFT LS 17500","Chemistry":"3.6V Li-SOCl₂ (Lithium-Thionyl Chloride)","Size":"A-Size (17.1mm × 50.9mm)","Origin":"France"},"p":"photos/lithium-battery.webp","cover":false,"st":"in_stock"},{"i":25,"v":"mro-items","t":"150 mm digital caliper","m":"0–150mm / 0–6\" LCD Digital","c":["0.01mm Resolution","Hardened SS","Metric/Inch"],"d":"Hardened stainless steel digital Vernier caliper with instant mm/inch conversion, plus complete factory MRO tools, fasteners, lubricants, and maintenance supplies.","s":{"Range":"0 – 150 mm (0 – 6 inch)","Material":"Hardened Stainless Steel","Conversion":"Metric (mm) / Inch"},"p":"scenes/caliper-kit.webp","cover":true,"st":"in_stock"},{"i":26,"v":"general-supply","t":"Hospital beds and ward furniture","m":"Manual / Semi-Fowler / Full-Electric ICU / Ward Beds & Trolleys","c":["Hospital Enlisted Vendor","ISO 13485 Sourcing","Competitive Tender Rate"],"d":"M/S Eshayat Enterprise is an enlisted institutional vendor supplying hospital patient beds, examination tables, stainless steel medicine trolleys, and clinical fixtures on tender.","s":{"Supply Mode":"Hospital Enlistment / Tender / Direct Work Order","Items":"Patient Beds, ICU Beds, Trolleys, Lockers, Ward Equipment","Quotation":"eshayat.enterprise@outlook.com | 01309-816266"},"p":"photos/bed.webp","cover":false,"st":"custom_sourcing"},{"i":27,"v":"general-supply","t":"Multi-brand sourcing","m":"20+ Safety Shoe, Lab & Hospital Brands Beyond Online Display","c":["Direct Importer Network","20+ Partner Brands","Lowest Tender Quote"],"d":"Need a specific brand, budget tier, or technical model not shown on our website? We source across 20+ partner brands and direct importers to deliver the lowest wholesale quotation.","s":{"Scope":"Unlisted Brands, Hospital Tenders & Bulk Corporate Indenting","Contact":"Efaz Alam (Business Manager) — 01309-816266"},"p":"photos/safety-shoes-black.webp","cover":false,"st":"custom_sourcing"}],D=[{"id":"lab-glassware","n":"Lab glassware","b":"ল্যাব গ্লাসওয়্যার","d":"Reagent bottles, Class A pipettes, micropipettes, peristaltic pumps and research instruments."},{"id":"lab-consumables","n":"Lab consumables","b":"ল্যাব কনজিউমেবলস","d":"Petri dishes, autosampler vials, sterilization reels and precision filters."},{"id":"ppe-products","n":"PPE","b":"পিপিই","d":"Safety shoes, 1000V gloves, respirators, welding shields, helmets and harnesses."},{"id":"industrial-safety","n":"Industrial safety","b":"ইন্ডাস্ট্রিয়াল সেফটি","d":"Emergency showers, switchboard isolation mats and fire protection."},{"id":"mro-items","n":"MRO items","b":"এমআরও সামগ্রী","d":"Industrial batteries, precision calipers, tools, fasteners and lubricants."},{"id":"general-supply","n":"General supply","b":"জেনারেল সাপ্লাই","d":"Hospital beds, ward furniture and brands sourced to order."}],FIRE=[["fire-extinguisher","Extinguishers"],["hose-reel","Hose reel"],["hydrant","Hydrant system"],["fire-alarm","Alarm and detector"],["fire-blanket","Fire blanket"],["fire-suit","Fire suit"],["fire-helmet","Fire helmet"],["fire-gloves","Fire gloves"],["fire-boots","Fire boots"],["escape-mask","Escape mask"],["emergency-light","Emergency light"],["exit-sign","Exit sign"],["fire-axe","Fire axe"],["escape-ladder","Escape ladder"]],MRO=[["hand-tools","Hand and power tools"],["fasteners","Fasteners"],["lubricants","Lubricants"],["electrical","Electrical accessories"],["cleaning","Cleaning supplies"],["tapes-sealants","Tapes and sealants"],["abrasives","Abrasives"],["consumables","Consumables"],["bearings","Bearings and chains"]];
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+/* headline */
+$("#h1").innerHTML=$("#h1").textContent.split(" ").map((w,i)=>`<span class="w" style="--i:${i}">${w}</span>`).join(" ");
+addEventListener("scroll",()=>$("#hd").classList.toggle("on",scrollY>10),{passive:true});
+
+/* panel tilt flattens as it reaches the middle of the screen */
+const stage=$("#stage"),app=$("#app");
+const tilt=()=>{const r=stage.getBoundingClientRect(),k=clamp((innerHeight*.72-r.top)/(innerHeight*.5),0,1);app.style.setProperty("--rx",(1-k)*13+"deg");app.style.setProperty("--sc",.965+.035*k);stage.style.setProperty("--fade",1-k)};
+if(innerWidth>720){addEventListener("scroll",tilt,{passive:true});tilt()}
+
+/* cursor glow */
+const glow=(els,root)=>root.addEventListener("pointermove",e=>{for(const el of els){const r=el.getBoundingClientRect();el.style.setProperty("--mx",e.clientX-r.left+"px");el.style.setProperty("--my",e.clientY-r.top+"px")}});
+glow([app],app);glow($$(".cell"),$(".bento"));glow([$("#hair")],$("#hair"));glow([$("[data-glow]")],$("[data-glow]"));
+
+/* catalogue panel */
+let div="all",cur=0,shown=[],basket=new Set();
+const count=id=>P.filter(p=>p.v===id).length;
+$("#divs").innerHTML=`<button data-d="all" aria-pressed="true">Everything<span class="mono">${P.length}</span></button>`+D.map(d=>`<button data-d="${d.id}" aria-pressed="false">${d.n}<span class="mono">${count(d.id)}</span></button>`).join("");
+const rows=$("#rows"),det=$("#det");
+function list(){const q=$("#q").value.trim().toLowerCase();shown=P.filter(p=>(div==="all"||p.v===div)&&(!q||(p.t+p.m+p.d+p.c.join(" ")).toLowerCase().includes(q)));
+  rows.innerHTML=`<div class="hl"></div>`+(shown.length?shown.map((p,i)=>`<button class="row ${basket.has(p.i)?"in":""}" data-i="${i}" tabindex="-1"><i><img ${p.cover?'class="c"':""} src="images/${p.p}" alt="" loading="lazy"></i><b>${p.t}</b><em class="mono">${basket.has(p.i)?"On your list":p.c[0]}</em></button>`).join(""):`<p style="padding:26px 14px;color:var(--mid)">Nothing matches “${$("#q").value.replace(/</g,"")}”. We can still source it. Ask us.</p>`);cur=0;pick(0,false)}
+function pick(i,scroll=true){if(!shown.length){$(".hl").style.opacity=0;return}cur=(i+shown.length)%shown.length;const p=shown[cur],r=$$(".row",rows)[cur];$(".hl").style.transform=`translateY(${r.offsetTop}px)`;
+  if(scroll){const t=r.offsetTop;if(t<rows.scrollTop+6)rows.scrollTo({top:t-6,behavior:"smooth"});if(t+56>rows.scrollTop+rows.clientHeight)rows.scrollTo({top:t+56-rows.clientHeight,behavior:"smooth"})}
+  const s=Object.entries(p.s).length?Object.entries(p.s):[["Model",p.m],["Standard",p.c.join(", ")]];
+  det.innerHTML=`<div class="pic"><img ${p.cover?'class="c"':""} src="images/${p.p}" alt="${p.t}"></div><div class="info"><h3>${p.t}</h3><p>${p.d}</p><dl>${s.slice(0,3).map(([k,v])=>`<div><dt>${k}</dt><dd title="${v}">${v}</dd></div>`).join("")}</dl><button class="add ${basket.has(p.i)?"in":""}"><span>Add to list</span><span>On your list. Remove</span></button></div>`;
+  $(".add",det).onclick=toggle}
+function toggle(){const p=shown[cur];if(!p)return;const on=!basket.has(p.i);basket[on?"add":"delete"](p.i);$(".add",det).classList.toggle("in",on);const r=$$(".row",rows)[cur];r.classList.toggle("in",on);$("em",r).textContent=on?"On your list":p.c[0];
+  $("#hq").textContent=basket.size?`Quote ${basket.size} item${basket.size>1?"s":""}`:"Request a quote";$("#send").href="https://wa.me/8801862679456"+(basket.size?"?text="+encodeURIComponent("Please quote:\n"+[...basket].map(i=>"- "+P[i].t+" ("+P[i].m+")").join("\n")):"")}
+$("#divs").onclick=e=>{const b=e.target.closest("button");if(!b)return;div=b.dataset.d;$$("#divs button").forEach(x=>x.setAttribute("aria-pressed",x===b));rows.scrollTop=0;list()};
+rows.onclick=e=>{const b=e.target.closest(".row");if(b)pick(+b.dataset.i)};rows.ondblclick=toggle;$("#q").oninput=list;
+let live=false;new IntersectionObserver(e=>live=e[0].isIntersecting,{threshold:.45}).observe(app);
+addEventListener("keydown",e=>{const typing=document.activeElement===$("#q");if(!live||e.metaKey||e.ctrlKey)return;if(e.key==="/"&&!typing){e.preventDefault();$("#q").focus({preventScroll:true})}
+  if(typing||app.matches(":hover")||app.contains(document.activeElement)){if(e.key==="ArrowDown"){e.preventDefault();pick(cur+1)}if(e.key==="ArrowUp"){e.preventDefault();pick(cur-1)}if(e.key==="Enter"&&!(document.activeElement||{}).matches?.("#divs button,.add,a")){e.preventDefault();toggle()}}});
+$("#start").onclick=()=>{app.scrollIntoView({block:"center",behavior:"smooth"});setTimeout(()=>$("#q").focus({preventScroll:true}),700)};
+list();
+
+/* caliper */
+{const X0=92,PX=3.25,svg=$("#cal");let ticks="";for(let m=0;m<=150;m++){const x=X0+m*PX,h=m%10===0?17:m%5===0?12:7;ticks+=`<path d="M${x} 92v${h}" stroke="#15151a" stroke-width="${m%10?.7:1.1}"/>`;if(m%10===0)ticks+=`<text x="${x}" y="121" text-anchor="middle" font-family="Geist Mono" font-size="9.5" fill="#26262d">${m}</text>`}
+svg.innerHTML=`<defs><linearGradient id="st" x2="0" y2="1"><stop stop-color="#f3f3f5"/><stop offset=".45" stop-color="#b4b4bd"/><stop offset=".55" stop-color="#9a9aa5"/><stop offset="1" stop-color="#d9d9df"/></linearGradient><linearGradient id="sl" x2="0" y2="1"><stop stop-color="#3a3a43"/><stop offset="1" stop-color="#1b1b21"/></linearGradient><linearGradient id="gl" x2="1"><stop stop-color="#7a4412"/><stop offset=".35" stop-color="#e79a44"/><stop offset="1" stop-color="#6b3a0d"/></linearGradient></defs>
+<path d="M${X0-40} 92H662v42H${X0-40}z" fill="url(#st)"/>${ticks}<path d="M${X0-40} 92V62l12-24 28 54zM${X0-40} 134v38l40 76V134z" fill="url(#st)"/>
+<g id="ob"><rect rx="4" y="178" height="62" fill="url(#gl)"/><rect rx="2" y="178" height="62" fill="#fff" opacity=".2" class="sh"/></g>
+<g class="jaw" id="jaw"><path d="M0 92V38l28 24v30zM0 134v114l40-76v-38z" fill="url(#st)"/><rect x="-2" y="78" width="178" height="70" rx="8" fill="url(#sl)" stroke="rgba(255,255,255,.16)"/><rect x="14" y="88" width="112" height="37" rx="4" fill="#b9c4b4"/><text id="lcd" x="120" y="115" text-anchor="end" font-family="Geist Mono" font-weight="600" font-size="23" fill="#14180f">12.00</text><g id="unit" style="cursor:pointer"><rect x="134" y="90" width="33" height="33" rx="16" fill="#0c0c0f" stroke="rgba(255,255,255,.2)"/><text x="150.500" y="110.500" text-anchor="middle" font-family="Geist" font-size="11.500" font-weight="500" fill="#eda24a" id="ut">mm</text></g></g>`;
+let mm=0,inch=false,goal=32,drag=false,off=0;const draw=()=>{const x=X0+mm*PX;$("#jaw").setAttribute("transform",`translate(${x} 0)`);$("#lcd").textContent=inch?(mm/25.4).toFixed(4):mm.toFixed(2);$$("#ob rect").forEach((r,i)=>{r.setAttribute("x",X0+(i?4:0));r.setAttribute("width",Math.max(0,i?Math.min(7,mm*PX*.16):mm*PX))})};draw();
+const loc=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());return p.x};
+$("#unit").addEventListener("pointerdown",e=>{e.stopPropagation();inch=!inch;$("#ut").textContent=inch?"in":"mm";draw()});
+$("#jaw").addEventListener("pointerdown",e=>{drag=true;off=loc(e)-(X0+mm*PX);svg.setPointerCapture(e.pointerId)});svg.addEventListener("pointermove",e=>{if(drag){goal=clamp((loc(e)-off-X0)/PX,0,120)}});addEventListener("pointerup",()=>drag=false);
+let seen=false;new IntersectionObserver(e=>seen=seen||e[0].isIntersecting,{threshold:.5}).observe(svg);(function f(){if(seen&&Math.abs(goal-mm)>.004){mm+=(goal-mm)*(drag?.35:.07);draw()}requestAnimationFrame(f)})()}
+
+/* pipette */
+{const d=$("#dial");d.innerHTML=`<div class="odo">${[0,1,2].map(()=>`<div><ol>${[...Array(10)].map((_,i)=>`<li>${i}</li>`).join("")}</ol></div>`).join("")}</div><div><svg viewBox="0 0 62 226" width="62" height="226"><defs><clipPath id="tip"><path d="M12 0h38l-4 96-10 122h-10L16 96z"/></clipPath></defs><path d="M12 0h38l-4 96-10 122h-10L16 96z" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.3)"/><g clip-path="url(#tip)"><g id="liq" style="transition:transform .5s cubic-bezier(.2,.8,.2,1)"><path fill="#eda24a" d="M-62 0q15.500-6 31 0t31 0 31 0 31 0 31 0V230H-62z"><animateTransform attributeName="transform" type="translate" from="0 0" to="62 0" dur="2.4s" repeatCount="indefinite"/></path></g></g></svg></div>`;
+let v=100,y0,v0;const set=n=>{v=clamp(Math.round(n),20,200);String(v).padStart(3,"0").split("").forEach((c,i)=>$$("ol",d)[i].style.transform=`translateY(${-c*56}px)`);$("#liq").style.transform=`translateY(${210-(v/200)*176}px)`;d.setAttribute("aria-valuenow",v)};set(20);
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){setTimeout(()=>set(135),400);o.disconnect()}},{threshold:.6}).observe(d);
+d.addEventListener("pointerdown",e=>{y0=e.clientY;v0=v;d.setPointerCapture(e.pointerId)});d.addEventListener("pointermove",e=>{if(y0!=null)set(v0+(y0-e.clientY)*.7)});d.addEventListener("pointerup",()=>y0=null);d.addEventListener("keydown",e=>{if(e.key==="ArrowUp"){e.preventDefault();set(v+5)}if(e.key==="ArrowDown"){e.preventDefault();set(v-5)}})}
+
+/* autoclave */
+{const el=$("#clave"),C=2*Math.PI*92;el.innerHTML=`<svg viewBox="0 0 214 214"><circle cx="107" cy="107" r="92" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="2"/><g>${[...Array(60)].map((_,i)=>`<path d="M107 5v${i%5?5:9}" stroke="rgba(255,255,255,${i%5?.16:.4})" transform="rotate(${i*6} 107 107)"/>`).join("")}</g><circle id="arc" cx="107" cy="107" r="92" fill="none" stroke="#eda24a" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><b><span id="tc">24</span><small>°C</small></b><em id="ts">Ready</em>`;
+let t=24,on=false;const c=el.parentElement;c.addEventListener("pointerenter",()=>on=true);c.addEventListener("pointerleave",()=>on=false);(function f(){const g=on?121:24;if(Math.abs(g-t)>.2){t+=(g-t)*(on?.022:.04);$("#tc").textContent=Math.round(t);$("#arc").style.strokeDashoffset=C*(1-(t-24)/97);$("#ts").textContent=t>120?"Holding":on?"Heating":t<25?"Ready":"Cooling"}requestAnimationFrame(f)})()}
+
+/* vials */
+{const v=$("#vials");v.innerHTML="<i></i>".repeat(60);const it=[...v.children],hit=(x,y)=>{it.forEach(i=>{const r=i.getBoundingClientRect(),d=Math.hypot(r.x+r.width/2-x,r.y+r.height/2-y);if(d<42){i.classList.add("a");clearTimeout(i.t);i.t=setTimeout(()=>i.classList.remove("a"),900+Math.random()*900)}})};v.parentElement.addEventListener("pointermove",e=>hit(e.clientX,e.clientY));
+let k=0;setInterval(()=>{if(v.parentElement.matches(":hover")||calm)return;const i=it[(k=(k+7)%60)];i.classList.add("a");clearTimeout(i.t);i.t=setTimeout(()=>i.classList.remove("a"),1500)},420)}
+
+/* ear muffs */
+{const m=$("#muff"),c=$("#muffc");m.innerHTML="<i></i>".repeat(37)+`<img src="images/photos/ear-muff.webp" alt="Yellow ear muffs">`;const b=$$("i",m);let q=1,on=false;c.addEventListener("pointerenter",()=>on=true);c.addEventListener("pointerleave",()=>on=false);(function f(t=0){q+=((on?.045:1)-q)*.09;b.forEach((el,i)=>{const e=Math.exp(-(((i-18)/13)**2)),n=.5+.5*Math.sin(t*.006+i*.9)*Math.sin(t*.0023+i*.37);el.style.transform=`scaleY(${Math.max(.016,e*(.16+n*.6)*q)})`;el.style.opacity=.25+.75*q});if(!calm)requestAnimationFrame(f);else b.forEach((el,i)=>el.style.transform=`scaleY(${.1+.4*Math.exp(-(((i-18)/13)**2))})`)})()}
+
+/* gloves on the line */
+{const w=$("#wave"),cv=$("canvas",w),c=cv.getContext("2d");let gx=.56,tx=.56,W,H;const size=()=>{const d=Math.min(2,devicePixelRatio);W=w.clientWidth;H=w.clientHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0)};size();addEventListener("resize",size);
+w.parentElement.addEventListener("pointermove",e=>{const r=w.getBoundingClientRect();tx=clamp((e.clientX-r.left)/r.width,.12,.9)});
+(function f(t=0){gx+=(tx-gx)*.09;w.style.setProperty("--gx",gx*100+"%");c.clearRect(0,0,W,H);const X=gx*W,m=H/2;c.lineWidth=1;c.strokeStyle="rgba(255,255,255,.05)";for(let x=0;x<W;x+=40){c.beginPath();c.moveTo(x+.5,0);c.lineTo(x+.5,H);c.stroke()}
+for(let k=0;k<3;k++){c.beginPath();for(let x=0;x<=X;x+=2){const a=H*.31*(1-k*.27),j=Math.sin(x*.21+t*.03)*2.5;c.lineTo(x,m+Math.sin(x*.032-t*.0062+k*.25)*a+j)}c.strokeStyle=["#ffd9a6","rgba(237,162,74,.5)","rgba(237,162,74,.22)"][k];c.lineWidth=k?1:1.7;c.shadowColor="#eda24a";c.shadowBlur=k?0:18;c.stroke();c.shadowBlur=0}
+c.beginPath();c.moveTo(X,m);c.lineTo(W,m);c.strokeStyle="rgba(255,255,255,.4)";c.lineWidth=1.3;c.stroke();c.font="500 12px Geist Mono";c.fillStyle="#eda24a";c.fillText("1000 V",18,26);c.fillStyle="#72727d";c.textAlign="right";c.fillText("0 V",W-18,26);c.textAlign="left";if(!calm)requestAnimationFrame(f)})()}
+
+/* divisions */
+const PK=["reagent-bottles","petri-dishes","helmet-visor","eyewash-shower","lithium-battery","bed"];
+$("#dl").innerHTML=D.map((d,i)=>`<li><a href="#top" data-i="${i}"><b>${d.n}</b><span>${count(d.id)} listed</span><p>${d.d}</p></a></li>`).join("");$("#peek").innerHTML=PK.map((p,i)=>`<img class="${i?"":"on"}" src="images/photos/${p}.webp" alt="">`).join("");
+$$("#dl a").forEach((a,i)=>{const f=()=>$$("#peek img").forEach((m,j)=>m.classList.toggle("on",j===i));a.onpointerenter=f;a.onfocus=f;a.onclick=e=>{e.preventDefault();$(`#divs [data-d="${D[i].id}"]`).click();app.scrollIntoView({block:"center",behavior:"smooth"})}});
+
+/* fire / mro grid */
+const hair=a=>{$("#hair").innerHTML=a.map(([f,n],i)=>`<a href="#contact"><img src="images/range/${f}.webp" alt="" style="animation:swap .6s var(--ease) ${i*28}ms backwards"><span>${n}</span></a>`).join("")+Array.from({length:(7-a.length%7)%7},(_,i)=>i?`<a aria-hidden="true" tabindex="-1" class="pad"></a>`:`<a href="#contact"><span style="position:static;color:var(--fg)">Something else?<br><u style="text-underline-offset:4px;color:var(--mid)">Ask for it</u></span></a>`).join("")};hair(FIRE);
+$$("#tabs button").forEach((b,i)=>b.onclick=()=>{$$("#tabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));hair(i?MRO:FIRE)});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}}),{rootMargin:"0px 0px -9% 0px"});$$(".rv").forEach(e=>io.observe(e));
+</script>
+</body>
+</html>

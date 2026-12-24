@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ten designs · Eshayat Enterprise</title>
+<link rel="icon" href="designs/images/emblem.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#fff;color:#111418;font:400 17px/1.5 "Hanken Grotesk",sans-serif;-webkit-font-smoothing:antialiased;padding:28px clamp(18px,3.4vw,56px) 80px}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid #111418;outline-offset:6px}
+header img{height:40px;display:block}
+.top{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:end;margin:clamp(56px,11vh,130px) 0 clamp(40px,7vh,80px)}
+h1{font-weight:500;font-size:clamp(44px,8vw,132px);line-height:.92;letter-spacing:-.055em}
+.top p{font-size:20px;max-width:32em;color:#4a525c}
+main{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(40px,5vw,76px) clamp(16px,2vw,32px)}
+.d{grid-column:span 3;display:block}.d.w{grid-column:span 6}.d.t{grid-column:span 2}
+.p{overflow:hidden;border-radius:10px;aspect-ratio:16/10;background:#eceff2}.d.w .p{aspect-ratio:16/8}
+.p img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block;transition:transform .9s cubic-bezier(.2,.8,.2,1)}.d:hover img{transform:scale(1.035)}
+.c{display:grid;grid-template-columns:auto 1fr auto;gap:4px 16px;align-items:baseline;padding-top:18px}
+.c b{font-weight:500;color:#7b8490;font-variant-numeric:tabular-nums}.c h2{font-weight:700;font-size:28px;line-height:1.1;letter-spacing:-.03em}.c span{color:#4a525c;font-size:15.5px;white-space:nowrap}
+.c p{grid-column:2/-1;color:#4a525c;max-width:46em}.d.t .c span{grid-column:2/-1;white-space:normal}
+.d:hover h2{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+@media(max-width:820px){.top{grid-template-columns:1fr;gap:22px}main{display:block}.d{margin-bottom:46px}.c span{grid-column:2/-1;white-space:normal}.d.w .p{aspect-ratio:16/10}}
+@media(prefers-reduced-motion:reduce){.p img{transition:none}}
+</style>
+</head>
+<body>
+<header><img src="designs/images/logo.svg" alt="M/S Eshayat Enterprise"></header>
+<div class="top"><h1>Ten designs, one shop</h1><p>The same company, products and phone number, designed ten different ways. Open any one, then use the arrows in its corner to step through the rest.</p></div>
+<main id="m"></main>
+<script>
+const A=[
+["Bench","Precise micro-interactions","A dark workbench where every instrument on it can be used: slide the caliper, dial the pipette, raise the heat.","w"],
+["Lookbook","Choreographed editorial","Safety gear shot and set like a fashion book, with a cursor that opens the pictures.",""],
+["Loud","Kinetic type, sideways scroll","Black, white and orange. Letters stretch from edge to edge and the ratings run past sideways.",""],
+["Glasshouse","Fluid glass","Frosted windows over a sky that changes colour with each division.","t"],
+["Hard Hat","Live 3D","A helmet that comes apart as you scroll, then takes your colour and company name.","t"],
+["Loose Parts","Real physics","Products you can throw around. They sort themselves, drift, then pile up at the bottom.","t"],
+["Reagent","Liquid shader","The whole page is a liquid. Each division is a reagent colour spreading through the last.","w"],
+["Cold Storage","3D camera ride","Scroll through a frozen valley from dawn to night, with products sealed in ice.",""],
+["Site Plan","Zoom and pan canvas","A blueprint of a building. Drag around it, zoom into a room and pick things off the shelves.",""],
+["Delivery Run","Drivable 3D world","Drive a green CNG around a toy Dhaka, load up at each shop and drop the list at dispatch.","w"]];
+document.getElementById("m").innerHTML=A.map(([n,m,d,c],i)=>{const k=String(i+1).padStart(2,"0");return`<a class="d ${c}" href="designs/${k}.html"><div class="p"><img src="designs/previews/${k}.webp" alt="Preview of ${n}" ${i>2?'loading="lazy"':""}></div><div class="c"><b>${i+1}</b><h2>${n}</h2><span>${m}</span><p>${d}</p></div></a>`}).join("");
+</script>
+</body>
+</html>

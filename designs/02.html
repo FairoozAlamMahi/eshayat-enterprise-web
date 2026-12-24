@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lookbook · Eshayat Enterprise</title>
+<link rel="icon" href="images/emblem.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Albert+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--grey:#e3e5e7;--ink:#171310;--ox:#4b0c18;--ox2:#6d1626;--mist:#bfc8ce;--clay:#c8a79c;--moss:#a5ab8d;--white:#f6f7f8;
+  --sw-bg:#171310;--sw-line:transparent;--sw-font:"Albert Sans",sans-serif;--sw-radius:40px}
+*{box-sizing:border-box;margin:0}
+html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
+body{background:var(--grey);color:var(--ink);font:400 17px/1.5 "Albert Sans",sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{display:block}
+.bo{font-family:"Bodoni Moda",serif;font-weight:400;line-height:.86;letter-spacing:-.045em;font-optical-sizing:auto}
+.ln{display:block;overflow:hidden;padding:.08em .06em .2em;margin:-.08em -.06em -.2em}.ln>span{display:block;will-change:transform}
+@media(hover:hover) and (pointer:fine){body.cur,body.cur a,body.cur button{cursor:none}}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid currentColor;outline-offset:6px}
+
+/* cursor */
+#cur{position:fixed;left:0;top:0;width:16px;height:16px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:900;opacity:0;margin:-8px 0 0 -8px;will-change:transform,width,height}
+#lab{position:fixed;left:0;top:0;width:104px;height:104px;margin:-52px 0 0 -52px;border-radius:50%;background:var(--ox);color:#fff;display:grid;place-items:center;font-size:16px;pointer-events:none;z-index:901;transform:scale(0)}
+@media(hover:none){#cur,#lab{display:none}}
+
+/* curtain */
+#curtain{position:fixed;inset:0;background:var(--ox);z-index:1000;display:grid;place-items:center;color:var(--grey)}
+#curtain .bo{font-size:clamp(60px,13vw,210px)}
+
+header{position:fixed;inset:0 0 auto;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:26px 40px;color:#fff;mix-blend-mode:difference}
+header img{height:36px;filter:brightness(0) invert(1)}
+header nav{display:flex;gap:34px;font-size:16px}
+.mg{display:inline-block;padding:8px 2px;position:relative}
+.mg::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .55s cubic-bezier(.7,0,.2,1)}.mg:hover::after{transform:none;transform-origin:left}
+
+/* cover */
+.cover{position:relative;height:100svh;min-height:640px;overflow:hidden}
+.cover figure{position:absolute;left:69%;top:9svh;width:min(33vw,52svh);height:82svh;transform:translateX(-50%);overflow:hidden}
+.cover figure img{position:absolute;left:0;top:-7%;width:100%;height:116%;object-fit:cover;object-position:50% 22%}
+.cover h1{position:absolute;inset:0;color:#fff;mix-blend-mode:difference;font-size:min(16.4vw,36svh)}
+.cover h1 .a{position:absolute;left:2.4vw;top:17svh}.cover h1 .b{position:absolute;right:2.8vw;bottom:9svh}
+.cover p{position:absolute;max-width:25ch;font-size:17px;line-height:1.42}
+.cover .p1{left:40px;top:58svh}.cover .p2{right:40px;top:17svh;text-align:right;max-width:11vw}
+
+/* statement */
+.say{padding:26vh 40px 24vh}
+.say p{font-size:clamp(38px,6.7vw,118px);line-height:1.02;max-width:15.5ch;margin-left:auto;margin-right:6vw}
+.say p span.im{display:inline-block;width:1.75em;clip-path:inset(0 100% 0 0 round 1em);height:.74em;vertical-align:-.04em;border-radius:1em;overflow:hidden;background:var(--mist);margin:0 .06em}
+.say span.im img{width:1.75em;height:100%;object-fit:cover;max-width:none}
+.say small{display:block;font-size:18px;max-width:36ch;margin:64px 0 0 8vw;line-height:1.5}
+
+/* looks */
+.looks{padding:0 40px;display:grid;grid-template-columns:repeat(12,1fr);gap:15vh 24px}
+.look{position:relative}
+.look .ph{position:relative;overflow:hidden;display:grid;place-items:center;clip-path:inset(0)}
+.look .ph .o{height:78%;max-width:82%;object-fit:contain;will-change:transform;filter:drop-shadow(0 40px 34px rgba(23,19,16,.28))}
+.look .cap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;margin-top:22px;align-items:baseline}
+.look h3{font-size:clamp(32px,3.7vw,62px);line-height:.98}
+.look .cap p{max-width:38ch;grid-column:1;margin-top:8px}
+.look .cap a{font-size:16px;border-bottom:1px solid;padding-bottom:2px}
+.l1{grid-column:1/8}.l1 .ph{height:104vh;background:var(--mist)}
+.l2{grid-column:9/13;align-self:end}.l2 .ph{height:70vh;background:var(--white)}
+.l3{grid-column:2/6}.l3 .ph{height:62vh;background:var(--clay)}
+.l4{grid-column:7/13}.l4 .ph{height:88vh;background:var(--ox)}
+.l5{grid-column:1/6;align-self:center}.l5 .ph{height:74vh;background:var(--moss)}
+.l6{grid-column:7/12}.l6 .ph{height:92vh;background:#dcb33a}
+
+/* whites */
+.whites{height:260vh;position:relative;margin-top:24vh}
+.whites .pin{background:var(--grey);position:sticky;top:0;height:100vh;overflow:hidden}
+.whites .room{position:absolute;inset:0;clip-path:inset(18% 36% 18% 36% round 0);will-change:clip-path}
+.whites .room>img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform:scale(1.25)}
+.whites .room::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(20,40,60,.5))}
+.whites h2{position:absolute;left:0;right:0;top:33%;text-align:center;font-size:23vw;transform:translateY(-54%);color:#fff;mix-blend-mode:difference}
+.whites .shoe{position:absolute;width:min(44vw,72vh);left:50%;bottom:4vh;margin-left:max(-22vw,-36vh);filter:drop-shadow(0 50px 40px rgba(10,20,30,.5))}
+.whites .note{position:absolute;color:#fff;bottom:42px;right:40px;max-width:25ch;opacity:0}
+
+/* index */
+.idx{padding:26vh 40px 20vh;position:relative}
+.idx>p{font-size:18px;max-width:34ch;margin:0 0 72px 50%}
+.idx li{list-style:none;border-top:1px solid rgba(23,19,16,.28)}.idx ul{padding:0}.idx li:last-child{border-bottom:1px solid rgba(23,19,16,.28)}
+.idx li a{display:flex;justify-content:space-between;align-items:center;padding:2.1vw 0 2.4vw;transition:opacity .35s}
+.idx li .bo{font-size:clamp(38px,7.4vw,130px);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.idx li p{max-width:29ch;font-size:16px;line-height:1.42;text-align:right;transition:opacity .35s}
+.idx ul:hover a{opacity:.22}.idx ul a:hover{opacity:1}.idx a:hover .bo{transform:translateX(2.4vw)}
+#fly{position:fixed;left:0;top:0;width:300px;height:370px;margin:-185px 0 0 -150px;pointer-events:none;z-index:80;overflow:hidden;transform:scale(0)}
+#fly div{position:absolute;left:0;top:0;width:100%;transition:transform .7s cubic-bezier(.7,0,.2,1)}#fly figure{margin:0;height:370px;display:grid;place-items:center}
+#fly img{max-width:78%;max-height:74%;object-fit:contain;filter:drop-shadow(0 20px 18px rgba(0,0,0,.25))}
+@media(hover:none){#fly{display:none}}
+
+/* fire */
+.fire{position:relative;height:120vh;overflow:hidden;color:#fff;background:#150803}
+.fire>img{position:absolute;left:0;top:-14%;width:100%;height:128%;object-fit:cover;object-position:50% 20%}
+.fire::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(21,8,3,.7),transparent 62%),linear-gradient(transparent 60%,rgba(21,8,3,.75))}
+.fire .t{position:absolute;z-index:2;left:40px;bottom:64px;right:40px;display:flex;justify-content:space-between;align-items:end;gap:40px}
+.fire h2{font-size:clamp(66px,12.5vw,220px)}.fire p{max-width:33ch;padding-bottom:18px}
+
+/* end */
+.end{background:var(--ox);color:var(--grey);padding:22vh 40px 44px;position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:space-between}
+.end h2{font-size:clamp(76px,17vw,310px)}
+.orb{position:absolute;right:8vw;top:24vh;width:clamp(150px,15vw,230px);aspect-ratio:1;border-radius:50%;background:var(--grey);color:var(--ox);display:grid;place-items:center;font-size:19px;text-align:center;line-height:1.25;overflow:hidden}
+.orb i{position:absolute;inset:-2px;border-radius:50%;background:var(--ink);transform:translateY(102%);transition:transform .6s cubic-bezier(.7,0,.2,1),border-radius .6s}.orb:hover i{transform:none}.orb span{position:relative;transition:color .4s}.orb:hover span{color:var(--grey)}
+.end .ft{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:16vh;font-size:16.5px;line-height:1.55}
+.end .ft a:hover{text-decoration:underline;text-underline-offset:4px}
+
+@media(max-width:800px){
+  header{padding:18px 20px}header nav a:not(:last-child){display:none}
+  .cover figure{left:50%;width:74vw;height:62svh;top:19svh}.cover h1{font-size:23vw}.cover h1 .a{left:16px;top:10.500svh}.cover h1 .b{left:16px;right:auto;bottom:18svh}.cover .p1{left:20px;right:20px;top:auto;bottom:70px;max-width:34ch;font-size:15.500px}.cover .p2{display:none}
+  .say{padding:16vh 20px}.say p{margin:0;font-size:12vw}.say small{margin-left:0;margin-top:40px}
+  .looks{display:block;padding:0 20px}.look{margin-bottom:76px}.look .ph{height:112vw!important}
+  .whites{margin-top:10vh;height:220vh}.whites .shoe{width:88vw;margin-left:-44vw;bottom:27vh}.whites .note{left:20px;right:20px;bottom:74px}.whites h2{font-size:25vw;top:30%}
+  .idx{padding:16vh 20px}.idx>p{margin:0 0 40px}.idx li a{display:block;padding:18px 0 20px}.idx li .bo{font-size:13vw;line-height:1}.idx li p{text-align:left;margin-top:8px;max-width:none}
+  .fire .t{left:20px;right:20px;display:block;bottom:84px}.fire h2{font-size:21vw}.fire p{padding:20px 0 0}
+  .end{padding:16vh 20px 90px}.end h2{font-size:25vw}.orb{position:relative;right:auto;top:auto;margin-top:36px}.end .ft{grid-template-columns:1fr;gap:18px;margin-top:48px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="wob" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".006 .011" numOctaves="2" seed="4" result="n"/><feDisplacementMap id="disp" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<div id="curtain"><div class="bo ln"><span>Eshayat</span></div></div>
+<div id="cur"></div><div id="lab"><span></span></div>
+<div id="fly"><div></div></div>
+
+<header><a href="#top" class="mag"><img src="images/logo-light.svg" alt="M/S Eshayat Enterprise"></a>
+<nav><a class="mg mag" href="#looks">The looks</a><a class="mg mag" href="#index">Index</a><a class="mg mag" href="#write">Order</a></nav></header>
+
+<main id="top">
+<section class="cover">
+  <figure><img src="images/scenes/site-worker.webp" alt="Site worker in a white helmet, orange vest and harness"></figure>
+  <h1 class="bo"><span class="ln a"><span>What the</span></span><span class="ln b"><span>work wears</span></span></h1>
+  <p class="p1"><span class="ln"><span>Protective wear, lab glass and hospital supply. Sold wholesale from Dhaka.</span></span></p>
+  <p class="p2"><span class="ln"><span>Helmet, high-vis vest, gloves and harness.</span></span></p>
+</section>
+
+<section class="say"><p class="bo split">For welders <span class="im"><img src="images/scenes/firefighter.webp" alt=""></span> and linemen, nurses <span class="im"><img src="images/scenes/cleanroom.webp" alt=""></span> and chemists. Everything they put on before they start.</p>
+<small class="fade">Eshayat Enterprise supplies hospitals, pharmaceutical plants, garment factories and research labs across Bangladesh.</small></section>
+
+<section class="looks" id="looks"></section>
+
+<section class="whites"><div class="pin">
+  <div class="room"><img src="images/scenes/cleanroom.webp" alt="Hospital clean room corridor"></div>
+  <h2 class="bo">Whites</h2>
+  <img class="shoe" src="images/photos/autoclave-shoes.webp" alt="White autoclavable clogs">
+  <p class="note">Cleanroom shoes for pharma and hospital floors. Steam them at 121 °C and wear them again tomorrow.</p>
+</div></section>
+
+<section class="idx" id="index"><p class="fade">Six divisions. If a brand or model isn't here, tell us. We source from more than 20 partner brands.</p><ul id="il"></ul></section>
+
+<section class="fire"><img src="images/scenes/firefighter.webp" alt="Firefighter in breathing apparatus"><div class="t"><h2 class="bo split">Fire<br>season</h2><p class="fade">Suits, helmets, gloves and boots. Extinguishers, hose reels, hydrants and blankets to EN 1869.</p></div></section>
+
+<section class="end" id="write"><h2 class="bo split">Fitted<br>to order</h2><a class="orb mag" href="https://wa.me/8801862679456"><i></i><span>Message us<br>on WhatsApp</span></a>
+<div class="ft"><p><a href="tel:+8801862679456">01862-679456</a><br><a href="mailto:eshayat.enterprise@outlook.com">eshayat.enterprise@outlook.com</a></p><p>Efaz Alam, Business Manager<br><a href="tel:+8801309816266">01309-816266</a></p><p>1035/1 East Shewrapara<br>Mirpur, Dhaka-1216</p><p>Saturday to Thursday<br>9 AM to 8 PM</p></div></section>
+</main>
+<!-- Design switcher: shared by all ten designs. Colours come from the --sw-* variables of each page. -->
+<design-switcher n="2" pos="bl"></design-switcher>
+<script>
+(() => {
+  const NAMES = ["Bench", "Lookbook", "Loud", "Glasshouse", "Hard Hat", "Loose Parts", "Reagent", "Cold Storage", "Site Plan", "Delivery Run"];
+  customElements.define("design-switcher", class extends HTMLElement {
+    connectedCallback() {
+      const n = +this.getAttribute("n"), pos = this.getAttribute("pos") || "bl", two = (x) => String(x).padStart(2, "0");
+      const prev = two(n === 1 ? 10 : n - 1), next = two(n === 10 ? 1 : n + 1), root = this.attachShadow({ mode: "open" });
+      const y = pos[0] === "t" ? "top" : "bottom", x = pos[1] === "l" ? "left:16px" : pos[1] === "r" ? "right:16px" : "left:50%;transform:translateX(-50%)";
+      root.innerHTML = `<style>
+        :host{position:fixed;${y}:calc(16px + env(safe-area-inset-${y}));${x};z-index:2147483000;font:500 13px/1 var(--sw-font,system-ui,sans-serif);color:var(--sw-fg,#fff)}
+        .bar{display:flex;align-items:center;height:38px;background:var(--sw-bg,#111);border:1px solid var(--sw-line,rgba(255,255,255,.16));border-radius:var(--sw-radius,10px);box-shadow:var(--sw-shadow,none);backdrop-filter:var(--sw-blur,none);-webkit-backdrop-filter:var(--sw-blur,none)}
+        a,button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;height:100%;padding:0 11px;transition:opacity .2s}
+        a:hover,button:hover{opacity:.62} a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:-4px;border-radius:var(--sw-radius,10px)}
+        button{gap:8px;padding:0 6px;font-variant-numeric:tabular-nums;white-space:nowrap} svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+        .list{position:absolute;${y}:46px;${pos[1] === "r" ? "right:0" : "left:0"};width:230px;padding:6px;background:var(--sw-solid,var(--sw-bg,#111));border:1px solid var(--sw-line,rgba(255,255,255,.16));border-radius:var(--sw-radius,10px);opacity:0;visibility:hidden;transform:translateY(${y === "top" ? "-" : ""}8px);transition:.22s}
+        .open .list{opacity:1;visibility:visible;transform:none} .list a{height:32px;padding:0 10px;gap:12px;border-radius:calc(var(--sw-radius,10px) - 4px)} .list a[aria-current]{background:var(--sw-fg,#fff);color:var(--sw-on,#111);opacity:1}
+        .list .all{margin-top:6px;border-top:1px solid var(--sw-line,rgba(255,255,255,.16));border-radius:0;height:38px} i{font-style:normal;opacity:.6;font-variant-numeric:tabular-nums}
+        b{font-weight:500;display:none} @media(min-width:1700px){b{display:inline}}
+      </style><div class="wrap"><div class="bar">
+        <a href="${prev}.html" aria-label="Previous design"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></a>
+        <button aria-expanded="false" aria-label="All designs"><span>${n} / 10</span><b>${NAMES[n - 1]}</b></button>
+        <a href="${next}.html" aria-label="Next design"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></a></div>
+        <div class="list">${NAMES.map((m, i) => `<a href="${two(i + 1)}.html" ${i + 1 === n ? 'aria-current="page"' : ""}><i>${i + 1}</i>${m}</a>`).join("")}<a class="all" href="../index.html">Back to the catalogue</a></div></div>`;
+      const wrap = root.querySelector(".wrap"), b = root.querySelector("button"), set = (o) => { wrap.classList.toggle("open", o); b.setAttribute("aria-expanded", o); };
+      b.onclick = () => set(!wrap.classList.contains("open"));
+      addEventListener("pointerdown", (e) => { if (!e.composedPath().includes(this)) set(false); });
+      addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
+    }
+  });
+})();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script>
+const D=[{"id":"lab-glassware","n":"Lab glassware","b":"ল্যাব গ্লাসওয়্যার","d":"Reagent bottles, Class A pipettes, micropipettes, peristaltic pumps and research instruments."},{"id":"lab-consumables","n":"Lab consumables","b":"ল্যাব কনজিউমেবলস","d":"Petri dishes, autosampler vials, sterilization reels and precision filters."},{"id":"ppe-products","n":"PPE","b":"পিপিই","d":"Safety shoes, 1000V gloves, respirators, welding shields, helmets and harnesses."},{"id":"industrial-safety","n":"Industrial safety","b":"ইন্ডাস্ট্রিয়াল সেফটি","d":"Emergency showers, switchboard isolation mats and fire protection."},{"id":"mro-items","n":"MRO items","b":"এমআরও সামগ্রী","d":"Industrial batteries, precision calipers, tools, fasteners and lubricants."},{"id":"general-supply","n":"General supply","b":"জেনারেল সাপ্লাই","d":"Hospital beds, ward furniture and brands sourced to order."}];
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+gsap.registerPlugin(ScrollTrigger,SplitText,CustomEase);CustomEase.create("silk","M0,0 C.62,.05 .1,1 1,1");
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
+
+/* looks */
+const L=[["l1","helmet-visor","The white helmet","ABS shell, clear visor, six-point ratchet. EN 50365 Class 0, rated to 1000V AC."],
+["l2","safety-harness","Five-point harness","Dorsal D-ring, shock lanyard and two forged steel hooks. CE EN 361."],
+["l3","trek-boot","The site boot","Steel toe, steel midsole. Trek and HAOIA, for construction and steel mills."],
+["l4","rubber-gloves","Opera length","35 cm of black rubber against acids, alkalis and solvents. EN 374."],
+["l5","respirator","Half-face, in blue","Reusable, with two replaceable cartridges for gas, vapour and dust. EN 140."],
+["l6","welding-shield","Flip-front shield","Karam ES 71. The yellow window lifts so you can check the weld."]];
+$("#looks").innerHTML=L.map(([c,f,t,d])=>`<article class="look ${c}"><a href="https://wa.me/8801862679456?text=${encodeURIComponent("Please quote: "+t)}" data-lab="Order" class="ph"><img class="o" src="images/photos/${f}.webp" alt="${t}"></a><div class="cap"><h3 class="bo"><span class="ln"><span>${t}</span></span></h3><p><span class="ln"><span>${d}</span></span></p></div></article>`).join("");
+
+const lenis=new Lenis({lerp:.085,anchors:true});window.__lenis=lenis;lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+
+document.fonts.ready.then(()=>{
+  /* entrance */
+  const tl=gsap.timeline({defaults:{ease:"silk"}});
+  gsap.set(".cover .ln>span",{yPercent:125});
+  tl.from("#curtain .ln>span",{yPercent:120,duration:.9}).to("#curtain .ln>span",{yPercent:-125,duration:.8},"+=.12").to("#curtain",{clipPath:"inset(0 0 100% 0)",duration:1.1},"-=.55").set("#curtain",{display:"none"})
+    .from(".cover figure",{clipPath:"inset(100% 0 0 0)",duration:1.4},"-=.95").from(".cover figure img",{scale:1.5,duration:1.9},"<").to(".cover .ln>span",{yPercent:0,duration:1.25,stagger:.11},"<.25");
+  gsap.to(".cover figure img",{yPercent:9,ease:"none",scrollTrigger:{trigger:".cover",start:"top top",end:"bottom top",scrub:true}});
+  gsap.to(".cover h1 .a",{xPercent:-14,ease:"none",scrollTrigger:{trigger:".cover",start:"top top",end:"bottom top",scrub:.6}});
+  gsap.to(".cover h1 .b",{xPercent:12,ease:"none",scrollTrigger:{trigger:".cover",start:"top top",end:"bottom top",scrub:.6}});
+
+  /* masked text */
+  $$(".split").forEach(el=>SplitText.create(el,{type:"lines",mask:"lines",linesClass:"sl",autoSplit:true,onSplit:s=>{s.masks.forEach(m=>{m.style.padding=".1em .05em .22em";m.style.margin="-.1em -.05em -.22em"});return gsap.from(s.lines,{yPercent:130,duration:1.25,ease:"silk",stagger:.1,scrollTrigger:{trigger:el,start:"top 82%"}})}}));
+  $$(".say .im").forEach((im,i)=>gsap.to(im,{clipPath:"inset(0 0% 0 0 round 1em)",duration:1.3,ease:"silk",delay:.5+i*.2,scrollTrigger:{trigger:".say p",start:"top 70%"}}));
+  $$(".fade").forEach(el=>gsap.from(el,{y:40,opacity:0,duration:1.2,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 88%"}}));
+
+  /* looks */
+  $$(".look").forEach((l,i)=>{const ph=$(".ph",l),o=$(".o",l);
+    gsap.from(ph,{clipPath:i%2?"inset(0 0 100% 0)":"inset(100% 0 0 0)",duration:1.5,ease:"silk",scrollTrigger:{trigger:l,start:"top 78%"}});
+    gsap.fromTo(o,{y:90,rotate:i%2?4:-4},{y:-90,rotate:i%2?-3:3,ease:"none",scrollTrigger:{trigger:l,start:"top bottom",end:"bottom top",scrub:.8}});
+    gsap.from($$(".cap .ln>span",l),{yPercent:125,duration:1.1,stagger:.12,ease:"silk",scrollTrigger:{trigger:$(".cap",l),start:"top 94%"}});
+    if(fine){const d=$("#disp");let sc=gsap.quickTo(o,"scale",{duration:.9,ease:"elastic.out(1,.45)"});
+      ph.addEventListener("pointerenter",()=>{o.style.filter="url(#wob) drop-shadow(0 40px 34px rgba(23,19,16,.28))";gsap.killTweensOf(d);gsap.fromTo(d,{attr:{scale:130}},{attr:{scale:0},duration:1.5,ease:"elastic.out(1,.42)",onComplete:()=>o.style.filter=""});sc(1.07)});
+      ph.addEventListener("pointerleave",()=>sc(1))}
+  });
+  if(innerWidth>800)gsap.to(".l2",{y:-120,ease:"none",scrollTrigger:{trigger:".l2",start:"top bottom",end:"bottom top",scrub:1}});
+
+  /* whites */
+  const w=gsap.timeline({scrollTrigger:{trigger:".whites",start:"top top",end:"bottom bottom",scrub:.7}});
+  w.fromTo(".whites .room",{clipPath:"inset(18% 36% 18% 36%)"},{clipPath:"inset(0% 0% 0% 0%)",ease:"power2.inOut",duration:1}).fromTo(".whites .room>img",{scale:1.35},{scale:1,duration:1,ease:"power2.inOut"},0)
+   .fromTo(".whites .shoe",{y:"92vh",rotate:-24},{y:0,rotate:-3,duration:.75,ease:"power3.out"},.55).to(".whites .note",{opacity:1,duration:.25},1.05).to({}, {duration:.35});
+
+  gsap.fromTo(".fire>img",{yPercent:-7},{yPercent:7,ease:"none",scrollTrigger:{trigger:".fire",start:"top bottom",end:"bottom top",scrub:true}});
+  gsap.from(".orb",{scale:0,rotate:-80,duration:1.4,ease:"elastic.out(1,.6)",scrollTrigger:{trigger:".end",start:"top 45%"}});
+  ScrollTrigger.refresh();
+});
+
+/* index list with a picture that trails the cursor */
+const PK=[["reagent-bottles","#bfc8ce"],["petri-dishes","#f6f7f8"],["ear-muff","#a5ab8d"],["fire-extinguisher","#c8a79c"],["lithium-battery","#dcb33a"],["bed","#bfc8ce"]];
+$("#il").innerHTML=D.map((d,i)=>`<li><a href="https://wa.me/8801862679456" data-i="${i}"><span class="bo">${d.n}</span><p>${d.d}</p></a></li>`).join("");$("#fly div").innerHTML=PK.map(([f,c])=>`<figure style="background:${c}"><img src="images/photos/${f}.webp" alt=""></figure>`).join("");
+if(fine){document.body.classList.add("cur");
+  const c=$("#cur"),lab=$("#lab"),fly=$("#fly"),m={x:innerWidth/2,y:innerHeight/2},q=m=>gsap.quickTo(m[0],m[1],{duration:m[2],ease:"power3"});
+  const cx=q([c,"x",.32]),cy=q([c,"y",.32]),lx=q([lab,"x",.55]),ly=q([lab,"y",.55]),fx=q([fly,"x",.8]),fy=q([fly,"y",.8]),fr=q([fly,"rotate",.6]);let snap=null,last=0;
+  addEventListener("pointermove",()=>gsap.to(c,{opacity:1,duration:.3}),{once:true});
+  addEventListener("pointermove",e=>{lx(e.clientX);ly(e.clientY);fx(e.clientX);fy(e.clientY);fr(gsap.utils.clamp(-16,16,(e.clientX-last)*1.3));last=e.clientX;if(!snap){cx(e.clientX);cy(e.clientY)}else{const r=snap.r,dx=e.clientX-(r.x+r.width/2),dy=e.clientY-(r.y+r.height/2);gsap.to(snap.el,{x:dx*.34,y:dy*.34,duration:.5,ease:"power3"});cx(r.x+r.width/2+dx*.34);cy(r.y+r.height/2+dy*.34)}});
+  $$(".mag").forEach(el=>{el.addEventListener("pointerenter",()=>{gsap.set(el,{x:0,y:0});const r=el.getBoundingClientRect();snap={el,r};const big=el.classList.contains("orb");gsap.to(c,{width:r.width+(big?26:34),height:r.height+(big?26:14),marginLeft:-(r.width+(big?26:34))/2,marginTop:-(r.height+(big?26:14))/2,borderRadius:big?300:60,duration:.55,ease:"power3.out"})});
+    el.addEventListener("pointerleave",()=>{gsap.to(el,{x:0,y:0,duration:1.1,ease:"elastic.out(1,.35)"});snap=null;gsap.to(c,{width:16,height:16,marginLeft:-8,marginTop:-8,borderRadius:50,duration:.5,ease:"power3.out"})})});
+  $$("[data-lab]").forEach(el=>{el.addEventListener("pointerenter",()=>{$("span",lab).textContent=el.dataset.lab;gsap.to(lab,{scale:1,duration:.6,ease:"back.out(1.8)"})});el.addEventListener("pointerleave",()=>gsap.to(lab,{scale:0,duration:.35,ease:"power3.in"}))});
+  $$("#il a").forEach((a,i)=>a.addEventListener("pointerenter",()=>{$("#fly div").style.transform=`translateY(${-i*370}px)`;gsap.to(fly,{scale:1,duration:.6,ease:"power3.out"})}));$("#il").addEventListener("pointerleave",()=>gsap.to(fly,{scale:0,duration:.4,ease:"power3.in"}));
+  document.documentElement.addEventListener("pointerleave",()=>gsap.to(c,{opacity:0,duration:.2}));document.documentElement.addEventListener("pointerenter",()=>gsap.to(c,{opacity:1,duration:.2}));
+}
+</script>
+</body>
+</html>
