@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ten catalogues · Eshayat Enterprise</title>
+<link rel="icon" href="designs/images/emblem.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400..600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f2;--ink:#29333a;--soft:#56626a;--line:#d3dadd}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:40px}
+body{background:var(--bg);color:var(--ink);font:400 18px/1.5 "Albert Sans",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{display:block}
+:focus-visible{outline:2px solid #3c6379;outline-offset:4px;border-radius:8px}
+.w{display:grid;grid-template-columns:minmax(290px,.36fr) 1fr;gap:clamp(40px,5.4vw,96px);padding:0 clamp(18px,4vw,64px);max-width:1640px;margin:0 auto}
+aside{position:sticky;top:0;height:100vh;min-height:680px;padding:40px 0 36px;display:flex;flex-direction:column}
+aside img{height:38px;align-self:flex-start}
+h1{font-weight:500;font-size:clamp(38px,3.7vw,56px);line-height:1.04;letter-spacing:-.036em;margin-top:clamp(34px,8vh,84px);text-wrap:balance}
+aside p{color:var(--soft);margin-top:18px;max-width:26em}
+nav{margin-top:auto;padding-top:28px}
+nav a{display:grid;grid-template-columns:36px 1fr;padding:5px 0;color:var(--soft);transition:color .2s}nav a:hover,nav a.on{color:var(--ink)}nav a span{font-variant-numeric:tabular-nums}
+nav a b{font-weight:400;background:linear-gradient(currentColor,currentColor) 0 95%/0 1px no-repeat;justify-self:start;transition:background-size .35s}nav a:hover b,nav a.on b{background-size:100% 1px}
+main{padding:40px 0 90px;display:grid;gap:64px}
+.d{display:block}
+.d figure{border-radius:12px;overflow:hidden;aspect-ratio:1440/900;background:#dfe5e7;box-shadow:0 1px 0 #fff,0 22px 40px -26px rgba(41,51,58,.35)}
+.d img{width:100%;height:auto;transition:transform .9s cubic-bezier(.2,.8,.2,1)}.d:hover img{transform:scale(1.012)}
+.t{display:grid;grid-template-columns:1fr 1.5fr;gap:8px 40px;margin-top:20px;align-items:start}
+.t h2{font-weight:500;font-size:30px;line-height:1.15;letter-spacing:-.03em}.t h2 span{color:var(--soft);margin-right:12px}
+.t p{max-width:38em}.t p+p{color:var(--soft);margin-top:4px}
+.o{display:inline-block;margin-top:10px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:#9babb3;transition:text-decoration-color .2s}.d:hover .o{text-decoration-color:currentColor}
+@media(max-width:1000px){.w{display:block}aside{position:static;height:auto;min-height:0;padding:22px 0 8px}aside img{height:32px}h1{margin-top:36px}nav{display:none}main{gap:46px;padding-top:26px}.t{grid-template-columns:1fr;margin-top:15px}.t h2{font-size:26px}.d figure{border-radius:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="w">
+<aside><img src="designs/images/logo.svg" alt="M/S Eshayat Enterprise"><h1>Ten catalogues, one to choose</h1><p>The same 51 products and the same photographs, laid out ten different ways. Open any of them, then use the small arrows in the corner to move to the next.</p><nav id="nv" aria-label="Designs"></nav></aside>
+<main id="m"></main>
+</div>
+<script>
+const A=[
+["Shelf","Products stand on shelves at their relative sizes, with a label under each one. Choose a product and its details open below the shelf.","Suits visitors who like to look around."],
+["Folio","A printed catalogue you can page through, with a cover, contents, division openers and an order page at the back.","Suits buyers who are used to a paper catalogue."],
+["Ledger","Every product in one clear table. Search it, sort it, filter it, and set quantities on the row.","Suits procurement teams with a list to get through."],
+["Reading Room","Divisions, list and product side by side, with day, evening and night light.","Suits long sessions, and anyone comparing details."],
+["Plates","One product to a screen, large and unhurried. The background colour shifts softly from one division to the next.","Suits first impressions and showing on a big screen."],
+["Order Pad","The catalogue on the left, a real order pad on the right that fills in as you choose. Send it on WhatsApp or print it.","Suits repeat customers who order often."],
+["Storefront","The familiar shop layout, with search, divisions, certification filters, tile sizes and a page for each product.","Suits everyone, because nobody has to learn it."],
+["Rooms","Six workplaces set out with what belongs in them, from the lab bench to the hospital ward.","Suits customers fitting out a whole space."],
+["Index","An alphabetical index like the back of a good book, with cross-references and a list by standard.","Suits engineers and lab staff who know the name or the standard."],
+["Dividers","A folder with six coloured tabs, named in English and Bangla. Each division is a sheet that slides over the last.","Suits people who think in departments."]];
+const n=i=>String(i+1).padStart(2,"0");
+document.getElementById("nv").innerHTML=A.map((a,i)=>`<a href="#d${n(i)}"><span>${i+1}</span><b>${a[0]}</b></a>`).join("");
+document.getElementById("m").innerHTML=A.map((a,i)=>`<a class="d" id="d${n(i)}" href="designs/${n(i)}.html"><figure><img src="designs/previews/${n(i)}.webp" width="1440" height="900" alt="${a[0]}, shown on a desktop screen"${i>1?' loading="lazy"':""}></figure><div class="t"><h2><span>${i+1}</span>${a[0]}</h2><div><p>${a[1]}</p><p>${a[2]}</p><span class="o">Open ${a[0]}</span></div></div></a>`).join("");
+const L=[...document.querySelectorAll("#nv a")],io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&L.forEach(l=>l.classList.toggle("on",l.hash==="#"+x.target.id))),{rootMargin:"-35% 0px -60%"});document.querySelectorAll(".d").forEach(d=>io.observe(d));
+</script>
+</body>
+</html>
